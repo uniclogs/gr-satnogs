@@ -22,6 +22,8 @@ telecommunication schemes. Pre-built packages for gr-satnogs are available for s
 * nlohmann-json (>= 3.0)
 * git
 * swig
+* libtar
+* nlohmann_json
 
 #### Debian / Ubuntu
 To install GNU Radio 3.8 on Ubuntu based distributions that do not have already an

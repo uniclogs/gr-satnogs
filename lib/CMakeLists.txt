@@ -61,6 +61,7 @@ list(APPEND satnogs_sources
     lrpt_decoder_impl.cc
     lrpt_sync_impl.cc
     metadata.cc
+    sigmf_metadata_impl.cc
     morse_tree.cc
     multi_format_msg_sink_impl.cc
     noaa_apt_sink_impl.cc
@@ -104,14 +105,18 @@ target_link_libraries(gnuradio-satnogs
     ${OGGVORBIS_LIBRARIES}
     ${PNG_LIBRARIES}
     ${png++_LIBRARIES}
+    ${LIBTAR_LIBRARIES}
 )
 
 target_include_directories(gnuradio-satnogs
     PRIVATE ${NLOHMANN_JSON_INCLUDE_DIRS}
     PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
     PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/>
+    PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../lib/>
+    PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../lib/libsigmf/external>
     PUBLIC $<INSTALL_INTERFACE:include>
   )
+
 set_target_properties(gnuradio-satnogs PROPERTIES DEFINE_SYMBOL "gnuradio_satnogs_EXPORTS")
 
 if(APPLE)

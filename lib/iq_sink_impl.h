@@ -43,11 +43,21 @@ private:
   size_t d_num_points;
   float d_scale;
   int16_t *d_out;
+  bool d_enable_metafile;
+  std::string d_filename;
+  metadata::metadata_sptr d_metadata;
+
+  void
+  handle_msg(pmt::pmt_t m);
 
 public:
-  iq_sink_impl(const float scale, const char *filename, bool append,
-               const int status);
+  iq_sink_impl(const float scale, std::string filename, bool append,
+               const int status, const bool enable_metafile);
   ~iq_sink_impl();
+
+  void instantiate_metadata(metadata::metadata_sptr meta);
+
+  bool stop();
 
   int
   work(int noutput_items, gr_vector_const_void_star &input_items,

@@ -22,6 +22,7 @@
 #define INCLUDED_SATNOGS_IQ_SINK_H
 
 #include <satnogs/api.h>
+#include <satnogs/metadata.h>
 #include <gnuradio/sync_block.h>
 
 namespace gr {
@@ -44,19 +45,26 @@ public:
    * it to a file. If the value of status argument is zero the block behaves
    * as a null sink block.
    *
-   * @param scale the value multiplied against each point in the input stream
-   * @param filename name of the file to open and write output to.
-   * @param append if true, data is appended to the file instead of
+   * \param scale the value multiplied against each point in the input stream
+   * \param filename name of the file to open and write output to.
+   * \param append if true, data is appended to the file instead of
    *        overwriting the initial content.
-   * @param status the status of the block.
+   * \param status the status of the block.
    * - 0: Block acts as a null sink
    * - 1: Active
-   *
-   * @return a shared_ptr to a new instance of satnogs::iq_sink.
+   * \param enable_metafile if true, metafile generation is on.
+   * \return sptr a shared_ptr to a new instance of satnogs::iq_sink.
    */
   static sptr make(const float scale,
-                   const char *filename, bool append = false,
-                   const int status = 0);
+                   std::string filename, bool append = false,
+                   const int status = 0, const bool enable_metafile = 0);
+
+  /*!
+   * Instatiates the internal metadata_sptr
+   * \param meta a metadata_sptr pointer to a metadata object
+   */
+  virtual void instantiate_metadata(metadata::metadata_sptr meta) = 0;
+
 };
 
 }

@@ -28,6 +28,11 @@ namespace gr {
 
 namespace satnogs {
 
+metadata::~metadata()
+{
+
+}
+
 std::string
 metadata::keys()
 {
@@ -53,26 +58,52 @@ metadata::value(const key_t &k)
   switch (k) {
   case PDU:
     return "pdu";
-  case CRC_VALID:
-    return "crc_valid";
+  case DECODER_CRC_VALID:
+    return "decoder_crc_valid";
+  case CENTER_FREQ:
+    return "center_freq";
   case FREQ_OFFSET:
     return "freq_offset";
-  case CORRECTED_BITS:
-    return "corrected_bits";
+  case DECODER_CORRECTED_BITS:
+    return "decoder_corrected_bits";
   case TIME:
     return "time";
   case SAMPLE_START:
     return "sample_start";
   case SAMPLE_CNT:
     return "sample_cnt";
-  case SYMBOL_ERASURES:
-    return "symbol_erasures";
+  case DECODER_SYMBOL_ERASURES:
+    return "decoder_symbol_erasures";
   case SNR:
     return "snr";
   case DECODER_NAME:
     return "decoder_name";
   case DECODER_VERSION:
     return "decoder_version";
+  case ANTENNA_ELEVATION:
+    return "antenna_elevation";
+  case ANTENNA_POLARIZATION:
+    return "antenna_polarization";
+  case DECODER_PHASE:
+    return "decoder_phase";
+  case DECODER_RESAMPLING_RATIO:
+    return "decoder_resampling_ratio";
+  case SATNOGS_STATION_ID:
+    return "satnogs_station_id";
+  case SATNOGS_OBSERVATION_ID:
+    return "satnogs_observation_id";
+  case SATNOGS_NETWORK_URL:
+    return "satnogs_network_url";
+  case TLE:
+    return "tle";
+  case SATELLITE_TRANSMITTER:
+    return "satellite_trasmitter";
+  case SATELLITE_ENCODING:
+    return "satellite_encoding";
+  case SATNOGS_CLIENT_VERSION:
+    return "satnogs_client_version";
+  case OBSERVATION_TIMEFRAME:
+    return "observation_timeframe";
   default:
     throw std::invalid_argument("metadata: invalid key");
   }
@@ -115,7 +146,7 @@ metadata::add_pdu(pmt::pmt_t &m, const uint8_t *in, size_t len)
 void
 metadata::add_crc_valid(pmt::pmt_t &m, bool valid)
 {
-  m = pmt::dict_add(m, pmt::mp(value(CRC_VALID)), pmt::from_bool(valid));
+  m = pmt::dict_add(m, pmt::mp(value(DECODER_CRC_VALID)), pmt::from_bool(valid));
 }
 
 void
@@ -133,13 +164,21 @@ metadata::add_sample_cnt(pmt::pmt_t &m, uint64_t cnt)
 void
 metadata::add_symbol_erasures(pmt::pmt_t &m, uint32_t cnt)
 {
-  m = pmt::dict_add(m, pmt::mp(value(SYMBOL_ERASURES)), pmt::from_uint64(cnt));
+  m = pmt::dict_add(m, pmt::mp(value(DECODER_SYMBOL_ERASURES)),
+                    pmt::from_uint64(cnt));
 }
 
 void
 metadata::add_corrected_bits(pmt::pmt_t &m, uint32_t cnt)
 {
-  m = pmt::dict_add(m, pmt::mp(value(CORRECTED_BITS)), pmt::from_uint64(cnt));
+  m = pmt::dict_add(m, pmt::mp(value(DECODER_CORRECTED_BITS)),
+                    pmt::from_uint64(cnt));
+}
+
+void
+metadata::add_center_freq(pmt::pmt_t &m, double freq)
+{
+  m = pmt::dict_add(m, pmt::mp(value(CENTER_FREQ)), pmt::from_double(freq));
 }
 
 void
@@ -155,6 +194,31 @@ metadata::add_snr(pmt::pmt_t &m, float snr)
 }
 
 void
+metadata::add_comment(pmt::pmt_t &m, std::string comment)
+{
+  m = pmt::dict_add(m, pmt::mp(value(COMMENT)), pmt::mp(comment));
+}
+
+void
+metadata::add_antenna_azimuth(pmt::pmt_t &m, double azimuth)
+{
+  m = pmt::dict_add(m, pmt::mp(value(ANTENNA_AZIMUTH)),
+                    pmt::from_double(azimuth));
+}
+
+void
+metadata::add_antenna_elevation(pmt::pmt_t &m, double elevation)
+{
+  m = pmt::dict_add(m, pmt::mp(value(ANTENNA_ELEVATION)),
+                    pmt::from_double(elevation));
+}
+
+void
+metadata::add_antenna_polarization(pmt::pmt_t &m, std::string polarization)
+{
+  m = pmt::dict_add(m, pmt::mp(value(ANTENNA_POLARIZATION)),
+                    pmt::mp(polarization));
+}
 metadata::add_decoder(pmt::pmt_t &m, const std::string &name,
                       const std::string &version)
 {
@@ -180,6 +244,71 @@ metadata::add_decoder(pmt::pmt_t &m, const decoder *dec)
 }
 
 nlohmann::json
+
+void
+metadata::add_satnogs_station_id(pmt::pmt_t &m, uint32_t id)
+{
+  m = pmt::dict_add(m, pmt::mp(value(SATNOGS_STATION_ID)), pmt::from_uint64(id));
+}
+
+void
+metadata::add_satnogs_observation_id(pmt::pmt_t &m, uint64_t id)
+{
+  m = pmt::dict_add(m, pmt::mp(value(SATNOGS_OBSERVATION_ID)),
+                    pmt::from_uint64(id));
+}
+
+void
+metadata::add_satnogs_network_url(pmt::pmt_t &m, std::string url)
+{
+  m = pmt::dict_add(m, pmt::mp(value(SATNOGS_NETWORK_URL)), pmt::mp(url));
+}
+
+void
+metadata::add_tle(pmt::pmt_t &m, std::string tle)
+{
+  m = pmt::dict_add(m, pmt::mp(value(TLE)), pmt::mp(tle));
+}
+
+void
+metadata::add_satellite_transmitter(pmt::pmt_t &m, std::string transmitter)
+{
+  m = pmt::dict_add(m, pmt::mp(value(SATELLITE_TRANSMITTER)),
+                    pmt::mp(transmitter));
+}
+
+void
+metadata::add_satellite_encoding(pmt::pmt_t &m, std::string encoding)
+{
+  m = pmt::dict_add(m, pmt::mp(value(SATELLITE_ENCODING)), pmt::mp(encoding));
+}
+
+void
+metadata::add_satnogs_client_version(pmt::pmt_t &m, std::string version)
+{
+  m = pmt::dict_add(m, pmt::mp(value(SATNOGS_CLIENT_VERSION)), pmt::mp(version));
+}
+
+void
+metadata::add_observation_timeframe(pmt::pmt_t &m, std::string timeframe)
+{
+  m = pmt::dict_add(m, pmt::mp(value(OBSERVATION_TIMEFRAME)), pmt::mp(timeframe));
+}
+
+void
+metadata::add_decoder_phase(pmt::pmt_t &m, uint64_t phase)
+{
+  m = pmt::dict_add(m, pmt::mp(value(DECODER_PHASE)), pmt::from_uint64(phase));
+}
+
+void
+metadata::add_decoder_resampling_ratio(pmt::pmt_t &m, float ratio)
+{
+  m = pmt::dict_add(m, pmt::mp(value(DECODER_RESAMPLING_RATIO)),
+                    pmt::from_float(ratio));
+}
+
+nlohmann::json
 metadata::to_json(const pmt::pmt_t &m)
 {
   nlohmann::json j;
@@ -195,9 +324,9 @@ metadata::to_json(const pmt::pmt_t &m)
     j[value(TIME)] = pmt::symbol_to_string(v);
   }
 
-  v = pmt::dict_ref(m, pmt::mp(value(CRC_VALID)), pmt::PMT_NIL);
+  v = pmt::dict_ref(m, pmt::mp(value(DECODER_CRC_VALID)), pmt::PMT_NIL);
   if (!pmt::equal(v, pmt::PMT_NIL)) {
-    j[value(CRC_VALID)] = pmt::to_bool(v);
+    j[value(DECODER_CRC_VALID)] = pmt::to_bool(v);
   }
 
   v = pmt::dict_ref(m, pmt::mp(value(SAMPLE_START)), pmt::PMT_NIL);
@@ -210,14 +339,19 @@ metadata::to_json(const pmt::pmt_t &m)
     j[value(SAMPLE_CNT)] = pmt::to_uint64(v);
   }
 
-  v = pmt::dict_ref(m, pmt::mp(value(SYMBOL_ERASURES)), pmt::PMT_NIL);
+  v = pmt::dict_ref(m, pmt::mp(value(DECODER_SYMBOL_ERASURES)), pmt::PMT_NIL);
   if (!pmt::equal(v, pmt::PMT_NIL)) {
-    j[value(SYMBOL_ERASURES)] = pmt::to_uint64(v);
+    j[value(DECODER_SYMBOL_ERASURES)] = pmt::to_uint64(v);
   }
 
-  v = pmt::dict_ref(m, pmt::mp(value(CORRECTED_BITS)), pmt::PMT_NIL);
+  v = pmt::dict_ref(m, pmt::mp(value(DECODER_CORRECTED_BITS)), pmt::PMT_NIL);
   if (!pmt::equal(v, pmt::PMT_NIL)) {
-    j[value(CORRECTED_BITS)] = pmt::to_uint64(v);
+    j[value(DECODER_CORRECTED_BITS)] = pmt::to_uint64(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(CENTER_FREQ)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    root[value(CENTER_FREQ)] = pmt::to_double(v);
   }
 
   v = pmt::dict_ref(m, pmt::mp(value(FREQ_OFFSET)), pmt::PMT_NIL);
@@ -228,6 +362,76 @@ metadata::to_json(const pmt::pmt_t &m)
   v = pmt::dict_ref(m, pmt::mp(value(SNR)), pmt::PMT_NIL);
   if (!pmt::equal(v, pmt::PMT_NIL)) {
     j[value(SNR)] = pmt::to_float(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(COMMENT)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(COMMENT)] = pmt::symbol_to_string(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(ANTENNA_AZIMUTH)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(ANTENNA_AZIMUTH)] = pmt::to_double(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(ANTENNA_ELEVATION)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(ANTENNA_ELEVATION)] = pmt::to_double(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(ANTENNA_POLARIZATION)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(ANTENNA_POLARIZATION)] = pmt::symbol_to_string(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(DECODER_PHASE)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(DECODER_PHASE)] = Json::Value::UInt64(pmt::to_uint64(v));
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(DECODER_RESAMPLING_RATIO)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(DECODER_RESAMPLING_RATIO)] = pmt::to_float(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(SATNOGS_STATION_ID)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(SATNOGS_STATION_ID)] = Json::Value::UInt64(pmt::to_uint64(v));
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(SATNOGS_OBSERVATION_ID)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(SATNOGS_OBSERVATION_ID)] = Json::Value::UInt64(pmt::to_uint64(v));
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(SATNOGS_NETWORK_URL)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(SATNOGS_NETWORK_URL)] = pmt::symbol_to_string(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(TLE)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(TLE)] = pmt::symbol_to_string(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(SATELLITE_TRANSMITTER)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(SATELLITE_TRANSMITTER)] = pmt::symbol_to_string(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(SATELLITE_ENCODING)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(SATELLITE_ENCODING)] = pmt::symbol_to_string(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(SATNOGS_CLIENT_VERSION)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(SATNOGS_CLIENT_VERSION)] = pmt::symbol_to_string(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(OBSERVATION_TIMEFRAME)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(OBSERVATION_TIMEFRAME)] = pmt::symbol_to_string(v);
   }
 
   v = pmt::dict_ref(m, pmt::mp(value(DECODER_NAME)), pmt::PMT_NIL);

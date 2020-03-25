@@ -88,5 +88,5 @@ endif()
 
 install(FILES
     ${HEADER_FILES}
-    DESTINATION include/satnogs
+    sigmf_metadata.h DESTINATION include/satnogs
 )

@@ -104,7 +104,8 @@ frame_file_sink_impl::msg_handler_frame(pmt::pmt_t msg)
 
   /* Check if the message contains the legacy or the new format */
   if (pmt::is_dict(msg)) {
-    pmt::pmt_t pdu = pmt::dict_ref(msg, pmt::mp(metadata::value(metadata::PDU)),
+    pmt::pmt_t pdu = pmt::dict_ref(msg,
+                                   pmt::mp(metadata::value(metadata::PDU)),
                                    pmt::PMT_NIL);
     su = (const char *) pmt::blob_data(pdu);
     len = pmt::blob_length(pdu);
