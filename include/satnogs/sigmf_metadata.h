@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2019, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -37,15 +37,7 @@ public:
   virtual ~sigmf_metadata() {};
 
   static metadata::metadata_sptr
-  make(std::string datatype, double sample_rate,
-       std::string version, std::string sha512, uint32_t offset,
-       std::string description, std::string author,
-       std::string meta_doi, std::string data_doi,
-       std::string recorder, std::string license,
-       std::string hw, std::string antenna_model, std::string antenna_type,
-       std::string antenna_version, float antenna_gain,
-       bool antenna_steerable, uint64_t decoder_phase,
-       double decoder_resampling_ratio);
+  make(std::string global_segment_json);
 
   virtual void
   translate_satnogs_metadata(pmt::pmt_t &m) = 0;

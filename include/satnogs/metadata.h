@@ -41,7 +41,7 @@ public:
     PDU = 0,
     DECODER_CRC_VALID,
     CENTER_FREQ,
-    DECODER_PHASE,
+    DECODER_PHASE_DELAY,
     DECODER_RESAMPLING_RATIO,
     CRC_VALID,
     FREQ_OFFSET,
@@ -53,18 +53,10 @@ public:
     SNR,
     DECODER_NAME,
     DECODER_VERSION,
-    KEY_NUM,
     ANTENNA_AZIMUTH,
     ANTENNA_ELEVATION,
     ANTENNA_POLARIZATION,
-    SATNOGS_STATION_ID,
-    SATNOGS_OBSERVATION_ID,
-    SATNOGS_NETWORK_URL,
-    TLE,
-    SATELLITE_TRANSMITTER,
-    SATELLITE_ENCODING,
-    SATNOGS_CLIENT_VERSION,
-    OBSERVATION_TIMEFRAME
+    KEYS_NUM
   } key_t;
 
   static std::string
@@ -114,9 +106,6 @@ public:
   add_decoder(pmt::pmt_t &m, const decoder *dec);
 
   static void
-  add_comment(pmt::pmt_t &m, std::string comment);
-
-  static void
   add_antenna_azimuth(pmt::pmt_t &m, double azimuth);
 
   static void
@@ -126,31 +115,7 @@ public:
   add_antenna_polarization(pmt::pmt_t &m, std::string polarization);
 
   static void
-  add_satnogs_station_id(pmt::pmt_t &m, uint32_t id);
-
-  static void
-  add_satnogs_observation_id(pmt::pmt_t &m, uint64_t id);
-
-  static void
-  add_satnogs_network_url(pmt::pmt_t &m, std::string url);
-
-  static void
-  add_tle(pmt::pmt_t &m, std::string tle);
-
-  static void
-  add_satellite_transmitter(pmt::pmt_t &m, std::string transmitter);
-
-  static void
-  add_satellite_encoding(pmt::pmt_t &m, std::string encoding);
-
-  static void
-  add_satnogs_client_version(pmt::pmt_t &m, std::string version);
-
-  static void
-  add_observation_timeframe(pmt::pmt_t &m, std::string timeframe);
-
-  static void
-  add_decoder_phase(pmt::pmt_t &m, uint64_t phase);
+  add_decoder_phase_delay(pmt::pmt_t &m, uint64_t phase);
 
   static void
   add_decoder_resampling_ratio(pmt::pmt_t &m, float ratio);

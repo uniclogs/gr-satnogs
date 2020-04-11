@@ -1,0 +1,72 @@
+id: satnogs_metadata_sink
+label: Metadata Sink
+
+parameters:
+- id: filename
+  label: File
+  dtype: file_save
+
+- id: activate
+  label: Activate
+  dtype: int
+  options: [0, 1]
+  option_labels: ['Off', 'On']
+  default: 1
+
+- id: scale
+  label: Scale
+  dtype: real
+  default: 32767.0
+
+- id: append
+  label: Append File
+  dtype: bool
+  options: [False, True]
+  option_labels: ['False', 'True']
+  default: False
+  
+- id: enable_metafile
+  label: Metafile
+  label: Generate Metafile
+  category: Metafile
+  dtype: bool
+  default: True
+  
+- id: metadata_format
+  label: Metadata Format
+  category: Metafile
+  dtype: enum
+  default: 'sigmf'
+  options: ['sigmf', 'hdf5']
+  option_labels: ['sigMF', 'HDF5']
+  hide: part
+
+- id: global_segment_json
+  hide: ${ ('part' if (metadata_format == "sigmf") else 'all') }
+  label: Global Segment JSON
+  category: Metafile
+  dtype: _multiline
+  
+
+inputs:
+- label: in
+  domain: stream
+  dtype: complex
+  
+- id: metadata
+  domain: message
+  optional: true
+
+templates:
+  imports: import satnogs
+  make: |
+    None
+    self.${id} = satnogs.metadata_sink(${scale}, ${filename}, ${append}, ${activate}, ${enable_metafile})
+    % if context.get('enable_metafile')() == True:
+    
+    % if context.get('metadata_format')() == 'sigmf':
+    self.${id}.instantiate_metadata(satnogs.sigmf_metadata(global_segment_json=${global_segment_json}))
+    % endif
+    
+    %endif
+file_format: 1

@@ -57,7 +57,9 @@ list(APPEND HEADER_FILES
     golay24.h
     ieee802_15_4_encoder.h 
     ieee802_15_4_variant_decoder.h
+    metadata_sink.h
     iq_sink.h
+    sigmf_metadata.h 
     json_converter.h
     log.h
     lrpt_decoder.h
@@ -88,5 +90,5 @@ endif()
 
 install(FILES
     ${HEADER_FILES}
-    sigmf_metadata.h DESTINATION include/satnogs
+    DESTINATION include/satnogs
 )

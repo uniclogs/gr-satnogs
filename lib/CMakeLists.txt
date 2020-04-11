@@ -56,6 +56,7 @@ list(APPEND satnogs_sources
     golay24.cc
     ieee802_15_4_encoder.cc
     ieee802_15_4_variant_decoder.cc
+    metadata_sink_impl.cc
     iq_sink_impl.cc
     json_converter_impl.cc
     lrpt_decoder_impl.cc

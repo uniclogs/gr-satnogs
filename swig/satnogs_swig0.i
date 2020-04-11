@@ -47,6 +47,7 @@
 #include "satnogs/frame_file_sink.h"
 #include "satnogs/metadata.h"
 #include "satnogs/sigmf_metadata.h"
+#include "satnogs/metadata_sink.h"
 #include "satnogs/iq_sink.h"
 #include "satnogs/json_converter.h"
 #include "satnogs/lrpt_decoder.h"
@@ -129,6 +130,9 @@ GR_SWIG_BLOCK_MAGIC2(satnogs, frame_file_sink);
 
 %include "satnogs/sigmf_metadata.h"
 GR_SWIG_BLOCK_MAGIC2(satnogs, sigmf_metadata);
+
+%include "satnogs/metadata_sink.h"
+GR_SWIG_BLOCK_MAGIC2(satnogs, metadata_sink);
 
 %include "satnogs/iq_sink.h"
 GR_SWIG_BLOCK_MAGIC2(satnogs, iq_sink);

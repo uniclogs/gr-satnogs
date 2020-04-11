@@ -6,7 +6,7 @@
 
 #include "flatbuffers/flatbuffers.h"
 
-namespace satNOGS {
+namespace satnogs {
 
 struct Global;
 struct GlobalT;
@@ -243,7 +243,7 @@ inline flatbuffers::Offset<Global> CreateGlobalDirect(
   auto client_version__ = client_version ? _fbb.CreateString(client_version) : 0;
   auto observation_timeframe__ = observation_timeframe ? _fbb.CreateString(
                                    observation_timeframe) : 0;
-  return satNOGS::CreateGlobal(
+  return satnogs::CreateGlobal(
            _fbb,
            station_id,
            observation_id,
@@ -481,7 +481,7 @@ inline flatbuffers::Offset<Annotation> CreateAnnotationDirect(
 {
   auto decoder_data__ = decoder_data ? _fbb.CreateString(decoder_data) : 0;
   auto time__ = time ? _fbb.CreateString(time) : 0;
-  return satNOGS::CreateAnnotation(
+  return satnogs::CreateAnnotation(
            _fbb,
            decoder_symbol_erasures,
            decoder_corrected_bits,
@@ -691,7 +691,7 @@ inline flatbuffers::Offset<Global> CreateGlobal(flatbuffers::FlatBufferBuilder
                                 _fbb.CreateString(_o->observation_timeframe);
   auto _decoder_phase = _o->decoder_phase;
   auto _decoder_resampling_ratio = _o->decoder_resampling_ratio;
-  return satNOGS::CreateGlobal(
+  return satnogs::CreateGlobal(
            _fbb,
            _station_id,
            _observation_id,
@@ -737,7 +737,7 @@ inline flatbuffers::Offset<Capture> CreateCapture(flatbuffers::FlatBufferBuilder
     const flatbuffers::rehasher_function_t *__rehasher;
   } _va = { &_fbb, _o, _rehasher};
   (void)_va;
-  return satNOGS::CreateCapture(
+  return satnogs::CreateCapture(
            _fbb);
 }
 
@@ -815,7 +815,7 @@ inline flatbuffers::Offset<Annotation> CreateAnnotation(
   auto _frequency_offset = _o->frequency_offset;
   auto _snr = _o->snr;
   auto _time = _o->time.empty() ? 0 : _fbb.CreateString(_o->time);
-  return satNOGS::CreateAnnotation(
+  return satnogs::CreateAnnotation(
            _fbb,
            _decoder_symbol_erasures,
            _decoder_corrected_bits,
@@ -881,7 +881,7 @@ inline flatbuffers::Offset<Descr> CreateDescr(flatbuffers::FlatBufferBuilder
                      _rehasher) : 0;
   auto _capture = _o->capture ? CreateCapture(_fbb, _o->capture.get(),
                   _rehasher) : 0;
-  return satNOGS::CreateDescr(
+  return satnogs::CreateDescr(
            _fbb,
            _global,
            _annotation,
@@ -977,6 +977,6 @@ inline const flatbuffers::TypeTable *DescrTypeTable()
   return &tt;
 }
 
-}  // namespace satNOGS
+}  // namespace satnogs
 
 #endif  // FLATBUFFERS_GENERATED_SIGMFSATNOGS_SATNOGS_H_

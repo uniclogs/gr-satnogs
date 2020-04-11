@@ -1,0 +1,166 @@
+/* -*- c++ -*- */
+/*
+ * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *
+ *  Copyright (C) 2020, Libre Space Foundation <http://librespacefoundation.org/>
+ *
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#ifdef HAVE_CONFIG_H
+#include "config.h"
+#endif
+
+#include <gnuradio/io_signature.h>
+#include "metadata_sink_impl.h"
+#include <volk/volk.h>
+#include <stdexcept>
+#include <gnuradio/blocks/null_sink.h>
+
+namespace gr {
+namespace satnogs {
+
+metadata_sink::sptr
+metadata_sink::make(const float scale, std::string filename, bool append,
+                    const int status, const bool enable_metafile)
+{
+  return gnuradio::get_initial_sptr(
+           new metadata_sink_impl(scale, filename, append, status, enable_metafile));
+}
+
+/*
+ * The private constructor
+ */
+metadata_sink_impl::metadata_sink_impl(const float scale, std::string filename,
+                                       bool append, const int status,
+                                       const bool enable_metafile) :
+  gr::sync_block("metadata_sink",
+                 gr::io_signature::make(1, 1, sizeof(gr_complex)),
+                 gr::io_signature::make(0, 0, 0)),
+  file_sink_base(),
+  d_scale(scale),
+  d_num_points(16384),
+  d_status((metadata_sink_status_t) status),
+  d_filename(filename),
+  d_enable_metafile(enable_metafile)
+{
+  message_port_register_in(pmt::mp("metadata"));
+
+  set_msg_handler(pmt::mp("metadata"),
+                  boost::bind(&metadata_sink_impl::handle_msg, this, _1));
+
+  d_fp = 0;
+  d_new_fp = 0;
+  d_updated = false;
+  d_is_binary = true;
+  d_append = append;
+  /*
+   * Because the constructor of the derived class explicitly calls the open()
+   * and we want to avoid trying to open and invalid file in case of the
+   * user option is for bypassing this block, we call it explicitly
+   */
+  if (status == IQ_SINK_STATUS_ACTIVE) {
+    if (!open(d_filename.c_str())) {
+      throw std::invalid_argument("IQ File Sink: Could not open file");
+    }
+  }
+
+  set_max_noutput_items(d_num_points);
+  unsigned int alignment = volk_get_alignment();
+  d_out = (int16_t *) volk_malloc(sizeof(int16_t) * d_num_points * 2,
+                                  alignment);
+}
+
+/*
+ * Our virtual destructor.
+ */
+metadata_sink_impl::~metadata_sink_impl()
+{
+}
+
+bool
+metadata_sink_impl::stop()
+{
+  volk_free(d_out);
+  if (d_enable_metafile) {
+    d_metadata->export_metadata(d_filename);
+    // FIXME: This is maybe a temporary fix
+    sleep(2);
+  }
+  return true;
+}
+
+int
+metadata_sink_impl::work(int noutput_items,
+                         gr_vector_const_void_star &input_items,
+                         gr_vector_void_star &output_items)
+{
+  gr_complex *inbuf = (gr_complex *) input_items[0];
+  int nwritten = 0;
+  switch (d_status) {
+  case IQ_SINK_STATUS_NULL: {
+    return noutput_items;
+  }
+  case IQ_SINK_STATUS_ACTIVE: {
+    /* update d_fp is required */
+    do_update();
+
+    if (!d_fp)
+      /* drop output on the floor */
+    {
+      return noutput_items;
+    }
+
+    volk_32f_s32f_convert_16i(d_out, (float *) inbuf, d_scale,
+                              noutput_items * 2);
+
+    while (nwritten < noutput_items) {
+      int count = fwrite(d_out, 2 * sizeof(int16_t),
+                         noutput_items - nwritten, d_fp);
+      if (count == 0) {
+        if (ferror(d_fp)) {
+          std::stringstream s;
+          s << "file_sink write failed with error " << fileno(d_fp)
+            << std::endl;
+          throw std::runtime_error(s.str());
+        }
+        /* if EOF */
+        else {
+          break;
+        }
+      }
+      nwritten += count;
+    }
+    return nwritten;
+  }
+  }
+  /* Should never reach here */
+  return noutput_items;
+}
+
+void
+metadata_sink_impl::instantiate_metadata(metadata::metadata_sptr meta)
+{
+  d_metadata = meta;
+}
+
+void
+metadata_sink_impl::handle_msg(pmt::pmt_t m)
+{
+  d_metadata->translate_satnogs_metadata(m);
+}
+
+} /* namespace satnogs */
+} /* namespace gr */
+

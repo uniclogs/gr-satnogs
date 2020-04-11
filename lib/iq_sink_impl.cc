@@ -32,34 +32,26 @@ namespace gr {
 namespace satnogs {
 
 iq_sink::sptr
-iq_sink::make(const float scale, std::string filename, bool append,
-              const int status, const bool enable_metafile)
+iq_sink::make(const float scale, const char *filename, bool append,
+              const int status)
 {
   return gnuradio::get_initial_sptr(
-           new iq_sink_impl(scale, filename, append, status, enable_metafile));
+           new iq_sink_impl(scale, filename, append, status));
 }
 
 /*
  * The private constructor
  */
-iq_sink_impl::iq_sink_impl(const float scale, std::string filename,
-                           bool append, const int status,
-                           const bool enable_metafile) :
+iq_sink_impl::iq_sink_impl(const float scale, const char *filename,
+                           bool append, const int status) :
   gr::sync_block("iq_sink",
                  gr::io_signature::make(1, 1, sizeof(gr_complex)),
                  gr::io_signature::make(0, 0, 0)),
   file_sink_base(),
   d_scale(scale),
   d_num_points(16384),
-  d_status((iq_sink_status_t) status),
-  d_filename(filename),
-  d_enable_metafile(enable_metafile)
+  d_status((iq_sink_status_t) status)
 {
-  message_port_register_in(pmt::mp("metadata"));
-
-  set_msg_handler(pmt::mp("metadata"),
-                  boost::bind(&iq_sink_impl::handle_msg, this, _1));
-
   d_fp = 0;
   d_new_fp = 0;
   d_updated = false;
@@ -71,7 +63,7 @@ iq_sink_impl::iq_sink_impl(const float scale, std::string filename,
    * user option is for bypassing this block, we call it explicitly
    */
   if (status == IQ_SINK_STATUS_ACTIVE) {
-    if (!open(d_filename.c_str())) {
+    if (!open(filename)) {
       throw std::invalid_argument("IQ File Sink: Could not open file");
     }
   }
@@ -87,18 +79,7 @@ iq_sink_impl::iq_sink_impl(const float scale, std::string filename,
  */
 iq_sink_impl::~iq_sink_impl()
 {
-}
-
-bool
-iq_sink_impl::stop()
-{
   volk_free(d_out);
-  if (d_enable_metafile) {
-    d_metadata->export_metadata(d_filename);
-    // FIXME: This is maybe a temporary fix
-    sleep(2);
-  }
-  return true;
 }
 
 int
@@ -130,6 +111,7 @@ iq_sink_impl::work(int noutput_items,
                          noutput_items - nwritten, d_fp);
       if (count == 0) {
         if (ferror(d_fp)) {
+          std::cout << count << std::endl;
           std::stringstream s;
           s << "file_sink write failed with error " << fileno(d_fp)
             << std::endl;
@@ -147,18 +129,6 @@ iq_sink_impl::work(int noutput_items,
   }
   /* Should never reach here */
   return noutput_items;
-}
-
-void
-iq_sink_impl::instantiate_metadata(metadata::metadata_sptr meta)
-{
-  d_metadata = meta;
-}
-
-void
-iq_sink_impl::handle_msg(pmt::pmt_t m)
-{
-  d_metadata->translate_satnogs_metadata(m);
 }
 
 } /* namespace satnogs */
