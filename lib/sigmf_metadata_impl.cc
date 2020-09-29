@@ -22,10 +22,6 @@
 #include "config.h"
 #endif
 
-extern "C" {
-#include <libtar.h>
-}
-
 #include <fstream>
 #include <string>
 #include <gnuradio/io_signature.h>
@@ -36,7 +32,7 @@ namespace gr {
 namespace satnogs {
 
 metadata::metadata_sptr
-sigmf_metadata::make(std::string global_segment_json)
+sigmf_metadata::make(const std::string &global_segment_json)
 {
   return metadata::metadata_sptr(
            new sigmf_metadata_impl(global_segment_json));
@@ -52,7 +48,7 @@ sigmf_metadata_impl::~sigmf_metadata_impl()
 }
 
 void
-sigmf_metadata_impl::translate_satnogs_metadata(pmt::pmt_t &m)
+sigmf_metadata_impl::transform(pmt::pmt_t &m)
 {
   auto new_annotation = sigmf::Annotation<core::DescrT, antenna::DescrT,
        ::satnogs::DescrT> ();
@@ -187,78 +183,20 @@ sigmf_metadata_impl::translate_satnogs_metadata(pmt::pmt_t &m)
 }
 
 void
-sigmf_metadata_impl::export_metadata(const std::string &filename)
+sigmf_metadata_impl::to_file(const std::string &filename)
 {
-  generate_filenames(&filename);
-  std::ofstream f(d_metafile_name);
+  std::ofstream f(filename);
   std::stringstream json_output;
-  json_output << json(d_sigmf).dump(2) << std::flush;
+  json_output << to_sting() << std::flush;
   f << json_output.rdbuf();
   f.close();
-  create_archive(d_tar_name, d_metafile_name, filename);
 }
 
-void
-sigmf_metadata_impl::generate_filenames(const std::string *filename)
+const std::string
+sigmf_metadata_impl::to_sting()
 {
-  size_t last_dot_idx;
-  size_t last_slash_idx;
-  std::string tmp;
-  std::string pure_name;
-  std::string prefix;
-
-  tmp = *filename;
-  last_dot_idx = tmp.find_last_of(".");
-
-  if (std::string::npos != last_dot_idx) {
-    tmp.erase(last_dot_idx, tmp.length());
-  }
-
-  last_slash_idx = tmp.find_last_of("/");
-  if (std::string::npos != last_slash_idx) {
-    prefix = tmp.substr(0, last_slash_idx + 1);
-    tmp.erase(0, last_slash_idx + 1);
-  }
-  pure_name = tmp;
-  d_metafile_name = prefix;
-  d_metafile_name.append(pure_name);
-  d_metafile_name.append(".sigmf-meta");
-
-  d_metadata_name = prefix;
-  d_metadata_name.append(pure_name);
-  d_metadata_name.append(".sigmf-data");
-
-  d_tar_name = prefix;
-  d_tar_name.append(pure_name);
-  d_tar_name.append(".sigmf");
+  return json(d_sigmf).dump(2);
 }
-
-void
-sigmf_metadata_impl::create_archive(const std::string tar_filename,
-                                    const std::string metafile,
-                                    const std::string metadata)
-{
-  TAR *pTar;
-
-  std::string metafile_t = metafile;
-  std::string metadata_t = metadata;
-
-  size_t last_slash_idx = metafile_t.find_last_of("//");
-  if (std::string::npos != last_slash_idx) {
-    metafile_t.erase(0, last_slash_idx + 1);
-  }
-  last_slash_idx = d_metadata_name.find_last_of("//");
-  if (std::string::npos != last_slash_idx) {
-    d_metadata_name.erase(0, last_slash_idx + 1);
-  }
-
-  tar_open(&pTar, tar_filename.c_str(), NULL, 01 | 0100, 0644, TAR_GNU);
-  tar_append_file(pTar, metafile.c_str(), metafile_t.c_str());
-  tar_append_file(pTar, metadata.c_str(), d_metadata_name.c_str());
-  tar_append_eof(pTar);
-  tar_close(pTar);
-}
-
 
 void
 sigmf_metadata_impl::append_capture_segment(uint64_t sample_start)
@@ -350,7 +288,7 @@ sigmf::SigMF<sigmf::Global<core::DescrT, antenna::DescrT, ::satnogs::DescrT>,
 }
 
 void
-sigmf_metadata_impl::initialize_global(std::string global_segment_json)
+sigmf_metadata_impl::initialize_global(const std::string global_segment_json)
 {
   d_sigmf.global.from_json(json::parse(global_segment_json)["global"]);
 }

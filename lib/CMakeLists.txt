@@ -56,11 +56,11 @@ list(APPEND satnogs_sources
     golay24.cc
     ieee802_15_4_encoder.cc
     ieee802_15_4_variant_decoder.cc
-    metadata_sink_impl.cc
     iq_sink_impl.cc
     json_converter_impl.cc
     lrpt_decoder_impl.cc
     lrpt_sync_impl.cc
+    metadata_sink_impl.cc
     metadata.cc
     sigmf_metadata_impl.cc
     morse_tree.cc
@@ -106,7 +106,6 @@ target_link_libraries(gnuradio-satnogs
     ${OGGVORBIS_LIBRARIES}
     ${PNG_LIBRARIES}
     ${png++_LIBRARIES}
-    ${LIBTAR_LIBRARIES}
 )
 
 target_include_directories(gnuradio-satnogs

@@ -37,13 +37,17 @@ public:
   virtual ~sigmf_metadata() {};
 
   static metadata::metadata_sptr
-  make(std::string global_segment_json);
+  make(const std::string &global_segment_json = "{}");
 
   virtual void
-  translate_satnogs_metadata(pmt::pmt_t &m) = 0;
+  transform(pmt::pmt_t &m) = 0;
 
   virtual void
-  export_metadata(const std::string &filename) = 0;
+  to_file(const std::string &filename) = 0;
+
+  virtual const std::string
+  to_sting() = 0;
+
 
 };
 

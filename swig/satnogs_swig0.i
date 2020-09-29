@@ -46,7 +46,6 @@
 #include "satnogs/sstv_pd120_sink.h"
 #include "satnogs/frame_file_sink.h"
 #include "satnogs/metadata.h"
-#include "satnogs/sigmf_metadata.h"
 #include "satnogs/metadata_sink.h"
 #include "satnogs/iq_sink.h"
 #include "satnogs/json_converter.h"
@@ -57,6 +56,7 @@
 #include "satnogs/ieee802_15_4_encoder.h"
 #include "satnogs/ieee802_15_4_variant_decoder.h"
 #include "satnogs/rs_encoder.h"
+#include "satnogs/sigmf_metadata.h"
 %}
 
 
@@ -72,6 +72,7 @@
 %include "satnogs/cw_decoder.h"
 %include "satnogs/metadata.h"
 %include "satnogs/rs_encoder.h"
+%include "satnogs/sigmf_metadata.h"
 
 
 /* crc.h should come first. All classes using it should be included afterwards */ 
@@ -127,9 +128,6 @@ GR_SWIG_BLOCK_MAGIC2(satnogs, sstv_pd120_sink);
 
 %include "satnogs/frame_file_sink.h"
 GR_SWIG_BLOCK_MAGIC2(satnogs, frame_file_sink);
-
-%include "satnogs/sigmf_metadata.h"
-GR_SWIG_BLOCK_MAGIC2(satnogs, sigmf_metadata);
 
 %include "satnogs/metadata_sink.h"
 GR_SWIG_BLOCK_MAGIC2(satnogs, metadata_sink);

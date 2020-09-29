@@ -41,13 +41,17 @@ public:
   ~sigmf_metadata_impl();
 
   metadata::metadata_sptr
-  make(std::string global_segment_json);
+  make(const std::string &global_segment_json);
 
   void
-  translate_satnogs_metadata(pmt::pmt_t &m);
+  transform(pmt::pmt_t &m);
 
   void
-  export_metadata(const std::string &filename);
+  to_file(const std::string &filename);
+
+
+  const std::string
+  to_sting();
 
   void
   append_capture_segment(uint64_t sample_start);
@@ -89,18 +93,9 @@ private:
 
   std::string d_metafile_name;
   std::string d_metadata_name;
-  std::string d_tar_name;
 
   void
-  initialize_global(std::string global_segment_json);
-
-  void
-  create_archive(const std::string tar_filename, const std::string metafile,
-                 const std::string metadata);
-
-  void
-  generate_filenames(const std::string *filename);
-
+  initialize_global(const std::string global_segment_json);
 };
 
 } // namespace satnogs

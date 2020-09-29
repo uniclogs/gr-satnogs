@@ -209,14 +209,14 @@ metadata::add_decoder(pmt::pmt_t &m, const std::string &name,
 }
 
 void
-metadata::add_decoder_phase_delay(pmt::pmt_t &m, uint64_t phase_delay)
+metadata::add_phase_delay(pmt::pmt_t &m, uint64_t phase_delay)
 {
   m = pmt::dict_add(m, pmt::mp(value(DECODER_PHASE_DELAY)),
                     pmt::mp(phase_delay));
 }
 
 void
-metadata::add_decoder_resampling_ratio(pmt::pmt_t &m, float ratio)
+metadata::add_resampling_ratio(pmt::pmt_t &m, float ratio)
 {
   m = pmt::dict_add(m, pmt::mp(value(DECODER_RESAMPLING_RATIO)),
                     pmt::mp(ratio));

@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2020, Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -22,51 +22,31 @@
 #define INCLUDED_SATNOGS_METADATA_SINK_IMPL_H
 
 #include <satnogs/metadata_sink.h>
-#include <gnuradio/blocks/file_sink_base.h>
-#include <chrono>
-#include <fstream>
 
 namespace gr {
 namespace satnogs {
 
-class metadata_sink_impl : public metadata_sink,
-  public gr::blocks::file_sink_base {
-private:
-  /**
-   * The different values for iq sink status
-   */
-  typedef enum {
-    IQ_SINK_STATUS_NULL = 0, //!< IQ_SINK_STATUS_NULL IQ sink block behaves just like a null sink
-    IQ_SINK_STATUS_ACTIVE = 1, //!< IQ_SINK_STATUS_ACTIVE IQ sink block is active
-  } metadata_sink_status_t;
-
-  metadata_sink_status_t d_status;
-  size_t d_num_points;
-  float d_scale;
-  int16_t *d_out;
-  bool d_enable_metafile;
-  std::string d_filename;
-  metadata::metadata_sptr d_metadata;
-
-  void
-  handle_msg(pmt::pmt_t m);
+class metadata_sink_impl : public metadata_sink {
 
 public:
-  metadata_sink_impl(const float scale, std::string filename, bool append,
-                     const int status, const bool enable_metafile);
+  metadata_sink_impl(metadata::metadata_sptr meta,
+                     const std::string &file);
   ~metadata_sink_impl();
 
-  void instantiate_metadata(metadata::metadata_sptr meta);
+  bool
+  stop();
 
-  bool stop();
+private:
+  const bool d_enable;
+  metadata::metadata_sptr d_meta;
+  const std::string d_filename;
 
-  int
-  work(int noutput_items, gr_vector_const_void_star &input_items,
-       gr_vector_void_star &output_items);
+  void
+  handle_msg(pmt::pmt_t msg);
 };
 
 } // namespace satnogs
 } // namespace gr
 
-#endif /* INCLUDED_SATNOGS_IQ_SINK_IMPL_H */
+#endif /* INCLUDED_SATNOGS_METADATA_SINK_IMPL_H */
 

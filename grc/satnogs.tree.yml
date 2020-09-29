@@ -27,7 +27,6 @@
   - satnogs_frame_decoder
   - satnogs_frame_encoder
   - satnogs_frame_file_sink
-  - satnogs_metadata_sink
   - satnogs_iq_sink
   - satnogs_json_converter
   - satnogs_ogg_encoder
@@ -40,6 +39,9 @@
   - satnogs_whitening_ccsds
   - satnogs_whitening_g3ruh
   - satnogs_whitening
+  - Metadata:
+     - satnogs_metadata_sink
+     - variable_sigmf_metadata
   - Debug:
     - satnogs_cw_encoder
     - satnogs_debug_msg_source_raw

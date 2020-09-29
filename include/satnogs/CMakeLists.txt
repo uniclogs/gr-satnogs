@@ -57,13 +57,12 @@ list(APPEND HEADER_FILES
     golay24.h
     ieee802_15_4_encoder.h 
     ieee802_15_4_variant_decoder.h
-    metadata_sink.h
     iq_sink.h
-    sigmf_metadata.h 
     json_converter.h
     log.h
     lrpt_decoder.h
     lrpt_sync.h
+    metadata_sink.h 
     metadata.h
     morse.h
     moving_sum.h
@@ -75,6 +74,7 @@ list(APPEND HEADER_FILES
     ogg_source.h
     rs_encoder.h
     shift_reg.h
+    sigmf_metadata.h 
     sstv_pd120_sink.h
     tcp_rigctl_msg_source.h
     udp_msg_sink.h

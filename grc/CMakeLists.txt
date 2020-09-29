@@ -55,6 +55,7 @@ list(APPEND enabled_blocks
     satnogs_ogg_encoder.block.yml
     satnogs_ogg_source.block.yml
     satnogs_rs_encoder.block.yml
+    satnogs_sigmf_metadata.block.yml
     satnogs_sstv_pd120_sink.block.yml
     satnogs_tcp_rigctl_msg_source.block.yml
     satnogs_udp_msg_sink.block.yml

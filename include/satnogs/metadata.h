@@ -115,29 +115,38 @@ public:
   add_antenna_polarization(pmt::pmt_t &m, std::string polarization);
 
   static void
-  add_decoder_phase_delay(pmt::pmt_t &m, uint64_t phase);
+  add_phase_delay(pmt::pmt_t &m, uint64_t phase);
 
   static void
-  add_decoder_resampling_ratio(pmt::pmt_t &m, float ratio);
+  add_resampling_ratio(pmt::pmt_t &m, float ratio);
 
   static nlohmann::json
   to_json(const pmt::pmt_t &m);
 
   /*!
-   * Translates the gr-satnogs generic metadata. Must be implemented by the
-   * derived classes of metadata.
+   * Transforms the PMT metadata message of gr-satnogs to the appropriate form.
+   * The form and the storage is implementation specific
+   *
    * @param m the message containing a dictionary of gr-satnogs matadata
    */
-  virtual void translate_satnogs_metadata(pmt::pmt_t &m) = 0;
+  virtual void
+  transform(pmt::pmt_t &m) = 0;
 
   /*!
-   * Exports the translated metadata to the appropriate file format. The filename
-   * parameter is internally translated appropriately to meet the requirements
-   * of the specific metadata format. Must be implemented by the derived classes
-   * of metadata.
+   * Stores to file the metadata. The form of the data depends on the
+   * implementation
+   *
    * @param filename the full path to the metadata file
    */
-  virtual void export_metadata(const std::string &filename) = 0;
+  virtual void
+  to_file(const std::string &filename) = 0;
+
+  /*!
+   *
+   * @return string representation of the processed metadata
+   */
+  virtual const
+  std::string to_sting() = 0;
 
   virtual ~metadata();
 };
