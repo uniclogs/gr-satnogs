@@ -23,8 +23,9 @@
 #endif
 
 #include <gnuradio/io_signature.h>
+#include <volk/volk.h>
 #include "frame_decoder_impl.h"
-
+#include <satnogs/metadata.h>
 namespace gr {
 namespace satnogs {
 
@@ -41,9 +42,11 @@ frame_decoder::make(decoder::decoder_sptr decoder_object, int input_size)
 frame_decoder_impl::frame_decoder_impl(decoder::decoder_sptr decoder_object,
                                        int input_size) :
   gr::sync_block("frame_decoder",
-                 gr::io_signature::make(1, 1, input_size),
+                 gr::io_signature::make2(1, 2, input_size, sizeof(float)),
                  gr::io_signature::make(0, 0, 0)),
-  d_decoder(decoder_object)
+  d_decoder(decoder_object),
+  d_t_err(nullptr),
+  d_t_err_acc(0.0)
 {
   if (input_size != decoder_object->sizeof_input_item()) {
     throw std::invalid_argument(
@@ -65,6 +68,12 @@ frame_decoder_impl::frame_decoder_impl(decoder::decoder_sptr decoder_object,
   [this](pmt::pmt_t msg) {
     this->reset(msg);
   });
+
+  size_t alignment = volk_get_alignment();
+  d_t_err = (float *)volk_malloc(sizeof(float), alignment);
+  if (!d_t_err) {
+    throw std::runtime_error(alias() + ": could not allocate aligned memory");
+  }
 }
 
 /*
@@ -72,6 +81,7 @@ frame_decoder_impl::frame_decoder_impl(decoder::decoder_sptr decoder_object,
  */
 frame_decoder_impl::~frame_decoder_impl()
 {
+  volk_free(d_t_err);
 }
 
 void
@@ -87,7 +97,22 @@ frame_decoder_impl::work(int noutput_items,
 {
   const void *in = input_items[0];
   decoder_status_t status = d_decoder->decode(in, noutput_items);
+  /*
+   * If the timing error input port is available, accumulate the
+   * timing correction applied so far by the Symbol Sync block
+   */
+  if (input_items.size() > 1) {
+    *d_t_err = 0.0f;
+    volk_32f_accumulator_s32f(d_t_err, (const float *)input_items[1],
+                              noutput_items);
+    d_t_err_acc += *d_t_err;
+  }
+
   if (status.decode_success) {
+    if (input_items.size() > 1) {
+      metadata::add_symbol_timing_error(status.data,
+                                        d_t_err_acc / (nitems_read(0) + noutput_items));
+    }
     message_port_pub(pmt::mp("out"), status.data);
   }
 

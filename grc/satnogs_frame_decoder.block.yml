@@ -27,6 +27,12 @@ inputs:
   domain: stream
   dtype: ${itype}
   vlen: ${vlen}
+  
+- label: t_error
+  domain: stream
+  dtype: float
+  vlen: 1
+  optional: true
 
 - id: reset
   domain: message

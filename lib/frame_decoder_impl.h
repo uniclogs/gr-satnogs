@@ -40,6 +40,8 @@ public:
 
 private:
   decoder::decoder_sptr d_decoder;
+  float *d_t_err;
+  double d_t_err_acc;
 
   void
   reset(pmt::pmt_t m);
