@@ -56,6 +56,7 @@ public:
     ANTENNA_AZIMUTH,
     ANTENNA_ELEVATION,
     ANTENNA_POLARIZATION,
+    SYMBOL_TIMING_ERROR,
     KEYS_NUM
   } key_t;
 
@@ -119,6 +120,9 @@ public:
 
   static void
   add_resampling_ratio(pmt::pmt_t &m, float ratio);
+
+  static void
+  add_symbol_timing_error(pmt::pmt_t &m, double error);
 
   static nlohmann::json
   to_json(const pmt::pmt_t &m);

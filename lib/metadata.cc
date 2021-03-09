@@ -90,6 +90,8 @@ metadata::value(const key_t &k)
     return "decoder_phase";
   case DECODER_RESAMPLING_RATIO:
     return "decoder_resampling_ratio";
+  case SYMBOL_TIMING_ERROR:
+    return "symbol_timing_error";
   default:
     throw std::invalid_argument("metadata: invalid key");
   }
@@ -222,6 +224,13 @@ metadata::add_resampling_ratio(pmt::pmt_t &m, float ratio)
                     pmt::mp(ratio));
 }
 
+void
+metadata::add_symbol_timing_error(pmt::pmt_t &m, double error)
+{
+  m = pmt::dict_add(m, pmt::mp(value(SYMBOL_TIMING_ERROR)),
+                    pmt::from_double(error));
+}
+
 
 /**
  * Adds to the m the name and the version of the decoder dec
@@ -329,6 +338,11 @@ metadata::to_json(const pmt::pmt_t &m)
   v = pmt::dict_ref(m, pmt::mp(value(DECODER_VERSION)), pmt::PMT_NIL);
   if (!pmt::equal(v, pmt::PMT_NIL)) {
     j[value(DECODER_VERSION)] = pmt::symbol_to_string(v);
+  }
+
+  v = pmt::dict_ref(m, pmt::mp(value(SYMBOL_TIMING_ERROR)), pmt::PMT_NIL);
+  if (!pmt::equal(v, pmt::PMT_NIL)) {
+    j[value(SYMBOL_TIMING_ERROR)] = pmt::to_double(v);
   }
   return j;
 }

@@ -160,6 +160,12 @@ sigmf_metadata_impl::transform(pmt::pmt_t &m)
       new_annotation.access<::satnogs::AnnotationT> ().snr = pmt::to_float(v);
     }
 
+    v = pmt::dict_ref(m, pmt::mp(value(SYMBOL_TIMING_ERROR)), pmt::PMT_NIL);
+    if (!pmt::equal(v, pmt::PMT_NIL)) {
+      new_annotation.access<satnogs::AnnotationT> ().symbol_timing_error =
+        pmt::to_double(v);
+    }
+
     v = pmt::dict_ref(m, pmt::mp(value(ANTENNA_AZIMUTH)), pmt::PMT_NIL);
     if (!pmt::equal(v, pmt::PMT_NIL)) {
       new_annotation.access<antenna::AnnotationT> ().azimuth_angle =
