@@ -9,15 +9,19 @@
 namespace satnogs {
 
 struct Global;
+struct GlobalBuilder;
 struct GlobalT;
 
 struct Capture;
+struct CaptureBuilder;
 struct CaptureT;
 
 struct Annotation;
+struct AnnotationBuilder;
 struct AnnotationT;
 
 struct Descr;
+struct DescrBuilder;
 struct DescrT;
 
 inline const flatbuffers::TypeTable *GlobalTypeTable();
@@ -51,6 +55,7 @@ struct GlobalT : public flatbuffers::NativeTable {
 
 struct Global FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   typedef GlobalT NativeTableType;
+  typedef GlobalBuilder Builder;
   static const flatbuffers::TypeTable *MiniReflectTypeTable()
   {
     return GlobalTypeTable();
@@ -137,6 +142,7 @@ struct Global FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
 };
 
 struct GlobalBuilder {
+  typedef Global Table;
   flatbuffers::FlatBufferBuilder &fbb_;
   flatbuffers::uoffset_t start_;
   void add_station_id(uint32_t station_id)
@@ -269,6 +275,7 @@ struct CaptureT : public flatbuffers::NativeTable {
 
 struct Capture FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   typedef CaptureT NativeTableType;
+  typedef CaptureBuilder Builder;
   static const flatbuffers::TypeTable *MiniReflectTypeTable()
   {
     return CaptureTypeTable();
@@ -288,6 +295,7 @@ struct Capture FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
 };
 
 struct CaptureBuilder {
+  typedef Capture Table;
   flatbuffers::FlatBufferBuilder &fbb_;
   flatbuffers::uoffset_t start_;
   explicit CaptureBuilder(flatbuffers::FlatBufferBuilder &_fbb)
@@ -317,49 +325,49 @@ flatbuffers::Offset<Capture> CreateCapture(flatbuffers::FlatBufferBuilder &_fbb,
 
 struct AnnotationT : public flatbuffers::NativeTable {
   typedef Annotation TableType;
-  uint64_t decoder_symbol_erasures;
-  uint64_t decoder_corrected_bits;
-  std::string decoder_data;
+  std::string pdu;
   bool decoder_crc_valid;
   double frequency_offset;
-  double snr;
+  uint64_t decoder_corrected_bits;
   std::string time;
+  uint64_t decoder_symbol_erasures;
+  double snr;
+  std::string decoder_name;
+  std::string decoder_version;
+  double symbol_timing_error;
   AnnotationT()
-    : decoder_symbol_erasures(0),
-      decoder_corrected_bits(0),
-      decoder_crc_valid(false),
+    : decoder_crc_valid(false),
       frequency_offset(0.0),
-      snr(0.0)
+      decoder_corrected_bits(0),
+      decoder_symbol_erasures(0),
+      snr(0.0),
+      symbol_timing_error(0.0)
   {
   }
 };
 
 struct Annotation FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   typedef AnnotationT NativeTableType;
+  typedef AnnotationBuilder Builder;
   static const flatbuffers::TypeTable *MiniReflectTypeTable()
   {
     return AnnotationTypeTable();
   }
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
-    VT_DECODER_SYMBOL_ERASURES = 4,
-    VT_DECODER_CORRECTED_BITS = 6,
-    VT_DECODER_DATA = 8,
-    VT_DECODER_CRC_VALID = 10,
-    VT_FREQUENCY_OFFSET = 12,
-    VT_SNR = 14,
-    VT_TIME = 16
+    VT_PDU = 4,
+    VT_DECODER_CRC_VALID = 6,
+    VT_FREQUENCY_OFFSET = 8,
+    VT_DECODER_CORRECTED_BITS = 10,
+    VT_TIME = 12,
+    VT_DECODER_SYMBOL_ERASURES = 14,
+    VT_SNR = 16,
+    VT_DECODER_NAME = 18,
+    VT_DECODER_VERSION = 20,
+    VT_SYMBOL_TIMING_ERROR = 22
   };
-  uint64_t decoder_symbol_erasures() const
+  const flatbuffers::String *pdu() const
   {
-    return GetField<uint64_t>(VT_DECODER_SYMBOL_ERASURES, 0);
-  }
-  uint64_t decoder_corrected_bits() const
-  {
-    return GetField<uint64_t>(VT_DECODER_CORRECTED_BITS, 0);
-  }
-  const flatbuffers::String *decoder_data() const
-  {
-    return GetPointer<const flatbuffers::String *>(VT_DECODER_DATA);
+    return GetPointer<const flatbuffers::String *>(VT_PDU);
   }
   bool decoder_crc_valid() const
   {
@@ -369,26 +377,51 @@ struct Annotation FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   {
     return GetField<double>(VT_FREQUENCY_OFFSET, 0.0);
   }
-  double snr() const
+  uint64_t decoder_corrected_bits() const
   {
-    return GetField<double>(VT_SNR, 0.0);
+    return GetField<uint64_t>(VT_DECODER_CORRECTED_BITS, 0);
   }
   const flatbuffers::String *time() const
   {
     return GetPointer<const flatbuffers::String *>(VT_TIME);
   }
+  uint64_t decoder_symbol_erasures() const
+  {
+    return GetField<uint64_t>(VT_DECODER_SYMBOL_ERASURES, 0);
+  }
+  double snr() const
+  {
+    return GetField<double>(VT_SNR, 0.0);
+  }
+  const flatbuffers::String *decoder_name() const
+  {
+    return GetPointer<const flatbuffers::String *>(VT_DECODER_NAME);
+  }
+  const flatbuffers::String *decoder_version() const
+  {
+    return GetPointer<const flatbuffers::String *>(VT_DECODER_VERSION);
+  }
+  double symbol_timing_error() const
+  {
+    return GetField<double>(VT_SYMBOL_TIMING_ERROR, 0.0);
+  }
   bool Verify(flatbuffers::Verifier &verifier) const
   {
     return VerifyTableStart(verifier) &&
-           VerifyField<uint64_t>(verifier, VT_DECODER_SYMBOL_ERASURES) &&
-           VerifyField<uint64_t>(verifier, VT_DECODER_CORRECTED_BITS) &&
-           VerifyOffset(verifier, VT_DECODER_DATA) &&
-           verifier.VerifyString(decoder_data()) &&
+           VerifyOffset(verifier, VT_PDU) &&
+           verifier.VerifyString(pdu()) &&
            VerifyField<uint8_t>(verifier, VT_DECODER_CRC_VALID) &&
            VerifyField<double>(verifier, VT_FREQUENCY_OFFSET) &&
-           VerifyField<double>(verifier, VT_SNR) &&
+           VerifyField<uint64_t>(verifier, VT_DECODER_CORRECTED_BITS) &&
            VerifyOffset(verifier, VT_TIME) &&
            verifier.VerifyString(time()) &&
+           VerifyField<uint64_t>(verifier, VT_DECODER_SYMBOL_ERASURES) &&
+           VerifyField<double>(verifier, VT_SNR) &&
+           VerifyOffset(verifier, VT_DECODER_NAME) &&
+           verifier.VerifyString(decoder_name()) &&
+           VerifyOffset(verifier, VT_DECODER_VERSION) &&
+           verifier.VerifyString(decoder_version()) &&
+           VerifyField<double>(verifier, VT_SYMBOL_TIMING_ERROR) &&
            verifier.EndTable();
   }
   AnnotationT *UnPack(const flatbuffers::resolver_function_t *_resolver = nullptr)
@@ -401,21 +434,12 @@ struct Annotation FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
 };
 
 struct AnnotationBuilder {
+  typedef Annotation Table;
   flatbuffers::FlatBufferBuilder &fbb_;
   flatbuffers::uoffset_t start_;
-  void add_decoder_symbol_erasures(uint64_t decoder_symbol_erasures)
+  void add_pdu(flatbuffers::Offset<flatbuffers::String> pdu)
   {
-    fbb_.AddElement<uint64_t>(Annotation::VT_DECODER_SYMBOL_ERASURES,
-                              decoder_symbol_erasures, 0);
-  }
-  void add_decoder_corrected_bits(uint64_t decoder_corrected_bits)
-  {
-    fbb_.AddElement<uint64_t>(Annotation::VT_DECODER_CORRECTED_BITS,
-                              decoder_corrected_bits, 0);
-  }
-  void add_decoder_data(flatbuffers::Offset<flatbuffers::String> decoder_data)
-  {
-    fbb_.AddOffset(Annotation::VT_DECODER_DATA, decoder_data);
+    fbb_.AddOffset(Annotation::VT_PDU, pdu);
   }
   void add_decoder_crc_valid(bool decoder_crc_valid)
   {
@@ -426,13 +450,37 @@ struct AnnotationBuilder {
   {
     fbb_.AddElement<double>(Annotation::VT_FREQUENCY_OFFSET, frequency_offset, 0.0);
   }
-  void add_snr(double snr)
+  void add_decoder_corrected_bits(uint64_t decoder_corrected_bits)
   {
-    fbb_.AddElement<double>(Annotation::VT_SNR, snr, 0.0);
+    fbb_.AddElement<uint64_t>(Annotation::VT_DECODER_CORRECTED_BITS,
+                              decoder_corrected_bits, 0);
   }
   void add_time(flatbuffers::Offset<flatbuffers::String> time)
   {
     fbb_.AddOffset(Annotation::VT_TIME, time);
+  }
+  void add_decoder_symbol_erasures(uint64_t decoder_symbol_erasures)
+  {
+    fbb_.AddElement<uint64_t>(Annotation::VT_DECODER_SYMBOL_ERASURES,
+                              decoder_symbol_erasures, 0);
+  }
+  void add_snr(double snr)
+  {
+    fbb_.AddElement<double>(Annotation::VT_SNR, snr, 0.0);
+  }
+  void add_decoder_name(flatbuffers::Offset<flatbuffers::String> decoder_name)
+  {
+    fbb_.AddOffset(Annotation::VT_DECODER_NAME, decoder_name);
+  }
+  void add_decoder_version(flatbuffers::Offset<flatbuffers::String>
+                           decoder_version)
+  {
+    fbb_.AddOffset(Annotation::VT_DECODER_VERSION, decoder_version);
+  }
+  void add_symbol_timing_error(double symbol_timing_error)
+  {
+    fbb_.AddElement<double>(Annotation::VT_SYMBOL_TIMING_ERROR, symbol_timing_error,
+                            0.0);
   }
   explicit AnnotationBuilder(flatbuffers::FlatBufferBuilder &_fbb)
     : fbb_(_fbb)
@@ -450,46 +498,61 @@ struct AnnotationBuilder {
 
 inline flatbuffers::Offset<Annotation> CreateAnnotation(
   flatbuffers::FlatBufferBuilder &_fbb,
-  uint64_t decoder_symbol_erasures = 0,
-  uint64_t decoder_corrected_bits = 0,
-  flatbuffers::Offset<flatbuffers::String> decoder_data = 0,
+  flatbuffers::Offset<flatbuffers::String> pdu = 0,
   bool decoder_crc_valid = false,
   double frequency_offset = 0.0,
+  uint64_t decoder_corrected_bits = 0,
+  flatbuffers::Offset<flatbuffers::String> time = 0,
+  uint64_t decoder_symbol_erasures = 0,
   double snr = 0.0,
-  flatbuffers::Offset<flatbuffers::String> time = 0)
+  flatbuffers::Offset<flatbuffers::String> decoder_name = 0,
+  flatbuffers::Offset<flatbuffers::String> decoder_version = 0,
+  double symbol_timing_error = 0.0)
 {
   AnnotationBuilder builder_(_fbb);
+  builder_.add_symbol_timing_error(symbol_timing_error);
   builder_.add_snr(snr);
-  builder_.add_frequency_offset(frequency_offset);
-  builder_.add_decoder_corrected_bits(decoder_corrected_bits);
   builder_.add_decoder_symbol_erasures(decoder_symbol_erasures);
+  builder_.add_decoder_corrected_bits(decoder_corrected_bits);
+  builder_.add_frequency_offset(frequency_offset);
+  builder_.add_decoder_version(decoder_version);
+  builder_.add_decoder_name(decoder_name);
   builder_.add_time(time);
-  builder_.add_decoder_data(decoder_data);
+  builder_.add_pdu(pdu);
   builder_.add_decoder_crc_valid(decoder_crc_valid);
   return builder_.Finish();
 }
 
 inline flatbuffers::Offset<Annotation> CreateAnnotationDirect(
   flatbuffers::FlatBufferBuilder &_fbb,
-  uint64_t decoder_symbol_erasures = 0,
-  uint64_t decoder_corrected_bits = 0,
-  const char *decoder_data = nullptr,
+  const char *pdu = nullptr,
   bool decoder_crc_valid = false,
   double frequency_offset = 0.0,
+  uint64_t decoder_corrected_bits = 0,
+  const char *time = nullptr,
+  uint64_t decoder_symbol_erasures = 0,
   double snr = 0.0,
-  const char *time = nullptr)
+  const char *decoder_name = nullptr,
+  const char *decoder_version = nullptr,
+  double symbol_timing_error = 0.0)
 {
-  auto decoder_data__ = decoder_data ? _fbb.CreateString(decoder_data) : 0;
+  auto pdu__ = pdu ? _fbb.CreateString(pdu) : 0;
   auto time__ = time ? _fbb.CreateString(time) : 0;
+  auto decoder_name__ = decoder_name ? _fbb.CreateString(decoder_name) : 0;
+  auto decoder_version__ = decoder_version ? _fbb.CreateString(
+                             decoder_version) : 0;
   return satnogs::CreateAnnotation(
            _fbb,
-           decoder_symbol_erasures,
-           decoder_corrected_bits,
-           decoder_data__,
+           pdu__,
            decoder_crc_valid,
            frequency_offset,
+           decoder_corrected_bits,
+           time__,
+           decoder_symbol_erasures,
            snr,
-           time__);
+           decoder_name__,
+           decoder_version__,
+           symbol_timing_error);
 }
 
 flatbuffers::Offset<Annotation> CreateAnnotation(flatbuffers::FlatBufferBuilder
@@ -498,9 +561,9 @@ flatbuffers::Offset<Annotation> CreateAnnotation(flatbuffers::FlatBufferBuilder
 
 struct DescrT : public flatbuffers::NativeTable {
   typedef Descr TableType;
-  std::unique_ptr<GlobalT> global;
-  std::unique_ptr<AnnotationT> annotation;
-  std::unique_ptr<CaptureT> capture;
+  std::unique_ptr<satnogs::GlobalT> global;
+  std::unique_ptr<satnogs::AnnotationT> annotation;
+  std::unique_ptr<satnogs::CaptureT> capture;
   DescrT()
   {
   }
@@ -508,6 +571,7 @@ struct DescrT : public flatbuffers::NativeTable {
 
 struct Descr FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   typedef DescrT NativeTableType;
+  typedef DescrBuilder Builder;
   static const flatbuffers::TypeTable *MiniReflectTypeTable()
   {
     return DescrTypeTable();
@@ -517,17 +581,17 @@ struct Descr FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
     VT_ANNOTATION = 6,
     VT_CAPTURE = 8
   };
-  const Global *global() const
+  const satnogs::Global *global() const
   {
-    return GetPointer<const Global *>(VT_GLOBAL);
+    return GetPointer<const satnogs::Global *>(VT_GLOBAL);
   }
-  const Annotation *annotation() const
+  const satnogs::Annotation *annotation() const
   {
-    return GetPointer<const Annotation *>(VT_ANNOTATION);
+    return GetPointer<const satnogs::Annotation *>(VT_ANNOTATION);
   }
-  const Capture *capture() const
+  const satnogs::Capture *capture() const
   {
-    return GetPointer<const Capture *>(VT_CAPTURE);
+    return GetPointer<const satnogs::Capture *>(VT_CAPTURE);
   }
   bool Verify(flatbuffers::Verifier &verifier) const
   {
@@ -549,17 +613,18 @@ struct Descr FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
 };
 
 struct DescrBuilder {
+  typedef Descr Table;
   flatbuffers::FlatBufferBuilder &fbb_;
   flatbuffers::uoffset_t start_;
-  void add_global(flatbuffers::Offset<Global> global)
+  void add_global(flatbuffers::Offset<satnogs::Global> global)
   {
     fbb_.AddOffset(Descr::VT_GLOBAL, global);
   }
-  void add_annotation(flatbuffers::Offset<Annotation> annotation)
+  void add_annotation(flatbuffers::Offset<satnogs::Annotation> annotation)
   {
     fbb_.AddOffset(Descr::VT_ANNOTATION, annotation);
   }
-  void add_capture(flatbuffers::Offset<Capture> capture)
+  void add_capture(flatbuffers::Offset<satnogs::Capture> capture)
   {
     fbb_.AddOffset(Descr::VT_CAPTURE, capture);
   }
@@ -579,9 +644,9 @@ struct DescrBuilder {
 
 inline flatbuffers::Offset<Descr> CreateDescr(
   flatbuffers::FlatBufferBuilder &_fbb,
-  flatbuffers::Offset<Global> global = 0,
-  flatbuffers::Offset<Annotation> annotation = 0,
-  flatbuffers::Offset<Capture> capture = 0)
+  flatbuffers::Offset<satnogs::Global> global = 0,
+  flatbuffers::Offset<satnogs::Annotation> annotation = 0,
+  flatbuffers::Offset<satnogs::Capture> capture = 0)
 {
   DescrBuilder builder_(_fbb);
   builder_.add_capture(capture);
@@ -596,9 +661,10 @@ flatbuffers::Offset<Descr> CreateDescr(flatbuffers::FlatBufferBuilder &_fbb,
 inline GlobalT *Global::UnPack(const flatbuffers::resolver_function_t
                                *_resolver) const
 {
-  auto _o = new GlobalT();
-  UnPackTo(_o, _resolver);
-  return _o;
+  std::unique_ptr<satnogs::GlobalT> _o = std::unique_ptr<satnogs::GlobalT>
+                                         (new GlobalT());
+  UnPackTo(_o.get(), _resolver);
+  return _o.release();
 }
 
 inline void Global::UnPackTo(GlobalT *_o,
@@ -609,55 +675,55 @@ inline void Global::UnPackTo(GlobalT *_o,
   {
     auto _e = station_id();
     _o->station_id = _e;
-  };
+  }
   {
     auto _e = observation_id();
     _o->observation_id = _e;
-  };
+  }
   {
     auto _e = network_url();
     if (_e) {
       _o->network_url = _e->str();
     }
-  };
+  }
   {
     auto _e = tle();
     if (_e) {
       _o->tle = _e->str();
     }
-  };
+  }
   {
     auto _e = transmitter();
     if (_e) {
       _o->transmitter = _e->str();
     }
-  };
+  }
   {
     auto _e = encoding();
     if (_e) {
       _o->encoding = _e->str();
     }
-  };
+  }
   {
     auto _e = client_version();
     if (_e) {
       _o->client_version = _e->str();
     }
-  };
+  }
   {
     auto _e = observation_timeframe();
     if (_e) {
       _o->observation_timeframe = _e->str();
     }
-  };
+  }
   {
     auto _e = decoder_phase();
     _o->decoder_phase = _e;
-  };
+  }
   {
     auto _e = decoder_resampling_ratio();
     _o->decoder_resampling_ratio = _e;
-  };
+  }
 }
 
 inline flatbuffers::Offset<Global> Global::Pack(flatbuffers::FlatBufferBuilder
@@ -708,9 +774,10 @@ inline flatbuffers::Offset<Global> CreateGlobal(flatbuffers::FlatBufferBuilder
 inline CaptureT *Capture::UnPack(const flatbuffers::resolver_function_t
                                  *_resolver) const
 {
-  auto _o = new CaptureT();
-  UnPackTo(_o, _resolver);
-  return _o;
+  std::unique_ptr<satnogs::CaptureT> _o = std::unique_ptr<satnogs::CaptureT>
+                                          (new CaptureT());
+  UnPackTo(_o.get(), _resolver);
+  return _o.release();
 }
 
 inline void Capture::UnPackTo(CaptureT *_o,
@@ -744,9 +811,10 @@ inline flatbuffers::Offset<Capture> CreateCapture(flatbuffers::FlatBufferBuilder
 inline AnnotationT *Annotation::UnPack(const flatbuffers::resolver_function_t
                                        *_resolver) const
 {
-  auto _o = new AnnotationT();
-  UnPackTo(_o, _resolver);
-  return _o;
+  std::unique_ptr<satnogs::AnnotationT> _o =
+    std::unique_ptr<satnogs::AnnotationT>(new AnnotationT());
+  UnPackTo(_o.get(), _resolver);
+  return _o.release();
 }
 
 inline void Annotation::UnPackTo(AnnotationT *_o,
@@ -755,37 +823,53 @@ inline void Annotation::UnPackTo(AnnotationT *_o,
   (void)_o;
   (void)_resolver;
   {
-    auto _e = decoder_symbol_erasures();
-    _o->decoder_symbol_erasures = _e;
-  };
-  {
-    auto _e = decoder_corrected_bits();
-    _o->decoder_corrected_bits = _e;
-  };
-  {
-    auto _e = decoder_data();
+    auto _e = pdu();
     if (_e) {
-      _o->decoder_data = _e->str();
+      _o->pdu = _e->str();
     }
-  };
+  }
   {
     auto _e = decoder_crc_valid();
     _o->decoder_crc_valid = _e;
-  };
+  }
   {
     auto _e = frequency_offset();
     _o->frequency_offset = _e;
-  };
+  }
   {
-    auto _e = snr();
-    _o->snr = _e;
-  };
+    auto _e = decoder_corrected_bits();
+    _o->decoder_corrected_bits = _e;
+  }
   {
     auto _e = time();
     if (_e) {
       _o->time = _e->str();
     }
-  };
+  }
+  {
+    auto _e = decoder_symbol_erasures();
+    _o->decoder_symbol_erasures = _e;
+  }
+  {
+    auto _e = snr();
+    _o->snr = _e;
+  }
+  {
+    auto _e = decoder_name();
+    if (_e) {
+      _o->decoder_name = _e->str();
+    }
+  }
+  {
+    auto _e = decoder_version();
+    if (_e) {
+      _o->decoder_version = _e->str();
+    }
+  }
+  {
+    auto _e = symbol_timing_error();
+    _o->symbol_timing_error = _e;
+  }
 }
 
 inline flatbuffers::Offset<Annotation> Annotation::Pack(
@@ -807,31 +891,39 @@ inline flatbuffers::Offset<Annotation> CreateAnnotation(
     const flatbuffers::rehasher_function_t *__rehasher;
   } _va = { &_fbb, _o, _rehasher};
   (void)_va;
-  auto _decoder_symbol_erasures = _o->decoder_symbol_erasures;
-  auto _decoder_corrected_bits = _o->decoder_corrected_bits;
-  auto _decoder_data = _o->decoder_data.empty() ? 0 : _fbb.CreateString(
-                         _o->decoder_data);
+  auto _pdu = _o->pdu.empty() ? 0 : _fbb.CreateString(_o->pdu);
   auto _decoder_crc_valid = _o->decoder_crc_valid;
   auto _frequency_offset = _o->frequency_offset;
-  auto _snr = _o->snr;
+  auto _decoder_corrected_bits = _o->decoder_corrected_bits;
   auto _time = _o->time.empty() ? 0 : _fbb.CreateString(_o->time);
+  auto _decoder_symbol_erasures = _o->decoder_symbol_erasures;
+  auto _snr = _o->snr;
+  auto _decoder_name = _o->decoder_name.empty() ? 0 : _fbb.CreateString(
+                         _o->decoder_name);
+  auto _decoder_version = _o->decoder_version.empty() ? 0 : _fbb.CreateString(
+                            _o->decoder_version);
+  auto _symbol_timing_error = _o->symbol_timing_error;
   return satnogs::CreateAnnotation(
            _fbb,
-           _decoder_symbol_erasures,
-           _decoder_corrected_bits,
-           _decoder_data,
+           _pdu,
            _decoder_crc_valid,
            _frequency_offset,
+           _decoder_corrected_bits,
+           _time,
+           _decoder_symbol_erasures,
            _snr,
-           _time);
+           _decoder_name,
+           _decoder_version,
+           _symbol_timing_error);
 }
 
 inline DescrT *Descr::UnPack(const flatbuffers::resolver_function_t *_resolver)
 const
 {
-  auto _o = new DescrT();
-  UnPackTo(_o, _resolver);
-  return _o;
+  std::unique_ptr<satnogs::DescrT> _o = std::unique_ptr<satnogs::DescrT>
+                                        (new DescrT());
+  UnPackTo(_o.get(), _resolver);
+  return _o.release();
 }
 
 inline void Descr::UnPackTo(DescrT *_o,
@@ -842,21 +934,21 @@ inline void Descr::UnPackTo(DescrT *_o,
   {
     auto _e = global();
     if (_e) {
-      _o->global = std::unique_ptr<GlobalT>(_e->UnPack(_resolver));
+      _o->global = std::unique_ptr<satnogs::GlobalT>(_e->UnPack(_resolver));
     }
-  };
+  }
   {
     auto _e = annotation();
     if (_e) {
-      _o->annotation = std::unique_ptr<AnnotationT>(_e->UnPack(_resolver));
+      _o->annotation = std::unique_ptr<satnogs::AnnotationT>(_e->UnPack(_resolver));
     }
-  };
+  }
   {
     auto _e = capture();
     if (_e) {
-      _o->capture = std::unique_ptr<CaptureT>(_e->UnPack(_resolver));
+      _o->capture = std::unique_ptr<satnogs::CaptureT>(_e->UnPack(_resolver));
     }
-  };
+  }
 }
 
 inline flatbuffers::Offset<Descr> Descr::Pack(flatbuffers::FlatBufferBuilder
@@ -931,25 +1023,31 @@ inline const flatbuffers::TypeTable *CaptureTypeTable()
 inline const flatbuffers::TypeTable *AnnotationTypeTable()
 {
   static const flatbuffers::TypeCode type_codes[] = {
-    { flatbuffers::ET_ULONG, 0, -1 },
-    { flatbuffers::ET_ULONG, 0, -1 },
     { flatbuffers::ET_STRING, 0, -1 },
     { flatbuffers::ET_BOOL, 0, -1 },
     { flatbuffers::ET_DOUBLE, 0, -1 },
+    { flatbuffers::ET_ULONG, 0, -1 },
+    { flatbuffers::ET_STRING, 0, -1 },
+    { flatbuffers::ET_ULONG, 0, -1 },
     { flatbuffers::ET_DOUBLE, 0, -1 },
-    { flatbuffers::ET_STRING, 0, -1 }
+    { flatbuffers::ET_STRING, 0, -1 },
+    { flatbuffers::ET_STRING, 0, -1 },
+    { flatbuffers::ET_DOUBLE, 0, -1 }
   };
   static const char *const names[] = {
-    "decoder_symbol_erasures",
-    "decoder_corrected_bits",
-    "decoder_data",
+    "pdu",
     "decoder_crc_valid",
     "frequency_offset",
+    "decoder_corrected_bits",
+    "time",
+    "decoder_symbol_erasures",
     "snr",
-    "time"
+    "decoder_name",
+    "decoder_version",
+    "symbol_timing_error"
   };
   static const flatbuffers::TypeTable tt = {
-    flatbuffers::ST_TABLE, 7, type_codes, nullptr, nullptr, names
+    flatbuffers::ST_TABLE, 10, type_codes, nullptr, nullptr, names
   };
   return &tt;
 }
@@ -962,9 +1060,9 @@ inline const flatbuffers::TypeTable *DescrTypeTable()
     { flatbuffers::ET_SEQUENCE, 0, 2 }
   };
   static const flatbuffers::TypeFunction type_refs[] = {
-    GlobalTypeTable,
-    AnnotationTypeTable,
-    CaptureTypeTable
+    satnogs::GlobalTypeTable,
+    satnogs::AnnotationTypeTable,
+    satnogs::CaptureTypeTable
   };
   static const char *const names[] = {
     "global",

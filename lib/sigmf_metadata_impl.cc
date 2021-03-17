@@ -115,7 +115,7 @@ sigmf_metadata_impl::transform(pmt::pmt_t &m)
     if (!pmt::equal(v, pmt::PMT_NIL)) {
       uint8_t *b = (uint8_t *) pmt::blob_data(v);
       size_t len = pmt::blob_length(v);
-      new_annotation.access<::satnogs::AnnotationT> ().decoder_data =
+      new_annotation.access<::satnogs::AnnotationT> ().pdu =
         base64_encode(b, len);
     }
 
@@ -162,8 +162,20 @@ sigmf_metadata_impl::transform(pmt::pmt_t &m)
 
     v = pmt::dict_ref(m, pmt::mp(value(SYMBOL_TIMING_ERROR)), pmt::PMT_NIL);
     if (!pmt::equal(v, pmt::PMT_NIL)) {
-      new_annotation.access<satnogs::AnnotationT> ().symbol_timing_error =
+      new_annotation.access<::satnogs::AnnotationT> ().symbol_timing_error =
         pmt::to_double(v);
+    }
+
+    v = pmt::dict_ref(m, pmt::mp(value(DECODER_NAME)), pmt::PMT_NIL);
+    if (!pmt::equal(v, pmt::PMT_NIL)) {
+      new_annotation.access<::satnogs::AnnotationT> ().decoder_name =
+        pmt::symbol_to_string(v);
+    }
+
+    v = pmt::dict_ref(m, pmt::mp(value(DECODER_VERSION)), pmt::PMT_NIL);
+    if (!pmt::equal(v, pmt::PMT_NIL)) {
+      new_annotation.access<::satnogs::AnnotationT> ().decoder_version =
+        pmt::symbol_to_string(v);
     }
 
     v = pmt::dict_ref(m, pmt::mp(value(ANTENNA_AZIMUTH)), pmt::PMT_NIL);
