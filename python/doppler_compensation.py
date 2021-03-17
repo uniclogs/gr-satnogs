@@ -25,7 +25,7 @@ from gnuradio.filter import firdes
 from gnuradio.filter import pfb
 from . import satnogs_swig as satnogs
 import weakref
-
+import math
 
 class doppler_compensation(gr.hier_block2):
     """ Doppler compensation and resampling block
@@ -90,30 +90,54 @@ class doppler_compensation(gr.hier_block2):
                         "less or equal the device sampling rate")
             raise AttributeError
         
-        if(lo_offset > samp_rate // 2):
+        if(abs(lo_offset) > samp_rate // 2):
             gr.log.info("satnogs.doppler_compensation: The LO offset frequency "
                         "should be less than samp_rate/2")
             raise AttributeError
         
+        if(sat_freq < 1):
+            gr.log.info("satnogs.doppler_compensation: Invalid satellite frequency")
+            raise AttributeError
+        
+        # Compute roughly the maximum Doppler shift. For that we use an (extreme)
+        # elliptic LEO with a relative speed of 10 km/s 
+        max_doppler = (10e3/3e8) * sat_freq
+        decimation = max(1, math.ceil(samp_rate / (out_samp_rate +abs(lo_offset) + max_doppler)))
+        decimated_samp_rate = samp_rate / decimation
+        
+        if(decimation > 1):
+            # As we now that we are going to only decimate, we use a LPF
+            # filter instead of a resampler taking care of the passband
+            # to avoid aliasing in order to save some CPU resources
+            passband = out_samp_rate / 2 + abs(lo_offset) + max_doppler
+            self.dec = filter.fir_filter_ccf(decimation,
+                firdes.low_pass(1, samp_rate,
+                                passband,
+                                passband/4,
+                                firdes.WIN_HAMMING))
+        
         if fine_correction:
             self.doppler = satnogs.doppler_correction_cc(sat_freq,
                                                          lo_offset,
-                                                         samp_rate,
-                                                         min(4000, max(100, samp_rate/ 200)))
+                                                         decimated_samp_rate,
+                                                         min(4000, max(100, decimated_samp_rate/ 200)))
         else:
             self.doppler = satnogs.coarse_doppler_correction_cc(sat_freq,
                                                                 lo_offset,
-                                                                samp_rate)                                                                
+                                                                decimated_samp_rate)                                                                
 
         self.pfb_rs = pfb.arb_resampler_ccf(
-            out_samp_rate / samp_rate,
+            out_samp_rate / decimated_samp_rate,
             taps=None,
             flt_size=32)
         self.pfb_rs.declare_sample_delay(0)
 
         # We need the Doppler correction block to compensate the LO offset 
         # even if Doppler compensation is disabled
-        self.connect((self, 0), (self.doppler, 0), (self.pfb_rs, 0), (self, 0))
+        if(decimation > 1):
+            self.connect((self, 0), (self.dec, 0), (self.doppler, 0), (self.pfb_rs, 0), (self, 0))
+        else:
+            self.connect((self, 0), (self.doppler, 0), (self.pfb_rs, 0), (self, 0))
 
         if(compensate):
             self.msg_connect(weakref.proxy(self), "doppler",
