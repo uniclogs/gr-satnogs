@@ -145,7 +145,7 @@ find_package(Volk REQUIRED)
 find_package(OggVorbis REQUIRED)
 find_package(PNG REQUIRED)
 find_package(png++ REQUIRED)
-find_package(nlohmann_json REQUIRED)
+find_package(nlohmann_json 3.5.0 REQUIRED)
 
 ########################################################################
 # Include or not into the module blocks for debugging
