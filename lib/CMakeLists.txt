@@ -37,6 +37,8 @@ list(APPEND satnogs_sources
     ax100_decoder.cc
     ax100_mode5.cc
     ax100_mode6.cc
+    ax100_encoder.cc
+    ax100_mode5_encoder.cc
     ax25_decoder.cc
     ax25_encoder.cc
     ber_calculator_impl.cc
