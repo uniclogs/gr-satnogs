@@ -23,8 +23,8 @@
 
 #include <satnogs/api.h>
 #include <satnogs/encoder.h>
-#include <satnogs/shift_reg.h>
 #include <satnogs/crc.h>
+#include <satnogs/whitening.h>
 
 #include <vector>
 
@@ -42,6 +42,11 @@ public:
              const std::vector<uint8_t> &sync,
              crc::crc_t crc,
              bool enable_rs);
+
+  static encoder::encoder_sptr
+  mode6_make(size_t preamble_len, size_t postamble_len,
+             whitening::whitening_sptr scrambler, bool scramble,
+             bool nrzi, crc::crc_t crc);
 
 };
 
