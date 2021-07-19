@@ -11,6 +11,7 @@
     - variable_ax25_encoder
     - variable_ax100_mode5_encoder
     - variable_ax100_mode6_encoder
+    - variable_usp_encoder
     - variable_ieee802_15_4_encoder
     - variable_rs_encoder
   - Satellites:

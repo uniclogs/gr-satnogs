@@ -40,6 +40,7 @@ list(APPEND satnogs_sources
     ax100_encoder.cc
     ax100_mode5_encoder.cc
     ax100_mode6_encoder.cc
+    usp_encoder.cc
     ax25_decoder.cc
     ax25_encoder.cc
     ber_calculator_impl.cc
@@ -59,6 +60,7 @@ list(APPEND satnogs_sources
     frame_encoder_impl.cc
     frame_file_sink_impl.cc
     golay24.cc
+    reed_muller.cc
     ieee802_15_4_encoder.cc
     ieee802_15_4_variant_decoder.cc
     iq_sink_impl.cc

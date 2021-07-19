@@ -39,6 +39,7 @@ list(APPEND HEADER_FILES
     ax25_encoder.h
     ax100_decoder.h
     ax100_encoder.h
+    usp_encoder.h
     base64.h
     ber_calculator.h
     coarse_doppler_correction_cc.h
