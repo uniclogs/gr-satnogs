@@ -71,6 +71,7 @@ list(APPEND satnogs_sources
     noaa_apt_sink_impl.cc
     ogg_encoder_impl.cc
     ogg_source_impl.cc
+    reed_muller.cc
     rs_encoder.cc
     shift_reg.cc
     sstv_pd120_sink_impl.cc
@@ -151,6 +152,7 @@ include(GrTest)
 list(APPEND test_satnogs_sources
     qa_crc.cc
     qa_golay24.cc
+    qa_reed_muller.cc
     qa_whitening.cc
 )
 

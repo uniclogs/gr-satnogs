@@ -73,6 +73,7 @@ list(APPEND HEADER_FILES
     noaa_apt_sink.h
     ogg_encoder.h
     ogg_source.h
+    reed_muller.h
     rs_encoder.h
     shift_reg.h
     sigmf_metadata.h 
