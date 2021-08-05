@@ -111,6 +111,7 @@ target_link_libraries(gnuradio-satnogs
     ${PNG_LIBRARIES}
     ${png++_LIBRARIES}
     nlohmann_json::nlohmann_json
+    ${ITPP_LIBRARIES}
 )
 
 target_include_directories(gnuradio-satnogs
@@ -147,12 +148,13 @@ message(STATUS "Building for version: ${VERSION} / ${LIBVER}")
 include(GrTest)
 
 # If your unit tests require special include paths, add them here
-#include_directories()
+include_directories(${ITPP_INCLUDE_DIRS})
 # List all files that contain Boost.UTF unit tests here
 list(APPEND test_satnogs_sources
     qa_crc.cc
     qa_golay24.cc
     qa_reed_muller.cc
+    qa_utils.cc
     qa_whitening.cc
 )
 

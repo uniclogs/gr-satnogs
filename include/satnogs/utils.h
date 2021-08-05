@@ -23,7 +23,212 @@
 
 #include <cstdint>
 #include <cstdlib>
+#include <cmath>
 #include <arpa/inet.h>
+#include <itpp/itbase.h>
+
+template<class T, class U, bool S>
+class utils_helper {
+public:
+  static size_t
+  packed_to_unpacked(T out, const U in, size_t len)
+  {
+    return 0;
+  }
+
+  static size_t
+  unpacked_to_packed(U out, const T in, size_t len)
+  {
+    return 0;
+  }
+};
+
+template<>
+class utils_helper<uint8_t *, uint8_t *, false> {
+public:
+  static size_t
+  packed_to_unpacked(uint8_t *out, const uint8_t *in, size_t len)
+  {
+    if (!out || !in || !len) {
+      return 0;
+    }
+
+    for (size_t i = 0; i < len; i++) {
+      *out++ = (in[i] >> 7) & 0x1;
+      *out++ = (in[i] >> 6) & 0x1;
+      *out++ = (in[i] >> 5) & 0x1;
+      *out++ = (in[i] >> 4) & 0x1;
+      *out++ = (in[i] >> 3) & 0x1;
+      *out++ = (in[i] >> 2) & 0x1;
+      *out++ = (in[i] >> 1) & 0x1;
+      *out++ = in[i] & 0x1;
+    }
+
+    return len * 8;
+  }
+
+  static size_t
+  unpacked_to_packed(uint8_t *out, const uint8_t *in, size_t len)
+  {
+    if (!out || !in || !len) {
+      return 0;
+    }
+
+    struct h {
+      uint8_t shift: 3;
+    } x = {.shift = 7};
+
+    memset(out, 0, static_cast<size_t>(std::ceil(len / 8.0)));
+    for (size_t i = 0; i < len; i++) {
+      out[i / 8] |= ((in[i] & 0x1) << x.shift--);
+    }
+
+    return static_cast<size_t>(std::ceil(len / 8.0));
+  }
+};
+
+template<>
+class utils_helper<int8_t *, uint8_t *, true> {
+public:
+  static size_t
+  packed_to_unpacked(int8_t *out, const uint8_t *in, size_t len)
+  {
+    if (!out || !in || !len) {
+      return 0;
+    }
+
+    for (size_t i = 0; i < len; ++i) {
+      *out++ = (((in[i] >> 7) & 0x1) * 255) - 128;
+      *out++ = (((in[i] >> 6) & 0x1) * 255) - 128;
+      *out++ = (((in[i] >> 5) & 0x1) * 255) - 128;
+      *out++ = (((in[i] >> 4) & 0x1) * 255) - 128;
+      *out++ = (((in[i] >> 3) & 0x1) * 255) - 128;
+      *out++ = (((in[i] >> 2) & 0x1) * 255) - 128;
+      *out++ = (((in[i] >> 1) & 0x1) * 255) - 128;
+      *out++ = ((in[i] & 0x1) * 255) - 128;
+    }
+
+    return len * 8;
+  }
+
+  static size_t
+  unpacked_to_packed(uint8_t *out, const int8_t *in, size_t len)
+  {
+    if (!out || !in || !len) {
+      return 0;
+    }
+
+    struct h {
+      uint8_t shift: 3;
+    } x = {.shift = 7};
+
+    memset(out, 0, static_cast<size_t>(std::ceil(len / 8.0)));
+    for (size_t i = 0; i < len; i++) {
+      uint8_t bit = in[i] > 0 ? 1 : 0;
+      out[i / 8] |= (bit << x.shift--);
+    }
+
+    return static_cast<size_t>(std::ceil(len / 8.0));
+  }
+};
+
+template<>
+class utils_helper<itpp::Vec<uint8_t>&, itpp::bvec &, false> {
+public:
+  static size_t
+  packed_to_unpacked(itpp::Vec<uint8_t> &out, const itpp::bvec &in,
+                     size_t len = 0)
+  {
+    if (!out.size() || !in.size()) {
+      return 0;
+    }
+
+    size_t j = 0;
+    for (size_t i = 0; i < in.size(); i++) {
+      out[j++] = (in[i] >> 7) & 0x1;
+      out[j++] = (in[i] >> 6) & 0x1;
+      out[j++] = (in[i] >> 5) & 0x1;
+      out[j++] = (in[i] >> 4) & 0x1;
+      out[j++] = (in[i] >> 3) & 0x1;
+      out[j++] = (in[i] >> 2) & 0x1;
+      out[j++] = (in[i] >> 1) & 0x1;
+      out[j++] = static_cast<bool>(in[i] & itpp::bin(0x1));
+    }
+
+    return j;
+  }
+
+  static size_t
+  unpacked_to_packed(itpp::bvec &out, const itpp::Vec<uint8_t> &in,
+                     size_t len = 0)
+  {
+    if (!out.size() || !in.size()) {
+      return 0;
+    }
+
+    struct h {
+      uint8_t shift: 3;
+    } x = {.shift = 7};
+
+    for (size_t i = 0; i < static_cast<size_t>(std::ceil(in.size() / 8.0)); i++) {
+      out[i] = 0;
+    }
+    for (size_t i = 0; i < in.size(); i++) {
+      ;
+      out[i / 8] |= ((in[i] & 0x1) << x.shift--);
+    }
+
+    return static_cast<size_t>(std::ceil(in.size() / 8.0));
+  }
+};
+
+template<>
+class utils_helper<itpp::Vec<int8_t>&, itpp::bvec &, true> {
+public:
+  static size_t
+  packed_to_unpacked(itpp::Vec<int8_t> &out, const itpp::bvec &in, size_t len = 0)
+  {
+    if (!out.size() || !in.size()) {
+      return 0;
+    }
+
+    size_t j = 0;
+    for (size_t i = 0; i < in.size(); ++i) {
+      out[j++] = (((in[i] >> 7) & 0x1) * 255) - 128;
+      out[j++] = (((in[i] >> 6) & 0x1) * 255) - 128;
+      out[j++] = (((in[i] >> 5) & 0x1) * 255) - 128;
+      out[j++] = (((in[i] >> 4) & 0x1) * 255) - 128;
+      out[j++] = (((in[i] >> 3) & 0x1) * 255) - 128;
+      out[j++] = (((in[i] >> 2) & 0x1) * 255) - 128;
+      out[j++] = (((in[i] >> 1) & 0x1) * 255) - 128;
+      out[j++] = (static_cast<bool>(in[i] & itpp::bin(0x1)) * 255) - 128;
+    }
+
+    return j;
+  }
+
+  static size_t
+  unpacked_to_packed(itpp::bvec &out, const itpp::Vec<int8_t> &in, size_t len = 0)
+  {
+    if (!out.size() || !in.size()) {
+      return 0;
+    }
+
+    struct h {
+      uint8_t shift: 3;
+    } x = {.shift = 7};
+
+    for (size_t i = 0; i < static_cast<size_t>(std::ceil(in.size() / 8.0)); i++) {
+      out[i] = 0;
+    }
+    for (size_t i = 0; i < in.size(); i++) {
+      uint8_t bit = in[i] > 0 ? 1 : 0;
+      out[i / 8] |= (bit << x.shift--);
+    }
+
+    return static_cast<size_t>(std::ceil(in.size() / 8.0));
+  }
+};
 
 namespace gr {
 
@@ -60,6 +265,34 @@ public:
 
   static void
   print_pdu(const uint8_t *buf, size_t len);
+
+  /**
+   * Template function that unpack the bits of the list-like object with numbers in
+   * @param out the list with the unpacked bits
+   * @param in the list with the packed bits
+   * @param len the size of the in
+   * @return the size of the out
+   */
+  template<class T, class U, bool S>
+  static size_t
+  packed_to_unpacked(T out, const U in, size_t len = 0)
+  {
+    return utils_helper<T, U, S>::packed_to_unpacked(out, in, len);
+  }
+
+  /**
+   * Template function that pack the bits of the list-like object with numbers in
+   * @param out the list with the packed bits
+   * @param in the list with the unpacked bits
+   * @param len the size of the in
+   * @return the size of the out
+   */
+  template<class T, class U, bool S>
+  static size_t
+  unpacked_to_packed(T out, const U in, size_t len = 0)
+  {
+    return utils_helper<U, T, S>::unpacked_to_packed(out, in, len);
+  }
 
 private:
   static constexpr uint8_t s_bytes_reversed[256] = {

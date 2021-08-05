@@ -57,7 +57,8 @@ test:
       python3-dev
       python3-six
       swig
-      nlohmann-json3-dev      
+      nlohmann-json3-dev
+      libitpp-dev
     
   script:
     - mkdir -p build
@@ -87,7 +88,7 @@ debian:
     - echo "$GITLAB_CI_APT_REPOSITORY" > /etc/apt/sources.list.d/${GITLAB_CI_OBS_PROJECT}.list
     - apt-key adv --fetch-keys "$GITLAB_CI_APT_KEY_URL"
     - apt-get -q update
-    - apt-get -qy install devscripts git-buildpackage
+    - apt-get -qy install devscripts git-buildpackage libitpp-dev
   script:
     - mk-build-deps -i -r -t "apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends -y"
     - PACKAGE_VERSION="$CI_COMMIT_TAG"
@@ -113,7 +114,7 @@ deploy:
   image: ${GITLAB_CI_IMAGE_DEBIAN}
   before_script:
     - apt-get -q update
-    - apt-get -qy install osc
+    - apt-get -qy install osc libitpp-dev
   script:
     - |
       cat <<-EOF > ~/.oscrc
