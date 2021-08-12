@@ -44,6 +44,8 @@ list(APPEND satnogs_sources
     ax25_encoder.cc
     ber_calculator_impl.cc
     coarse_doppler_correction_cc_impl.cc
+    conv_decoder.cc
+    conv_encoder.cc
     convolutional_deinterleaver.cc
     crc_async_impl.cc
     crc.cc
@@ -151,6 +153,7 @@ include(GrTest)
 include_directories(${ITPP_INCLUDE_DIRS})
 # List all files that contain Boost.UTF unit tests here
 list(APPEND test_satnogs_sources
+    qa_conv_coding.cc
     qa_crc.cc
     qa_golay24.cc
     qa_reed_muller.cc

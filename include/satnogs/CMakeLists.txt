@@ -43,6 +43,8 @@ list(APPEND HEADER_FILES
     ber_calculator.h
     coarse_doppler_correction_cc.h
     config.h
+    conv_decoder.h
+    conv_encoder.h
     convolutional_deinterleaver.h
     crc_async.h
     crc.h
