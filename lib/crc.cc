@@ -246,6 +246,18 @@ crc::crc32_c(const uint8_t *data, size_t len)
   return crc ^ 0xFFFFFFFF;
 }
 
+/**
+ * @fn size_t append(crc_t, uint8_t*, const uint8_t*, size_t, bool)
+ *
+ * Appends a CRC at the end of the buffer
+ * @param t the CRC type
+ * @param out the output buffer
+ * @param data the input buffer
+ * @param len the size of the input buffer in bytes
+ * @param nbo if set to true, the CRC will be appended in network byte order, otherwise
+ * in the native byte order
+ * @return the number of bytes appended
+ */
 size_t
 crc::append(crc_t t, uint8_t *out, const uint8_t *data, size_t len,
             bool nbo)
@@ -262,7 +274,7 @@ crc::append(crc_t t, uint8_t *out, const uint8_t *data, size_t len,
     return sizeof(x);
   }
   case CRC16_AUG_CCITT: {
-    uint16_t x = crc16_ccitt(data, len);
+    uint16_t x = crc16_aug_ccitt(data, len);
     if (nbo) {
       x = htons(x);
     }
@@ -300,6 +312,88 @@ crc::append(crc_t t, uint8_t *out, const uint8_t *data, size_t len,
     }
     memcpy(out, &x, sizeof(x));
     return sizeof(x);
+  }
+  default:
+    throw std::invalid_argument("crc: Invalid CRC method");
+  }
+}
+
+
+/**
+ * @fn bool check(crc_t, const uint8_t*, size_t, bool)
+ *
+ * Checks for the validity of the buffer containing at its end a CRC.
+ * @param t the CRC type
+ * @param data the buffer containing the data and the CRC bytes at the end
+ * @param len the length of the buffer including the CRC bytes
+ * @param nbo if set to true. the method assumes Network Byte Order at the CRC field,
+ * otherwise the native endianess is used
+ * @return true if the CRC is correct, false otherwise
+ */
+bool
+crc::check(crc_t t, const uint8_t *data, size_t len, bool nbo)
+{
+  if (len + 1 < crc_size(t)) {
+    throw std::invalid_argument("crc: Invalid payload length");
+  }
+  const size_t payload_len = len -  crc_size(t);
+  const size_t crc_len = crc_size(t);
+  switch (t) {
+  case CRC_NONE:
+    return true;
+  case CRC16_CCITT: {
+    uint16_t x = crc16_ccitt(data, payload_len);
+    uint16_t crc_recv;
+    memcpy(&crc_recv, data + payload_len, crc_len);
+    if (nbo) {
+      x = htons(x);
+    }
+    return x == crc_recv;
+  }
+  case CRC16_AUG_CCITT: {
+    uint16_t x = crc16_aug_ccitt(data, payload_len);
+    uint16_t crc_recv;
+    memcpy(&crc_recv, data + payload_len, crc_len);
+    if (nbo) {
+      x = htons(x);
+    }
+    return x == crc_recv;
+  }
+  case CRC16_CCITT_REVERSED: {
+    uint16_t x = crc16_ccitt_reversed(data, payload_len);
+    uint16_t crc_recv;
+    memcpy(&crc_recv, data + payload_len, crc_len);
+    if (nbo) {
+      x = htons(x);
+    }
+    return x == crc_recv;
+  }
+  case CRC16_AX25: {
+    uint16_t x = crc16_ax25(data, payload_len);
+    uint16_t crc_recv;
+    memcpy(&crc_recv, data + payload_len, crc_len);
+    if (nbo) {
+      x = htons(x);
+    }
+    return x == crc_recv;
+  }
+  case CRC16_IBM: {
+    uint16_t x = crc16_ibm(data, payload_len);
+    uint16_t crc_recv;
+    memcpy(&crc_recv, data + payload_len, crc_len);
+    if (nbo) {
+      x = htons(x);
+    }
+    return x == crc_recv;
+  }
+  case CRC32_C: {
+    uint32_t x = crc32_c(data, payload_len);
+    uint32_t crc_recv;
+    memcpy(&crc_recv, data + payload_len, crc_len);
+    if (nbo) {
+      x = htonl(x);
+    }
+    return x == crc_recv;
   }
   default:
     throw std::invalid_argument("crc: Invalid CRC method");

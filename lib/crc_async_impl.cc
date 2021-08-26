@@ -119,55 +119,7 @@ crc_async_impl::check(pmt::pmt_t msg)
   size_t pdu_len(0);
   const uint8_t *pdu = (const uint8_t *) pmt::uniform_vector_elements(b, pdu_len);
 
-  uint16_t crc16_c;
-  uint16_t crc16_received;
-  uint32_t crc32_c;
-  uint32_t crc32_received;
-  switch (d_crc) {
-  case crc::CRC_NONE:
-    break;
-  case crc::CRC16_CCITT:
-    crc16_c = crc::crc16_ccitt(pdu, pdu_len - 2);
-    memcpy(&crc16_received, pdu + pdu_len - 2, 2);
-    crc16_received = ntohs(crc16_received);
-    if (crc16_c != crc16_received) {
-      return;
-    }
-    break;
-  case crc::CRC16_AUG_CCITT:
-    crc16_c = crc::crc16_aug_ccitt(pdu, pdu_len - 2);
-    memcpy(&crc16_received, pdu + pdu_len - 2, 2);
-    crc16_received = ntohs(crc16_received);
-    if (crc16_c != crc16_received) {
-      return;
-    }
-    break;
-  case crc::CRC16_CCITT_REVERSED:
-    crc16_c = crc::crc16_ccitt_reversed(pdu, pdu_len - 2);
-    memcpy(&crc16_received, pdu + pdu_len - 2, 2);
-    crc16_received = ntohs(crc16_received);
-    if (crc16_c != crc16_received) {
-      return;
-    }
-    break;
-  case crc::CRC16_IBM:
-    crc16_c = crc::crc16_ibm(pdu, pdu_len - 2);
-    memcpy(&crc16_received, pdu  + pdu_len - 2, 2);
-    crc16_received = ntohs(crc16_received);
-    if (crc16_c != crc16_received) {
-      return;
-    }
-    break;
-  case crc::CRC32_C:
-    crc32_c = crc::crc32_c(pdu, pdu_len - 4);
-    memcpy(&crc32_received, pdu + pdu_len - 4, 4);
-    crc32_received = ntohl(crc32_received);
-    if (crc32_c != crc32_received) {
-      return;
-    }
-    break;
-  default:
-    throw std::runtime_error("crc_async: Invalid CRC");
+  if (!crc::check(d_crc, pdu, pdu_len)) {
     return;
   }
 

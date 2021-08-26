@@ -67,6 +67,9 @@ public:
   static size_t
   append(crc_t t, uint8_t *out, const uint8_t *data, size_t len, bool nbo = true);
 
+  static bool
+  check(crc_t t, const uint8_t *data, size_t len, bool nbo = true);
+
 private:
   static const uint16_t crc16_ccitt_table_reverse[256];
   static const uint16_t crc16_ccitt_table[256];
