@@ -23,7 +23,6 @@
 
 #include <satnogs/api.h>
 #include <gnuradio/block.h>
-
 #include <string>
 
 namespace gr {

@@ -19,7 +19,6 @@
  */
 
 #include "ber_calculator_impl.h"
-
 #include <random>
 #include <cstring>
 #include <satnogs/crc.h>
@@ -38,7 +37,6 @@ namespace satnogs {
  * test continues until the user terminates the flowgraph
  * @param skip skip the given number frames at the start of the experiment.
  * Useful to deal with buffering and alignment issues
- *
  * @return shared pointer to a BER calculator block
  */
 ber_calculator::sptr
@@ -110,9 +108,11 @@ ber_calculator_impl::create_pdu()
 
   memcpy(d.data(), &d_cnt, sizeof(uint64_t));
   d_cnt++;
-  uint32_t crc = crc::crc32_c(d.data(), d_frame_size - sizeof(uint32_t));
-  memcpy(d.data() + d_frame_size - sizeof(uint32_t), &crc, sizeof(uint32_t));
-  whitening::whitening_sptr w = whitening::make_ccsds(true);
+  const size_t crc_size = crc::crc_size(crc::crc_t::CRC32_C);
+  crc::append(crc::crc_t::CRC32_C, d.data() + d_frame_size - crc_size,
+              d.data(), d_frame_size - crc_size);
+  /* CCSDS variant to avoid using the same scrambler by an encoder */
+  whitening::whitening_sptr w = whitening::make(0xA9, 0xAA, 7, true);
   w->scramble(d.data(), d.data(), d_frame_size);
   message_port_pub(pmt::mp("pdu"), pmt::cons(pmt::PMT_NIL,
                    pmt::init_u8vector(d_frame_size, d)));
@@ -162,12 +162,10 @@ ber_calculator_impl::received_pdu(pmt::pmt_t msg)
     return;
   }
 
-  whitening::whitening_sptr w = whitening::make_ccsds(true);
+  /* CCSDS variant to avoid using the same scrambler by an encoder */
+  whitening::whitening_sptr w = whitening::make(0xA9, 0xAA, 7, true);
   w->descramble(d, d, d_frame_size);
-  uint32_t crc = crc::crc32_c(d, d_frame_size - sizeof(uint32_t));
-  uint32_t crc_recv = 0;
-  memcpy(&crc_recv, d + d_frame_size - sizeof(uint32_t), sizeof(uint32_t));
-  if (crc != crc_recv) {
+  if (!crc::check(crc::crc_t::CRC32_C, d, d_frame_size)) {
     d_inval_cnt++;
     return;
   }
