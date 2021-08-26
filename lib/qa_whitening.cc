@@ -27,7 +27,8 @@ namespace satnogs {
 
 #define LEN 512
 
-BOOST_AUTO_TEST_CASE(whitening_ccsds)
+void
+whitening_ccsds(bool msb)
 {
   std::random_device rd;
   std::mt19937 mt(rd());
@@ -41,11 +42,65 @@ BOOST_AUTO_TEST_CASE(whitening_ccsds)
   uint8_t descrambled[LEN];
 
   for (size_t i = 0; i < LEN; i++) {
-    orig[i] = 0;
+    orig[i] = uni(mt);
   }
 
   scr->scramble(scrambled, orig, LEN);
   descr->descramble(descrambled, scrambled, LEN);
+
+  printf("Original: ");
+  for (size_t i = 0; i < LEN; i++) {
+    printf("0x%02x ", orig[i]);
+  }
+  printf("\n");
+
+  printf("Scrambled: ");
+  for (size_t i = 0; i < LEN; i++) {
+    printf("0x%02x ", scrambled[i]);
+  }
+  printf("\n");
+
+  printf("Descrambled: ");
+  for (size_t i = 0; i < LEN; i++) {
+    printf("0x%02x ", descrambled[i]);
+  }
+  printf("\n");
+
+  for (size_t i = 0; i < LEN; i++) {
+    BOOST_REQUIRE(orig[i] == descrambled[i]);
+  }
+}
+
+
+BOOST_AUTO_TEST_CASE(whitening_ccsds_msb)
+{
+  whitening_ccsds(true);
+}
+
+BOOST_AUTO_TEST_CASE(whitening_ccsds_lsb)
+{
+  whitening_ccsds(false);
+}
+
+BOOST_AUTO_TEST_CASE(whitening_ccsds_unpacked)
+{
+  std::random_device rd;
+  std::mt19937 mt(rd());
+  std::uniform_int_distribution<uint8_t> uni(0, 1);
+
+  whitening::whitening_sptr scr = whitening::make_ccsds();
+  whitening::whitening_sptr descr = whitening::make_ccsds();
+
+  uint8_t orig[LEN];
+  uint8_t scrambled[LEN];
+  uint8_t descrambled[LEN];
+
+  for (size_t i = 0; i < LEN; i++) {
+    orig[i] = uni(mt);
+  }
+
+  scr->scramble_one_bit_per_byte(scrambled, orig, LEN);
+  descr->descramble_one_bit_per_byte(descrambled, scrambled, LEN);
 
   printf("Original: ");
   for (size_t i = 0; i < LEN; i++) {
