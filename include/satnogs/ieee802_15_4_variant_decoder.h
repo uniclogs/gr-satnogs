@@ -70,6 +70,8 @@ public:
    *
    * @param max_len the maximum allowed decode-able frame length
    *
+   * @param rs if set, the decoder will perform RS(255,223) decoding prior the descrambling and the CRC
+   *
    * @return shared pointer of the decoder
    */
   static decoder::decoder_sptr
@@ -81,7 +83,8 @@ public:
        whitening::whitening_sptr descrambler,
        bool var_len = true,
        size_t max_len = 1024,
-       bool drop_invalid = true);
+       bool drop_invalid = true,
+       bool rs = false);
 
   ieee802_15_4_variant_decoder(const std::vector<uint8_t> &preamble,
                                size_t preamble_threshold,
@@ -91,7 +94,8 @@ public:
                                whitening::whitening_sptr descrambler,
                                bool var_len = true,
                                size_t max_len = 1024,
-                               bool drop_invalid = true);
+                               bool drop_invalid = true,
+                               bool rs = false);
   ~ieee802_15_4_variant_decoder();
 
   decoder_status_t
@@ -126,6 +130,7 @@ private:
   whitening::whitening_sptr     d_descrambler;
   const bool                    d_var_len;
   const bool                    d_drop_invalid;
+  const bool          d_rs;
   size_t                        d_len;
   size_t                        d_length_field_len;
   decoding_state_t              d_state;

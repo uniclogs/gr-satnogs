@@ -26,6 +26,7 @@
 #include <satnogs/log.h>
 #include <satnogs/ieee802_15_4_variant_decoder.h>
 #include <satnogs/metadata.h>
+#include <satnogs/libfec/fec.h>
 
 #include <arpa/inet.h>
 
@@ -42,12 +43,13 @@ ieee802_15_4_variant_decoder::make(const std::vector<uint8_t> &preamble,
                                    whitening::whitening_sptr descrambler,
                                    bool var_len,
                                    size_t max_len,
-                                   bool drop_invalid)
+                                   bool drop_invalid,
+                                   bool rs)
 {
   return decoder::decoder_sptr(
            new ieee802_15_4_variant_decoder(preamble, preamble_threshold,
                sync, sync_threshold, crc,
-               descrambler, var_len, max_len, drop_invalid));
+               descrambler, var_len, max_len, drop_invalid, rs));
 }
 
 ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
@@ -57,7 +59,7 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
   size_t sync_threshold,
   crc::crc_t crc,
   whitening::whitening_sptr descrambler,
-  bool var_len, size_t max_len, bool drop_invalid) :
+  bool var_len, size_t max_len, bool drop_invalid, bool rs) :
   decoder("IEEE-802.15.4", "1.0", sizeof(uint8_t), max_len),
   d_preamble(preamble.size() * 8),
   d_preamble_shift_reg(preamble.size() * 8),
@@ -71,6 +73,7 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
   d_descrambler(descrambler),
   d_var_len(var_len),
   d_drop_invalid(drop_invalid),
+  d_rs(rs),
   d_len(max_len + crc::crc_size(crc)),
   d_length_field_len(0),
   d_state(SEARCHING),
@@ -307,13 +310,28 @@ ieee802_15_4_variant_decoder::decode_payload(decoder_status_t &status,
     b |= in[i * 8 + 6] << 1;
     b |= in[i * 8 + 7];
     d_pdu[d_cnt++] = b;
+    status.consumed = (i + 1) * 8;
+
     if (d_cnt == d_len + d_length_field_len) {
+      if (d_rs) {
+        if (d_len > 255) {
+          throw std::runtime_error("ieee802_15_4_variant_decoder: Unsupported runtime error");
+        }
+        int ret = decode_rs_8(d_pdu, NULL, 0, 255 - d_len);
+        if (ret < 0) {
+          reset();
+          return;
+        }
+        metadata::add_symbol_erasures(status.data, ret);
+        d_len -= 32;
+      }
+
       if (d_descrambler) {
         d_descrambler->descramble(d_pdu + d_length_field_len,
                                   d_pdu + d_length_field_len, d_len);
       }
 
-      status.consumed = (i + 1) * 8;
+
       metadata::add_decoder(status.data, this);
       metadata::add_time_iso8601(status.data);
       metadata::add_sample_start(status.data, d_frame_start_idx);
