@@ -43,6 +43,7 @@ Then to build from source use:
 ```bash 
 sudo apt install -y \
       libboost-dev \
+      libitpp-dev \
       libboost-date-time-dev \
       libboost-filesystem-dev \
       libboost-program-options-dev \
@@ -69,6 +70,7 @@ sudo apt install -y \
 ```bash
 sudo zypper in -y \
       boost-devel \
+      itpp-devel \
       libboost_filesystem-devel \
       libboost_system-devel \
       libboost_thread-devel \
