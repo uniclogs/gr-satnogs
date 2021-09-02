@@ -136,7 +136,8 @@ use the `lib64` folder to store the 64-bit versions of their dynamic libraries.
 On the other hand, distributions like Ubuntu do the exact opposite. They use
 `lib` directory for the libraries of the native architecture and place the 32-bit versions
 on the `lib32` directory. In any case the correct library directory suffix
-can be specified with the `LIB_SUFFIX` variable. For example:
+can be specified with the `LIB_SUFFIX` variable. For example (and in case you're using 
+openSuSE Tumbleweed):
 
 ```bash
 cmake -DLIB_SUFFIX=64 -DCMAKE_INSTALL_PREFIX=/usr -DINCLUDE_DEBUG_BLOCKS=OFF ..
