@@ -299,6 +299,7 @@ ieee802_15_4_variant_decoder::decode_payload(decoder_status_t &status,
     const uint8_t *in, int len)
 {
   const int s = len / 8;
+  size_t flen = d_len;
   for (int i = 0; i < s; i++) {
     uint8_t b = 0x0;
     b = in[i * 8] << 7;
@@ -312,23 +313,23 @@ ieee802_15_4_variant_decoder::decode_payload(decoder_status_t &status,
     d_pdu[d_cnt++] = b;
     status.consumed = (i + 1) * 8;
 
-    if (d_cnt == d_len + d_length_field_len) {
+    if (d_cnt == flen + d_length_field_len) {
       if (d_rs) {
-        if (d_len > 255) {
+        if (flen > 255) {
           throw std::runtime_error("ieee802_15_4_variant_decoder: Unsupported runtime error");
         }
-        int ret = decode_rs_8(d_pdu, NULL, 0, 255 - d_len);
+        int ret = decode_rs_8(d_pdu + d_length_field_len, NULL, 0, 255 - flen);
         if (ret < 0) {
           reset();
           return;
         }
         metadata::add_symbol_erasures(status.data, ret);
-        d_len -= 32;
+        flen -= 32;
       }
 
       if (d_descrambler) {
         d_descrambler->descramble(d_pdu + d_length_field_len,
-                                  d_pdu + d_length_field_len, d_len);
+                                  d_pdu + d_length_field_len, flen);
       }
 
 
@@ -341,7 +342,7 @@ ieee802_15_4_variant_decoder::decode_payload(decoder_status_t &status,
       if (check_crc()) {
         status.decode_success = true;
         metadata::add_pdu(status.data, d_pdu + d_length_field_len,
-                          d_len - crc::crc_size(d_crc));
+                          flen - crc::crc_size(d_crc));
         metadata::add_crc_valid(status.data, true);
       }
       else if (!d_drop_invalid) {
@@ -359,6 +360,9 @@ ieee802_15_4_variant_decoder::decode_payload(decoder_status_t &status,
 bool
 ieee802_15_4_variant_decoder::check_crc()
 {
+  if (d_rs) {
+    return crc::check(d_crc, d_pdu, d_len + d_length_field_len - 32);
+  }
   return crc::check(d_crc, d_pdu, d_len + d_length_field_len);
 }
 
