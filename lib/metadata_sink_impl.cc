@@ -22,62 +22,53 @@
 #include "config.h"
 #endif
 
-#include <gnuradio/io_signature.h>
 #include "metadata_sink_impl.h"
+#include <gnuradio/io_signature.h>
 
 namespace gr {
 namespace satnogs {
 
-metadata_sink::sptr
-metadata_sink::make(metadata::metadata_sptr meta,
-                    const std::string &file)
+metadata_sink::sptr metadata_sink::make(metadata::metadata_sptr meta,
+                                        const std::string& file)
 {
-  return gnuradio::get_initial_sptr(
-           new metadata_sink_impl(meta, file));
+    return gnuradio::get_initial_sptr(new metadata_sink_impl(meta, file));
 }
 
 /*
  * The private constructor
  */
 metadata_sink_impl::metadata_sink_impl(metadata::metadata_sptr meta,
-                                       const std::string &file) :
-  gr::block("metadata_sink",
-            gr::io_signature::make(0, 0, 0),
-            gr::io_signature::make(0, 0, 0)),
-  d_enable(meta != nullptr),
-  d_meta(meta),
-  d_filename(file)
+                                       const std::string& file)
+    : gr::block("metadata_sink",
+                gr::io_signature::make(0, 0, 0),
+                gr::io_signature::make(0, 0, 0)),
+      d_enable(meta != nullptr),
+      d_meta(meta),
+      d_filename(file)
 {
-  message_port_register_in(pmt::mp("meta"));
-  set_msg_handler(pmt::mp("meta"), [this](pmt::pmt_t msg) {
-    this->handle_msg(msg);
-  });
+    message_port_register_in(pmt::mp("meta"));
+    set_msg_handler(pmt::mp("meta"), [this](pmt::pmt_t msg) { this->handle_msg(msg); });
 }
 
 /*
  * Our virtual destructor.
  */
-metadata_sink_impl::~metadata_sink_impl()
+metadata_sink_impl::~metadata_sink_impl() {}
+
+bool metadata_sink_impl::stop()
 {
+    if (d_enable) {
+        d_meta->to_file(d_filename);
+    }
+    return true;
 }
 
-bool
-metadata_sink_impl::stop()
+void metadata_sink_impl::handle_msg(pmt::pmt_t msg)
 {
-  if (d_enable) {
-    d_meta->to_file(d_filename);
-  }
-  return true;
-}
-
-void
-metadata_sink_impl::handle_msg(pmt::pmt_t msg)
-{
-  if (d_enable) {
-    d_meta->transform(msg);
-  }
+    if (d_enable) {
+        d_meta->transform(msg);
+    }
 }
 
 } /* namespace satnogs */
 } /* namespace gr */
-

@@ -21,46 +21,40 @@
 #define LIB_BER_CALCULATOR_IMPL_H_
 
 #include <satnogs/ber_calculator.h>
-#include <deque>
 #include <cstdint>
+#include <deque>
 
 namespace gr {
 namespace satnogs {
 
-class ber_calculator_impl : public ber_calculator {
+class ber_calculator_impl : public ber_calculator
+{
 public:
-  ber_calculator_impl(size_t frame_size = 64, size_t nframes = 0,
-                      size_t skip = 10);
+    ber_calculator_impl(size_t frame_size = 64, size_t nframes = 0, size_t skip = 10);
 
-  ~ber_calculator_impl();
+    ~ber_calculator_impl();
 
-  bool
-  stop();
+    bool stop();
 
 private:
-  const size_t d_frame_size;
-  const size_t d_nframes;
-  const size_t d_skip;
-  uint64_t d_cnt;
-  uint64_t d_inval_cnt;
-  uint64_t d_last_ack;
-  uint64_t d_dropped;
-  uint64_t d_received;
+    const size_t d_frame_size;
+    const size_t d_nframes;
+    const size_t d_skip;
+    uint64_t d_cnt;
+    uint64_t d_inval_cnt;
+    uint64_t d_last_ack;
+    uint64_t d_dropped;
+    uint64_t d_received;
 
-  void
-  create_pdu();
+    void create_pdu();
 
-  void
-  received_pdu(pmt::pmt_t msg);
+    void received_pdu(pmt::pmt_t msg);
 
-  double
-  fer();
+    double fer();
 
-  double
-  ber();
+    double ber();
 
-  void
-  print_stats();
+    void print_stats();
 };
 
 } /* namespace satnogs */

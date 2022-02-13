@@ -27,30 +27,31 @@
 namespace gr {
 namespace satnogs {
 
-class ogg_encoder_impl : public ogg_encoder {
+class ogg_encoder_impl : public ogg_encoder
+{
 private:
-  // Nothing to declare in this block.
-  ogg_stream_state d_os;
-  ogg_page d_og;
-  ogg_packet d_op;
+    // Nothing to declare in this block.
+    ogg_stream_state d_os;
+    ogg_page d_og;
+    ogg_packet d_op;
 
-  vorbis_info d_vi;
-  vorbis_comment d_vc;
+    vorbis_info d_vi;
+    vorbis_comment d_vc;
 
-  vorbis_dsp_state d_vd;
-  vorbis_block d_vb;
-  FILE *d_out;
-  double d_samp_rate;
-  float d_quality;
+    vorbis_dsp_state d_vd;
+    vorbis_block d_vb;
+    FILE* d_out;
+    double d_samp_rate;
+    float d_quality;
 
 public:
-  ogg_encoder_impl(char *filename, double samp_rate, float quality);
-  ~ogg_encoder_impl();
+    ogg_encoder_impl(char* filename, double samp_rate, float quality);
+    ~ogg_encoder_impl();
 
-  // Where all the action really happens
-  int
-  work(int noutput_items, gr_vector_const_void_star &input_items,
-       gr_vector_void_star &output_items);
+    // Where all the action really happens
+    int work(int noutput_items,
+             gr_vector_const_void_star& input_items,
+             gr_vector_void_star& output_items);
 };
 
 } // namespace satnogs

@@ -26,20 +26,19 @@
 namespace gr {
 namespace satnogs {
 
-class crc_async_impl : public crc_async {
+class crc_async_impl : public crc_async
+{
 
 public:
-  crc_async_impl(crc::crc_t crc, bool check);
-  ~crc_async_impl();
+    crc_async_impl(crc::crc_t crc, bool check);
+    ~crc_async_impl();
 
 private:
-  crc::crc_t d_crc;
+    crc::crc_t d_crc;
 
-  void
-  append(pmt::pmt_t msg);
+    void append(pmt::pmt_t msg);
 
-  void
-  check(pmt::pmt_t msg);
+    void check(pmt::pmt_t msg);
 };
 
 } // namespace satnogs

@@ -23,57 +23,55 @@
 #include "config.h"
 #endif
 
-#include <gnuradio/io_signature.h>
 #include "debug_msg_source_raw_impl.h"
+#include <gnuradio/io_signature.h>
 
-#include <thread>
 #include <chrono>
+#include <thread>
 
 namespace gr {
 namespace satnogs {
 
 debug_msg_source_raw::sptr
-debug_msg_source_raw::make(const std::vector<uint8_t> &msg, double delay,
-                           bool repeat)
+debug_msg_source_raw::make(const std::vector<uint8_t>& msg, double delay, bool repeat)
 {
-  return gnuradio::get_initial_sptr(
-           new debug_msg_source_raw_impl(msg, delay, repeat));
+    return gnuradio::get_initial_sptr(new debug_msg_source_raw_impl(msg, delay, repeat));
 }
 
 /*
  * The private constructor
  */
-debug_msg_source_raw_impl::debug_msg_source_raw_impl(
-  const std::vector<uint8_t> &msg, double delay, bool repeat) :
-  gr::block("debug_msg_source_raw", gr::io_signature::make(0, 0, 0),
-            gr::io_signature::make(0, 0, 0)),
-  d_buf_len(msg.size()),
-  d_delay(delay),
-  d_repeat(repeat),
-  d_running(true)
+debug_msg_source_raw_impl::debug_msg_source_raw_impl(const std::vector<uint8_t>& msg,
+                                                     double delay,
+                                                     bool repeat)
+    : gr::block("debug_msg_source_raw",
+                gr::io_signature::make(0, 0, 0),
+                gr::io_signature::make(0, 0, 0)),
+      d_buf_len(msg.size()),
+      d_delay(delay),
+      d_repeat(repeat),
+      d_running(true)
 {
-  d_buf = new uint8_t[msg.size()];
-  memcpy(d_buf, msg.data(), msg.size());
-  message_port_register_out(pmt::mp("msg"));
-  boost::shared_ptr<boost::thread> (
-    new boost::thread(
-      boost::bind(&debug_msg_source_raw_impl::msg_sender, this)));
+    d_buf = new uint8_t[msg.size()];
+    memcpy(d_buf, msg.data(), msg.size());
+    message_port_register_out(pmt::mp("msg"));
+    boost::shared_ptr<boost::thread>(
+        new boost::thread(boost::bind(&debug_msg_source_raw_impl::msg_sender, this)));
 }
 
-void
-debug_msg_source_raw_impl::msg_sender()
+void debug_msg_source_raw_impl::msg_sender()
 {
-  pmt::pmt_t msg = pmt::make_blob(d_buf, d_buf_len);
-  if (d_repeat) {
-    while (d_running) {
-      std::this_thread::sleep_for(std::chrono::milliseconds((size_t)(d_delay * 1e3)));
-      message_port_pub(pmt::mp("msg"), msg);
+    pmt::pmt_t msg = pmt::make_blob(d_buf, d_buf_len);
+    if (d_repeat) {
+        while (d_running) {
+            std::this_thread::sleep_for(
+                std::chrono::milliseconds((size_t)(d_delay * 1e3)));
+            message_port_pub(pmt::mp("msg"), msg);
+        }
+    } else {
+        std::this_thread::sleep_for(std::chrono::milliseconds((size_t)(d_delay * 1e3)));
+        message_port_pub(pmt::mp("msg"), msg);
     }
-  }
-  else {
-    std::this_thread::sleep_for(std::chrono::milliseconds((size_t)(d_delay * 1e3)));
-    message_port_pub(pmt::mp("msg"), msg);
-  }
 }
 
 /*
@@ -81,11 +79,10 @@ debug_msg_source_raw_impl::msg_sender()
  */
 debug_msg_source_raw_impl::~debug_msg_source_raw_impl()
 {
-  d_running = false;
-  d_thread->join();
-  delete[] d_buf;
+    d_running = false;
+    d_thread->join();
+    delete[] d_buf;
 }
 
 } /* namespace satnogs */
 } /* namespace gr */
-

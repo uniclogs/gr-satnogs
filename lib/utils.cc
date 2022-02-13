@@ -22,11 +22,11 @@
 #include "config.h"
 #endif
 
-#include <satnogs/utils.h>
-#include <cstring>
+#include <gnuradio/satnogs/utils.h>
+#include <arpa/inet.h>
 #include <cmath>
 #include <cstdio>
-#include <arpa/inet.h>
+#include <cstring>
 
 namespace gr {
 namespace satnogs {
@@ -39,68 +39,59 @@ constexpr uint8_t utils::s_bytes_reversed[];
  * @param estimation the estimated value
  * @return the mean absolute percentage error
  */
-double
-utils::mape(double ref, double estimation)
+double utils::mape(double ref, double estimation)
 {
-  return std::abs(ref - estimation) / ref;
+    return std::abs(ref - estimation) / ref;
 }
 
-uint64_t
-utils::htonll(uint64_t x)
+uint64_t utils::htonll(uint64_t x)
 {
-  if (1 == htonl(1)) {
-    return x;
-  }
-  return ((((uint64_t)htonl(x)) & 0xFFFFFFFF) << 32) | htonl(x >> 32);
+    if (1 == htonl(1)) {
+        return x;
+    }
+    return ((((uint64_t)htonl(x)) & 0xFFFFFFFF) << 32) | htonl(x >> 32);
 }
 
-uint64_t
-utils::ntohll(uint64_t x)
+uint64_t utils::ntohll(uint64_t x)
 {
-  if (1 == htonl(1)) {
-    return x;
-  }
-  return ((((uint64_t)ntohl(x)) & 0xFFFFFFFF) << 32) | ntohl(x >> 32);
+    if (1 == htonl(1)) {
+        return x;
+    }
+    return ((((uint64_t)ntohl(x)) & 0xFFFFFFFF) << 32) | ntohl(x >> 32);
 }
 
 /**
  * Counts the number of active bits in x
  * @param x the number to count the number of active bits
  */
-uint32_t
-utils::bit_count(uint32_t x)
+uint32_t utils::bit_count(uint32_t x)
 {
-  /*
-   * Some more magic from
-   * http://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetParallel
-   */
-  x = x - ((x >> 1) & 0x55555555);
-  x = (x & 0x33333333) + ((x >> 2) & 0x33333333);
-  return (((x + (x >> 4)) & 0x0F0F0F0F) * 0x01010101) >> 24;
+    /*
+     * Some more magic from
+     * http://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetParallel
+     */
+    x = x - ((x >> 1) & 0x55555555);
+    x = (x & 0x33333333) + ((x >> 2) & 0x33333333);
+    return (((x + (x >> 4)) & 0x0F0F0F0F) * 0x01010101) >> 24;
 }
 
 /**
  * Reverse the bits of the byte b.
  * @param b the byte to be mirrored.
  */
-uint8_t
-utils::reverse_byte(uint8_t b)
-{
-  return s_bytes_reversed[b];
-}
+uint8_t utils::reverse_byte(uint8_t b) { return s_bytes_reversed[b]; }
 
 /**
  * Reverse the bits of the 32-bit number i
  * @param i the 32-bit value to mirror
  * @return mirrored i
  */
-uint32_t
-utils::reverse_uint32_bytes(uint32_t i)
+uint32_t utils::reverse_uint32_bytes(uint32_t i)
 {
-  return (s_bytes_reversed[i & 0xff] << 24)
-         | (s_bytes_reversed[(i >> 8) & 0xff] << 16)
-         | (s_bytes_reversed[(i >> 16) & 0xff] << 8)
-         | (s_bytes_reversed[(i >> 24) & 0xff]);
+    return (s_bytes_reversed[i & 0xff] << 24) |
+           (s_bytes_reversed[(i >> 8) & 0xff] << 16) |
+           (s_bytes_reversed[(i >> 16) & 0xff] << 8) |
+           (s_bytes_reversed[(i >> 24) & 0xff]);
 }
 
 /**
@@ -108,24 +99,21 @@ utils::reverse_uint32_bytes(uint32_t i)
  * @param x the 64-bit value to mirror
  * @return mirrored x
  */
-uint64_t
-reverse_uint64_bytes(uint64_t x)
+uint64_t reverse_uint64_bytes(uint64_t x)
 {
-  x = (x & 0x00000000FFFFFFFF) << 32 | (x & 0xFFFFFFFF00000000) >> 32;
-  x = (x & 0x0000FFFF0000FFFF) << 16 | (x & 0xFFFF0000FFFF0000) >> 16;
-  x = (x & 0x00FF00FF00FF00FF) << 8 | (x & 0xFF00FF00FF00FF00) >> 8;
-  return x;
+    x = (x & 0x00000000FFFFFFFF) << 32 | (x & 0xFFFFFFFF00000000) >> 32;
+    x = (x & 0x0000FFFF0000FFFF) << 16 | (x & 0xFFFF0000FFFF0000) >> 16;
+    x = (x & 0x00FF00FF00FF00FF) << 8 | (x & 0xFF00FF00FF00FF00) >> 8;
+    return x;
 }
 
-void
-utils::print_pdu(const uint8_t *buf, size_t len)
+void utils::print_pdu(const uint8_t* buf, size_t len)
 {
-  for (size_t i = 0; i < len; i++) {
-    printf("0x%02x ", buf[i]);
-  }
-  printf("\n");
+    for (size_t i = 0; i < len; i++) {
+        printf("0x%02x ", buf[i]);
+    }
+    printf("\n");
 }
 
-}
-}
-
+} // namespace satnogs
+} // namespace gr

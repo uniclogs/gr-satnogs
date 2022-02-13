@@ -34,11 +34,7 @@ int decoder::base_unique_id = 1;
  * @note: For internal GNU Radio companion usage. DO NOT EDIT!
  * @return the unique id of the decoder object
  */
-int
-decoder::unique_id() const
-{
-  return d_id;
-}
+int decoder::unique_id() const { return d_id; }
 
 /**
  * @brief Construct a new decoder::decoder object
@@ -49,41 +45,33 @@ decoder::unique_id() const
  * @param input_item_size the sizeof() the input stream item
  * @param max_frame_len the maximum allowed frame size in bytes
  */
-decoder::decoder(const std::string &name, const std::string &version,
-                 int input_item_size, size_t max_frame_len)
-  : d_name(name),
-    d_version(version),
-    d_sizeof_in(input_item_size),
-    d_max_frame_len(max_frame_len),
-    d_id(base_unique_id++),
-    d_nitems_read(0)
+decoder::decoder(const std::string& name,
+                 const std::string& version,
+                 int input_item_size,
+                 size_t max_frame_len)
+    : d_name(name),
+      d_version(version),
+      d_sizeof_in(input_item_size),
+      d_max_frame_len(max_frame_len),
+      d_id(base_unique_id++),
+      d_nitems_read(0)
 {
 }
 
-decoder::~decoder()
-{
-}
+decoder::~decoder() {}
 
 /**
  *
  * @return the name of the decoder
  */
-std::string
-decoder::name() const
-{
-  return d_name;
-}
+std::string decoder::name() const { return d_name; }
 
 /**
  *
  * @return the version of the decoder. The string return conforms with the
  * Semantic Versioning 2.0.0 scheme
  */
-std::string
-decoder::version() const
-{
-  return d_version;
-}
+std::string decoder::version() const { return d_version; }
 
 /**
  * By default, the number of input items can be arbitrary (multiple of 1).
@@ -95,32 +83,20 @@ decoder::version() const
  *
  * @return the number that input items should be multiple
  */
-size_t
-decoder::input_multiple() const
-{
-  return 1;
-}
+size_t decoder::input_multiple() const { return 1; }
 
 /**
  *
  * @return the maximum allowed frame length
  */
-size_t
-decoder::max_frame_len() const
-{
-  return d_max_frame_len;
-}
+size_t decoder::max_frame_len() const { return d_max_frame_len; }
 
 /**
  * @brief Return the size of the input stream
  *
  * @return int the sizeof() the input stream item
-*/
-int
-decoder::sizeof_input_item() const
-{
-  return d_sizeof_in;
-}
+ */
+int decoder::sizeof_input_item() const { return d_sizeof_in; }
 
 
 /**
@@ -128,24 +104,15 @@ decoder::sizeof_input_item() const
  *
  * @param nitems the number of items read
  */
-void
-decoder::incr_nitems_read(size_t nitems)
-{
-  d_nitems_read += nitems;
-}
+void decoder::incr_nitems_read(size_t nitems) { d_nitems_read += nitems; }
 
 /**
  * @brief Return the number of items read so far
  *
  * @return uint64_t number of items read so far
  */
-uint64_t
-decoder::nitems_read() const
-{
-  return d_nitems_read;
-}
+uint64_t decoder::nitems_read() const { return d_nitems_read; }
 
 
 } /* namespace satnogs */
 } /* namespace gr */
-

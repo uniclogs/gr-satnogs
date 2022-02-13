@@ -32,11 +32,7 @@ namespace satnogs {
  * Creates a Doppler frequency Lagrange extrapolation engine
  * @param degree the degree of the polynomial
  */
-doppler_fit::doppler_fit(size_t degree) :
-  d_degree(degree),
-  d_ready(false)
-{
-}
+doppler_fit::doppler_fit(size_t degree) : d_degree(degree), d_ready(false) {}
 
 
 /**
@@ -44,40 +40,38 @@ doppler_fit::doppler_fit(size_t degree) :
  * @param x the index of the sample
  * @param y the frequency
  */
-void
-doppler_fit::fit(uint64_t x, double y)
+void doppler_fit::fit(uint64_t x, double y)
 {
-  std::lock_guard<std::mutex> lock(d_mtx);
-  if (!d_ready) {
-    d_data.push_back({x, y});
-    if (d_data.size() == d_degree) {
-      d_ready = true;
-      return;
+    std::lock_guard<std::mutex> lock(d_mtx);
+    if (!d_ready) {
+        d_data.push_back({ x, y });
+        if (d_data.size() == d_degree) {
+            d_ready = true;
+            return;
+        }
+        return;
     }
-    return;
-  }
 
-  d_data.pop_front();
-  d_data.push_back({x, y});
+    d_data.pop_front();
+    d_data.push_back({ x, y });
 }
 
-double
-doppler_fit::L(uint64_t x)
+double doppler_fit::L(uint64_t x)
 {
-  if (!d_ready) {
-    return 0.0;
-  }
-  double ret = 0.0;
-  for (size_t i = 0; i < d_degree; i++) {
-    double m = d_data[i].second;
-    for (size_t j = 0; j < d_degree; j++) {
-      if (i != j && d_data[i].first != d_data[j].first) {
-        m *= ((x - d_data[j].first) / (d_data[i].first - d_data[j].first));
-      }
+    if (!d_ready) {
+        return 0.0;
     }
-    ret += m;
-  }
-  return ret;
+    double ret = 0.0;
+    for (size_t i = 0; i < d_degree; i++) {
+        double m = d_data[i].second;
+        for (size_t j = 0; j < d_degree; j++) {
+            if (i != j && d_data[i].first != d_data[j].first) {
+                m *= ((x - d_data[j].first) / (d_data[i].first - d_data[j].first));
+            }
+        }
+        ret += m;
+    }
+    return ret;
 }
 
 /**
@@ -93,23 +87,22 @@ doppler_fit::L(uint64_t x)
  * @param samples_per_correction the number of samples elapsed between each
  * correction.
  */
-void
-doppler_fit::predict_freqs(double *freqs, size_t ncorrections,
-                           size_t samples_per_correction)
+void doppler_fit::predict_freqs(double* freqs,
+                                size_t ncorrections,
+                                size_t samples_per_correction)
 {
-  std::lock_guard<std::mutex> lock(d_mtx);
-  if (!d_ready) {
-    for (size_t i = 0; i < ncorrections; i++) {
-      freqs[i] = 0.0;
+    std::lock_guard<std::mutex> lock(d_mtx);
+    if (!d_ready) {
+        for (size_t i = 0; i < ncorrections; i++) {
+            freqs[i] = 0.0;
+        }
+        return;
     }
-    return;
-  }
 
-  for (size_t i = 0; i < ncorrections; i++) {
-    freqs[i] = L(d_data[d_degree - 1].first + i * samples_per_correction);
-  }
+    for (size_t i = 0; i < ncorrections; i++) {
+        freqs[i] = L(d_data[d_degree - 1].first + i * samples_per_correction);
+    }
 }
 
 } /* namespace satnogs */
 } /* namespace gr */
-

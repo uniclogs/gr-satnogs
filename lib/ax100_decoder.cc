@@ -31,24 +31,23 @@
 namespace gr {
 namespace satnogs {
 
-decoder::decoder_sptr
-ax100_decoder::mode5_make(const std::vector<uint8_t> &preamble,
-                          size_t preamble_threshold,
-                          const std::vector<uint8_t> &sync,
-                          size_t sync_threshold,
-                          crc::crc_t crc, whitening::whitening_sptr descrambler,
-                          bool enable_rs)
+decoder::decoder_sptr ax100_decoder::mode5_make(const std::vector<uint8_t>& preamble,
+                                                size_t preamble_threshold,
+                                                const std::vector<uint8_t>& sync,
+                                                size_t sync_threshold,
+                                                crc::crc_t crc,
+                                                whitening::whitening_sptr descrambler,
+                                                bool enable_rs)
 {
-  return ax100_mode5::make(preamble, preamble_threshold, sync, sync_threshold,
-                           crc, descrambler, enable_rs);
+    return ax100_mode5::make(
+        preamble, preamble_threshold, sync, sync_threshold, crc, descrambler, enable_rs);
 }
 
-decoder::decoder_sptr
-ax100_decoder::mode6_make(crc::crc_t crc,
-                          whitening::whitening_sptr descrambler,
-                          bool ax25_descramble)
+decoder::decoder_sptr ax100_decoder::mode6_make(crc::crc_t crc,
+                                                whitening::whitening_sptr descrambler,
+                                                bool ax25_descramble)
 {
-  return ax100_mode6::make(crc, descrambler, ax25_descramble);
+    return ax100_mode6::make(crc, descrambler, ax25_descramble);
 }
 
 } /* namespace satnogs */

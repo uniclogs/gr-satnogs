@@ -31,21 +31,11 @@ namespace satnogs {
 
 int encoder::base_unique_id = 1;
 
-encoder::encoder() :
-  d_id(base_unique_id++)
-{
-}
+encoder::encoder() : d_id(base_unique_id++) {}
 
-encoder::~encoder()
-{
-}
+encoder::~encoder() {}
 
-int
-encoder::unique_id() const
-{
-  return d_id;
-}
+int encoder::unique_id() const { return d_id; }
 
 } /* namespace satnogs */
 } /* namespace gr */
-

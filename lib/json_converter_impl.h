@@ -26,21 +26,20 @@
 namespace gr {
 namespace satnogs {
 
-class json_converter_impl : public json_converter {
+class json_converter_impl : public json_converter
+{
 
 public:
-  json_converter_impl(const std::string &extra);
-  ~json_converter_impl();
+    json_converter_impl(const std::string& extra);
+    ~json_converter_impl();
 
-  void
-  convert(pmt::pmt_t m);
+    void convert(pmt::pmt_t m);
 
 private:
-  const std::string d_extra;
+    const std::string d_extra;
 };
 
 } // namespace satnogs
 } // namespace gr
 
 #endif /* INCLUDED_SATNOGS_JSON_CONVERTER_IMPL_H */
-

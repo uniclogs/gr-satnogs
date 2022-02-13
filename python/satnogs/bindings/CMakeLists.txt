@@ -1,0 +1,42 @@
+# Copyright 2020 Free Software Foundation, Inc.
+#
+# This file is part of GNU Radio
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+# ##############################################################################
+# Check if there is C++ code at all
+# ##############################################################################
+if(NOT satnogs_sources)
+  message(STATUS "No C++ sources... skipping python bindings")
+  return()
+endif(NOT satnogs_sources)
+
+# ##############################################################################
+# Check for pygccxml
+# ##############################################################################
+gr_python_check_module_raw("pygccxml" "import pygccxml" PYGCCXML_FOUND)
+
+include(GrPybind)
+
+# ##############################################################################
+# Python Bindings
+# ##############################################################################
+
+list(APPEND satnogs_python_files # cmake-format: sortable
+     python_bindings.cc waterfall_sink_python.cc whitening_python.cc)
+
+gr_pybind_make_oot(satnogs ../../.. gr::satnogs "${satnogs_python_files}")
+
+# copy in bindings .so file for use in QA test module
+add_custom_target(
+  copy_bindings_for_tests ALL
+  COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_BINARY_DIR}/*.so"
+          ${CMAKE_BINARY_DIR}/test_modules/gnuradio/satnogs/
+  DEPENDS satnogs_python)
+
+install(
+  TARGETS satnogs_python
+  DESTINATION ${GR_PYTHON_DIR}/gnuradio/satnogs
+  COMPONENT pythonapi)

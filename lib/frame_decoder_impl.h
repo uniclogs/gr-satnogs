@@ -26,29 +26,28 @@
 namespace gr {
 namespace satnogs {
 
-class frame_decoder_impl : public frame_decoder {
+class frame_decoder_impl : public frame_decoder
+{
 
 public:
-  frame_decoder_impl(decoder::decoder_sptr decoder_object, int input_size);
-  ~frame_decoder_impl();
+    frame_decoder_impl(decoder::decoder_sptr decoder_object, int input_size);
+    ~frame_decoder_impl();
 
-  // Where all the action really happens
-  int
-  work(int noutput_items, gr_vector_const_void_star &input_items,
-       gr_vector_void_star &output_items);
+    // Where all the action really happens
+    int work(int noutput_items,
+             gr_vector_const_void_star& input_items,
+             gr_vector_void_star& output_items);
 
 
 private:
-  decoder::decoder_sptr d_decoder;
-  float *d_t_err;
-  double d_t_err_acc;
+    decoder::decoder_sptr d_decoder;
+    float* d_t_err;
+    double d_t_err_acc;
 
-  void
-  reset(pmt::pmt_t m);
+    void reset(pmt::pmt_t m);
 };
 
 } // namespace satnogs
 } // namespace gr
 
 #endif /* INCLUDED_SATNOGS_FRAME_DECODER_IMPL_H */
-

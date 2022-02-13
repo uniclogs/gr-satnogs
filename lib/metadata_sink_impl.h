@@ -26,27 +26,24 @@
 namespace gr {
 namespace satnogs {
 
-class metadata_sink_impl : public metadata_sink {
+class metadata_sink_impl : public metadata_sink
+{
 
 public:
-  metadata_sink_impl(metadata::metadata_sptr meta,
-                     const std::string &file);
-  ~metadata_sink_impl();
+    metadata_sink_impl(metadata::metadata_sptr meta, const std::string& file);
+    ~metadata_sink_impl();
 
-  bool
-  stop();
+    bool stop();
 
 private:
-  const bool d_enable;
-  metadata::metadata_sptr d_meta;
-  const std::string d_filename;
+    const bool d_enable;
+    metadata::metadata_sptr d_meta;
+    const std::string d_filename;
 
-  void
-  handle_msg(pmt::pmt_t msg);
+    void handle_msg(pmt::pmt_t msg);
 };
 
 } // namespace satnogs
 } // namespace gr
 
 #endif /* INCLUDED_SATNOGS_METADATA_SINK_IMPL_H */
-

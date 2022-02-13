@@ -1,10 +1,14 @@
 ---
 variables:
-  GITLAB_CI_IMAGE_DEBIAN: 'debian:bullseye'
+  GITLAB_CI_STYLE_IMAGE_DEBIAN: 'debian:bullseye'
   GITLAB_CI_APT_REPOSITORY: 'deb http://download.opensuse.org/repositories/home:/librespace:/satnogs/Debian_11/ /'
   GITLAB_CI_APT_KEY_URL: 'https://download.opensuse.org/repositories/home:librespace:satnogs/Debian_11/Release.key'
   GITLAB_CI_OBS_PROJECT: 'home:librespace:satnogs'
   GITLAB_CI_SIGN_OFF_EXCLUDE: '2981f0c59affb0277c0aa7a364cc5817f0071400'
+  GITLAB_CI_TEST_IMAGE_DEBIAN: 'debian:bookworm'
+  GITLAB_CI_LLVM_APT_REPOSITORY: 'deb http://apt.llvm.org/bullseye/ llvm-toolchain-bullseye-13 main'
+  GIT_SUBMODULE_STRATEGY: recursive
+
 stages:
   - static
   - test
@@ -29,37 +33,43 @@ sign_off:
   needs: []
 
 style:
-  image: ${GITLAB_CI_IMAGE_DEBIAN}
+  image: ${GITLAB_CI_STYLE_IMAGE_DEBIAN}
   stage: static
   needs: []
   before_script:
     - apt-get -q update
-    - apt-get -qy install astyle
+    - apt-get -qy install gnupg libcurl4 wget
+    - echo "$GITLAB_CI_LLVM_APT_REPOSITORY" > /etc/apt/sources.list.d/llvm.list
+    - wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key | apt-key add -
+    - apt-get -q update
+    - apt-get -qy install clang-format-13 python3-pip
+    - pip install cmake_format
   script:
-    - 'astyle --dry-run --options=.astylerc --formatted lib/*.cc lib/*.h include/satnogs/*.h  | sed ''s/^Formatted/ERROR: Unformatted/;T;q1'''
+    - find include/gnuradio/satnogs/ -iname *.h | xargs clang-format-13 --dry-run --style file --verbose --Werror -i
+    - find lib/ -iname "*.h" -o -iname "*.cpp" -o -iname "*.cc" -o -path 'lib/libsigmf' -prune -type f -o -path 'lib/libfec' -prune -type f | xargs clang-format-13 --dry-run --style file --verbose --Werror -i
+    - find python/satnogs/bindings/ -iname *.h -o -iname *.cpp -o -iname *.cc | xargs clang-format-13 --dry-run --style file --verbose --Werror -i
+    - find ./ -iname CMakeLists.txt | xargs cmake-format --check --enable-sort=true --autosort=true
+
 
 # 'test' stage
 test:
-  image: ${GITLAB_CI_IMAGE_DEBIAN}
+  image: ${GITLAB_CI_TEST_IMAGE_DEBIAN}
   stage: test
   needs: []
   before_script:
     - apt-get -q update
-    - apt-get -qy install gnupg libcurl4
-    - echo "$GITLAB_CI_APT_REPOSITORY" > /etc/apt/sources.list.d/${GITLAB_CI_OBS_PROJECT}.list
-    - apt-key adv --fetch-keys "$GITLAB_CI_APT_KEY_URL"
-    - apt-get -q update
     - apt-get -qy install devscripts
     - mk-build-deps -i -r -t "apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends -y"
+
   script:
     - mkdir build
     - cd build
-    - cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr ..
+    - cmake -D ENABLE_DOXYGEN=OFF ..
     - make
     - make CTEST_OUTPUT_ON_FAILURE=1 test
     - make install
     - ldconfig
-    - python3 -c "import satnogs"
+    - python3 -c "from gnuradio import satnogs"
 
 # 'build' stage
 debian:

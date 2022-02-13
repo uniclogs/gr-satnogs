@@ -3,7 +3,7 @@
 # This pre-commit hook beautifies the C++ code using the integrated
 # astyle configuration.
 # In order to use this hook, astyle should be installed in the system
-# 
+#
 # To install this hook, just copy the script to your .git/hooks directory
 
 if git rev-parse --verify HEAD >/dev/null 2>&1
@@ -44,24 +44,23 @@ EOF
 	exit 1
 fi
 
-ASTYLE=astyle
-
-case `$ASTYLE --version 2> /dev/null` in
-  Artistic*)
-      ;;
-  default)
-      echo "Did not find astyle, please install it before continuing."
-      exit 1
-      ;;
-esac
-
 files=$(git-diff-index --diff-filter=ACMR --name-only -r --cached $against -- | grep -i '\.c$\|\.cc$\|\.cpp$\|\.hpp$\|\.h$')
 for file in $files; do
     x=`echo $file`
     if test "x$x" != "x"; then
         # Remove trailing spaces
         sed -i 's/[[:space:]]*$//' $file
-        $ASTYLE --options=.astylerc $file
+        clang-format --style file -i $file
+        git add $file
+    fi
+done
+
+# Run cmake-format
+files=$(git-diff-index --diff-filter=ACMR --name-only -r --cached $against -- | grep -i CMakeLists.txt)
+for file in $files; do
+    x=`echo $file`
+    if test "x$x" != "x"; then
+        cmake-format -i --enable-sort=true --autosort=true $file
         git add $file
     fi
 done

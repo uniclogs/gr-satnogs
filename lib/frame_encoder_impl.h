@@ -26,21 +26,20 @@
 namespace gr {
 namespace satnogs {
 
-class frame_encoder_impl : public frame_encoder {
+class frame_encoder_impl : public frame_encoder
+{
 
 public:
-  frame_encoder_impl(encoder::encoder_sptr enc);
-  ~frame_encoder_impl();
+    frame_encoder_impl(encoder::encoder_sptr enc);
+    ~frame_encoder_impl();
 
 private:
-  encoder::encoder_sptr d_encoder;
+    encoder::encoder_sptr d_encoder;
 
-  void
-  encode(pmt::pmt_t pdu);
+    void encode(pmt::pmt_t pdu);
 };
 
 } // namespace satnogs
 } // namespace gr
 
 #endif /* INCLUDED_SATNOGS_FRAME_ENCODER_IMPL_H */
-

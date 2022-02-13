@@ -22,9 +22,9 @@
 #define INCLUDED_SATNOGS_AX100_MODE5_ENCODER_H
 
 #include <satnogs/api.h>
+#include <satnogs/crc.h>
 #include <satnogs/encoder.h>
 #include <satnogs/shift_reg.h>
-#include <satnogs/crc.h>
 
 #include <vector>
 
@@ -35,38 +35,33 @@ namespace satnogs {
  * \brief This encoder implements the AX100 mode 5 framing and coding scheme
  *
  */
-class SATNOGS_API ax100_mode5_encoder : public encoder {
+class SATNOGS_API ax100_mode5_encoder : public encoder
+{
 public:
-  static encoder::encoder_sptr
-  make(const std::vector<uint8_t> &preamble,
-       const std::vector<uint8_t> &sync,
-       crc::crc_t crc,
-       bool enable_rs);
+    static encoder::encoder_sptr make(const std::vector<uint8_t>& preamble,
+                                      const std::vector<uint8_t>& sync,
+                                      crc::crc_t crc,
+                                      bool enable_rs);
 
-  ax100_mode5_encoder(const std::vector<uint8_t> &preamble,
-                      const std::vector<uint8_t> &sync,
-                      crc::crc_t crc,
-                      bool enable_rs);
-  ~ax100_mode5_encoder();
+    ax100_mode5_encoder(const std::vector<uint8_t>& preamble,
+                        const std::vector<uint8_t>& sync,
+                        crc::crc_t crc,
+                        bool enable_rs);
+    ~ax100_mode5_encoder();
 
-  pmt::pmt_t
-  encode(pmt::pmt_t msg);
+    pmt::pmt_t encode(pmt::pmt_t msg);
 
 private:
-  crc::crc_t    d_crc;
-  bool          d_rs;
-  size_t        d_payload_start;
-  uint8_t       *d_pdu;
+    crc::crc_t d_crc;
+    bool d_rs;
+    size_t d_payload_start;
+    uint8_t* d_pdu;
 
-  void
-  write_16bits(uint16_t u16, size_t ind);
+    void write_16bits(uint16_t u16, size_t ind);
 
-  void
-  write_24bits(uint32_t u32, size_t ind);
+    void write_24bits(uint32_t u32, size_t ind);
 
-  size_t
-  add_crc(const uint8_t *pdu, size_t pdu_len, size_t ind);
-
+    size_t add_crc(const uint8_t* pdu, size_t pdu_len, size_t ind);
 };
 
 } // namespace satnogs

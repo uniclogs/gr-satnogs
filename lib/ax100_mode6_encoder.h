@@ -22,9 +22,9 @@
 #define INCLUDED_SATNOGS_AX100_MODE6_ENCODER_H
 
 #include <satnogs/api.h>
-#include <satnogs/encoder.h>
 #include <satnogs/ax25_encoder.h>
 #include <satnogs/crc.h>
+#include <satnogs/encoder.h>
 #include <satnogs/whitening.h>
 
 namespace gr {
@@ -34,31 +34,34 @@ namespace satnogs {
  * \brief This encoder implements the AX100 mode 6 framing and coding scheme
  *
  */
-class SATNOGS_API ax100_mode6_encoder : public encoder {
+class SATNOGS_API ax100_mode6_encoder : public encoder
+{
 public:
-  static encoder::encoder_sptr
-  make(size_t preamble_len, size_t postamble_len,
-       whitening::whitening_sptr scrambler, bool scramble,
-       bool nrzi, crc::crc_t crc);
+    static encoder::encoder_sptr make(size_t preamble_len,
+                                      size_t postamble_len,
+                                      whitening::whitening_sptr scrambler,
+                                      bool scramble,
+                                      bool nrzi,
+                                      crc::crc_t crc);
 
-  ax100_mode6_encoder(size_t preamble_len, size_t postamble_len,
-                      whitening::whitening_sptr scrambler, bool scramble,
-                      bool nrzi, crc::crc_t crc);
-  ~ax100_mode6_encoder();
+    ax100_mode6_encoder(size_t preamble_len,
+                        size_t postamble_len,
+                        whitening::whitening_sptr scrambler,
+                        bool scramble,
+                        bool nrzi,
+                        crc::crc_t crc);
+    ~ax100_mode6_encoder();
 
-  pmt::pmt_t
-  encode(pmt::pmt_t msg);
+    pmt::pmt_t encode(pmt::pmt_t msg);
 
 private:
-  const size_t              d_max_frame_len;
-  ax25_encoder              d_ax25;
-  whitening::whitening_sptr d_scrambler;
-  crc::crc_t                d_crc;
-  uint8_t                   *d_pdu;
+    const size_t d_max_frame_len;
+    ax25_encoder d_ax25;
+    whitening::whitening_sptr d_scrambler;
+    crc::crc_t d_crc;
+    uint8_t* d_pdu;
 
-  size_t
-  add_crc(size_t ind);
-
+    size_t add_crc(size_t ind);
 };
 
 } // namespace satnogs

@@ -22,62 +22,53 @@
 #include "config.h"
 #endif
 
-#include <gnuradio/io_signature.h>
 #include "json_converter_impl.h"
-#include <satnogs/metadata.h>
+#include <gnuradio/io_signature.h>
 #include <nlohmann/json.hpp>
+#include <satnogs/metadata.h>
 
 
 namespace gr {
 namespace satnogs {
 
-json_converter::sptr
-json_converter::make(const std::string &extra)
+json_converter::sptr json_converter::make(const std::string& extra)
 {
-  return gnuradio::get_initial_sptr(new json_converter_impl(extra));
+    return gnuradio::get_initial_sptr(new json_converter_impl(extra));
 }
 
 /*
  * The private constructor
  */
-json_converter_impl::json_converter_impl(const std::string &extra) :
-  gr::block("json_converter", gr::io_signature::make(0, 0, 0),
-            gr::io_signature::make(0, 0, 0)),
-  d_extra(extra)
+json_converter_impl::json_converter_impl(const std::string& extra)
+    : gr::block("json_converter",
+                gr::io_signature::make(0, 0, 0),
+                gr::io_signature::make(0, 0, 0)),
+      d_extra(extra)
 {
-  message_port_register_in(pmt::mp("in"));
-  message_port_register_out(pmt::mp("out"));
+    message_port_register_in(pmt::mp("in"));
+    message_port_register_out(pmt::mp("out"));
 
-  set_msg_handler(pmt::mp("in"),
-  [this](pmt::pmt_t msg) {
-    this->convert(msg);
-  });
+    set_msg_handler(pmt::mp("in"), [this](pmt::pmt_t msg) { this->convert(msg); });
 }
 
 /*
  * Our virtual destructor.
  */
-json_converter_impl::~json_converter_impl()
-{
-}
+json_converter_impl::~json_converter_impl() {}
 
-void
-json_converter_impl::convert(pmt::pmt_t m)
+void json_converter_impl::convert(pmt::pmt_t m)
 {
-  nlohmann::json j = metadata::to_json(m);
-  try {
-    nlohmann::json extra = nlohmann::json::parse(d_extra);
-    j["extra"] = extra;
-  }
-  catch (std::exception &e) {
-
-  }
-  /* Covert it to string ensuring ASCII conpatibility */
-  const std::string &s = j.dump(4, ' ', true);
-  const char *c = s.c_str();
-  message_port_pub(pmt::mp("out"), pmt::make_blob(c, s.length()));
+    nlohmann::json j = metadata::to_json(m);
+    try {
+        nlohmann::json extra = nlohmann::json::parse(d_extra);
+        j["extra"] = extra;
+    } catch (std::exception& e) {
+    }
+    /* Covert it to string ensuring ASCII conpatibility */
+    const std::string& s = j.dump(4, ' ', true);
+    const char* c = s.c_str();
+    message_port_pub(pmt::mp("out"), pmt::make_blob(c, s.length()));
 }
 
 } /* namespace satnogs */
 } /* namespace gr */
-

@@ -22,68 +22,56 @@
 #endif
 
 #include <gnuradio/io_signature.h>
-#include <satnogs/rs_encoder.h>
 #include <satnogs/libfec/fec.h>
+#include <satnogs/rs_encoder.h>
 
 namespace gr {
 namespace satnogs {
 
-encoder::encoder_sptr
-rs_encoder::make()
+encoder::encoder_sptr rs_encoder::make()
 {
-  return encoder::encoder_sptr(new rs_encoder());
+    return encoder::encoder_sptr(new rs_encoder());
 }
 
-rs_encoder::rs_encoder()
+rs_encoder::rs_encoder() {}
+
+rs_encoder::~rs_encoder() {}
+
+pmt::pmt_t rs_encoder::encode(pmt::pmt_t msg)
 {
-}
+    pmt::pmt_t b;
+    pmt::pmt_t meta;
+    if (pmt::is_blob(msg)) {
+        b = msg;
+        meta = pmt::PMT_NIL;
+    } else if (pmt::is_pair(msg)) {
+        meta = pmt::car(msg);
+        b = pmt::cdr(msg);
+    } else {
+        throw std::runtime_error("rs_encoder: received a malformed pdu message");
+    }
 
-rs_encoder::~rs_encoder()
-{
-}
+    size_t pdu_len(0);
+    const uint8_t* pdu = (const uint8_t*)pmt::uniform_vector_elements(b, pdu_len);
+    if (pdu_len > 223) {
+        throw std::runtime_error(
+            "rs_encoder: PDU received has a size larger than the maximum allowed");
+    }
 
-pmt::pmt_t
-rs_encoder::encode(pmt::pmt_t msg)
-{
-  pmt::pmt_t b;
-  pmt::pmt_t meta;
-  if (pmt::is_blob(msg)) {
-    b = msg;
-    meta = pmt::PMT_NIL;
-  }
-  else if (pmt::is_pair(msg)) {
-    meta = pmt::car(msg);
-    b = pmt::cdr(msg);
-  }
-  else {
-    throw std::runtime_error("rs_encoder: received a malformed pdu message");
-  }
+    uint8_t payload[255] = { 0x0 };
+    uint8_t parity[32] = { 0x0 };
+    std::copy(pdu, pdu + pdu_len, payload);
 
-  size_t pdu_len(0);
-  const uint8_t *pdu = (const uint8_t *) pmt::uniform_vector_elements(b, pdu_len);
-  if (pdu_len > 223) {
-    throw std::runtime_error("rs_encoder: PDU received has a size larger than the maximum allowed");
-  }
-
-  uint8_t payload[255] = {0x0};
-  uint8_t parity[32] = {0x0};
-  std::copy(pdu, pdu + pdu_len, payload);
-
-  /* Perform RS encoding */
-  encode_rs_8(payload, parity, 223 - pdu_len);
-  std::copy(pdu + pdu_len, pdu + pdu_len + 32, parity);
+    /* Perform RS encoding */
+    encode_rs_8(payload, parity, 223 - pdu_len);
+    std::copy(pdu + pdu_len, pdu + pdu_len + 32, parity);
 
 
-  /* Make a pmt compatible with the pdu to tagged stream block */
-  pmt::pmt_t vecpmt(pmt::make_blob(payload, pdu_len + 32));
-  pmt::pmt_t res(pmt::cons(meta, vecpmt));
-  return res;
+    /* Make a pmt compatible with the pdu to tagged stream block */
+    pmt::pmt_t vecpmt(pmt::make_blob(payload, pdu_len + 32));
+    pmt::pmt_t res(pmt::cons(meta, vecpmt));
+    return res;
 }
 
 } /* namespace satnogs */
 } /* namespace gr */
-
-
-
-
-

@@ -21,10 +21,10 @@
 #ifndef INCLUDED_SATNOGS_AX100_MODE6_H
 #define INCLUDED_SATNOGS_AX100_MODE6_H
 
-#include <satnogs/api.h>
-#include <satnogs/decoder.h>
 #include <gnuradio/digital/lfsr.h>
+#include <satnogs/api.h>
 #include <satnogs/crc.h>
+#include <satnogs/decoder.h>
 #include <satnogs/whitening.h>
 
 #include <deque>
@@ -50,70 +50,59 @@ namespace satnogs {
  * \ingroup satnogs
  *
  */
-class SATNOGS_API ax100_mode6 : public decoder {
+class SATNOGS_API ax100_mode6 : public decoder
+{
 public:
+    static decoder::decoder_sptr
+    make(crc::crc_t crc = crc::CRC32_C,
+         whitening::whitening_sptr descrambler = whitening::make_ccsds(),
+         bool ax25_descramble = true);
 
+    ax100_mode6(crc::crc_t crc,
+                whitening::whitening_sptr descrambler,
+                bool ax25_descramble);
 
-  static decoder::decoder_sptr
-  make(crc::crc_t crc = crc::CRC32_C,
-       whitening::whitening_sptr descrambler = whitening::make_ccsds(),
-       bool ax25_descramble = true);
+    ~ax100_mode6();
 
-  ax100_mode6(crc::crc_t crc, whitening::whitening_sptr descrambler,
-              bool ax25_descramble);
+    decoder_status_t decode(const void* in, int len);
 
-  ~ax100_mode6();
+    void reset();
 
-  decoder_status_t
-  decode(const void *in, int len);
-
-  void
-  reset();
 private:
+    typedef enum { NO_SYNC, IN_SYNC, DECODING } decoding_state_t;
 
-  typedef enum {
-    NO_SYNC, IN_SYNC, DECODING
-  } decoding_state_t;
+    /**
+     * If this flag is set, the decoder operates in promiscuous mode and
+     * forwards all successfully decoded frames
+     */
+    const crc::crc_t d_crc;
+    const bool d_ax25_descramble;
+    const size_t d_max_frame_len;
+    whitening::whitening_sptr d_descrambler;
+    decoding_state_t d_state;
+    uint32_t d_shift_reg;
+    uint8_t d_dec_b;
+    uint8_t d_prev_bit_nrzi;
+    size_t d_received_bytes;
+    size_t d_decoded_bits;
+    digital::lfsr d_lfsr;
+    uint8_t* d_frame_buffer;
+    std::deque<uint8_t> d_bitstream;
+    size_t d_start_idx;
+    uint64_t d_frame_start;
+    uint64_t d_sample_cnt;
 
-  /**
-   * If this flag is set, the decoder operates in promiscuous mode and
-   * forwards all successfully decoded frames
-   */
-  const crc::crc_t d_crc;
-  const bool d_ax25_descramble;
-  const size_t d_max_frame_len;
-  whitening::whitening_sptr d_descrambler;
-  decoding_state_t d_state;
-  uint32_t d_shift_reg;
-  uint8_t d_dec_b;
-  uint8_t d_prev_bit_nrzi;
-  size_t d_received_bytes;
-  size_t d_decoded_bits;
-  digital::lfsr d_lfsr;
-  uint8_t *d_frame_buffer;
-  std::deque<uint8_t> d_bitstream;
-  size_t d_start_idx;
-  uint64_t d_frame_start;
-  uint64_t d_sample_cnt;
+    void reset_state();
+    void enter_sync_state();
+    void enter_decoding_state();
+    bool enter_frame_end(decoder_status_t& status);
 
-  void
-  reset_state();
-  void
-  enter_sync_state();
-  void
-  enter_decoding_state();
-  bool
-  enter_frame_end(decoder_status_t &status);
+    bool _decode(decoder_status_t& status);
 
-  bool
-  _decode(decoder_status_t &status);
-
-  inline void
-  decode_1b(uint8_t in);
+    inline void decode_1b(uint8_t in);
 };
 
 } // namespace satnogs
 } // namespace gr
 
 #endif /* INCLUDED_SATNOGS_AX100_MODE6_H */
-
