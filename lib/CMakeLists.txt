@@ -11,6 +11,8 @@
 # ##############################################################################
 include(GrPlatform) # define LIB_SUFFIX
 
+add_subdirectory(code)
+
 list(APPEND satnogs_sources # cmake-format: sortable
      utils.cc waterfall_sink_impl.cc whitening.cc)
 
@@ -23,20 +25,21 @@ if(NOT satnogs_sources)
 endif(NOT satnogs_sources)
 
 add_library(gnuradio-satnogs SHARED ${satnogs_sources})
+
 target_link_libraries(
   gnuradio-satnogs
   gnuradio::gnuradio-runtime
-  gnuradio::gnuradio-analog
-  gnuradio::gnuradio-blocks
   gnuradio::gnuradio-fft
   gnuradio::gnuradio-digital
-  gnuradio::gnuradio-pmt
+  gnuradio-satnogs-code
   ${ITPP_LIBRARIES}
   Volk::volk)
+
 target_include_directories(
   gnuradio-satnogs
   PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
   PUBLIC $<INSTALL_INTERFACE:include>)
+
 set_target_properties(gnuradio-satnogs PROPERTIES DEFINE_SYMBOL
                                                   "gnuradio_satnogs_EXPORTS")
 
@@ -64,7 +67,8 @@ include(GrTest)
 
 # If your unit tests require special include paths, add them here
 # include_directories() List all files that contain Boost.UTF unit tests here
-list(APPEND test_satnogs_sources)
+set(test_satnogs_sources # cmake-format: sortable
+                         qa_ccsds_rs.cc)
 # Anything we need to link to for the unit tests go here
 list(APPEND GR_TEST_TARGET_DEPS gnuradio-satnogs)
 

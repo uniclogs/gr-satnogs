@@ -59,10 +59,12 @@ find_package(
              analog
              filter
              digital
-             pmt)
+             pmt
+             fec)
 
 find_package(itpp REQUIRED)
 find_package(Volk REQUIRED)
+find_package(GSL)
 
 # Set the version information here
 if(NOT VERSION_MAJOR
