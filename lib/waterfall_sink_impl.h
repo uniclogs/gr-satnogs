@@ -73,9 +73,9 @@ private:
     size_t d_fft_shift;
     size_t d_samples_cnt;
     fft::fft<gr_complex, true> d_fft;
-    gr_complex* d_shift_buffer;
-    float* d_hold_buffer;
-    float* d_tmp_buffer;
+    volk::vector<gr_complex> d_shift_buffer;
+    volk::vector<float> d_hold_buffer;
+    volk::vector<float> d_tmp_buffer;
     std::ofstream d_fos;
     std::chrono::system_clock::time_point d_start;
 

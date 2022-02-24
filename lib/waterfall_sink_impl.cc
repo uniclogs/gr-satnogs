@@ -61,37 +61,19 @@ waterfall_sink_impl::waterfall_sink_impl(float samp_rate,
       d_fft_cnt(0),
       d_fft_shift((size_t)(ceil(fft_size / 2.0))),
       d_samples_cnt(0),
-      d_fft(fft_size)
+      d_fft(fft_size),
+      d_shift_buffer(fft_size, gr_complex(0, 0)),
+      d_hold_buffer(2 * fft_size, 0.0f),
+      d_tmp_buffer(fft_size, 0.0f)
 {
     const int alignment_multiple = volk_get_alignment() / (fft_size * sizeof(gr_complex));
     set_alignment(std::max(1, alignment_multiple));
     set_output_multiple(fft_size);
 
-    d_shift_buffer =
-        (gr_complex*)volk_malloc(fft_size * sizeof(gr_complex), volk_get_alignment());
-    if (!d_shift_buffer) {
-        GR_LOG_FATAL(d_logger, alias() + ": Could not allocate aligned memory");
-        throw std::runtime_error(alias() + ": Could not allocate aligned memory");
-    }
-
-    d_hold_buffer =
-        (float*)volk_malloc(fft_size * sizeof(gr_complex), volk_get_alignment());
-    if (!d_hold_buffer) {
-        GR_LOG_FATAL(d_logger, alias() + ": Could not allocate aligned memory");
-        throw std::runtime_error(alias() + ": Could not allocate aligned memory");
-    }
-    memset(d_hold_buffer, 0, fft_size * sizeof(gr_complex));
-
-    d_tmp_buffer = (float*)volk_malloc(fft_size * sizeof(float), volk_get_alignment());
-    if (!d_tmp_buffer) {
-        GR_LOG_FATAL(d_logger, alias() + ": Could not allocate aligned memory");
-        throw std::runtime_error(alias() + ": Could not allocate aligned memory");
-    }
-
     d_fos.open(filename, std::ios::binary | std::ios::trunc);
     if (d_fos.fail()) {
-        GR_LOG_FATAL(d_logger, alias() + ": Could not create file for writing");
-        throw std::runtime_error(alias() + ": Could not create file for writing");
+        GR_LOG_FATAL(d_logger, "Could not create file for writing");
+        throw std::runtime_error("Could not create file for writing");
     }
 }
 
@@ -109,13 +91,7 @@ bool waterfall_sink_impl::start()
 /*
  * Our virtual destructor.
  */
-waterfall_sink_impl::~waterfall_sink_impl()
-{
-    d_fos.close();
-    volk_free(d_shift_buffer);
-    volk_free(d_hold_buffer);
-    volk_free(d_tmp_buffer);
-}
+waterfall_sink_impl::~waterfall_sink_impl() { d_fos.close(); }
 
 int waterfall_sink_impl::work(int noutput_items,
                               gr_vector_const_void_star& input_items,
@@ -135,9 +111,8 @@ int waterfall_sink_impl::work(int noutput_items,
         compute_mean(in, n_fft);
         break;
     default:
-        GR_LOG_ERROR(d_logger, alias() + ": Wrong waterfall mode");
-        throw std::runtime_error(alias() + ": Wrong waterfall mode");
-        return -1;
+        GR_LOG_ERROR(d_logger, "Wrong waterfall mode");
+        throw std::runtime_error("Wrong waterfall mode");
     }
     return n_fft * d_fft_size;
 }
@@ -153,7 +128,7 @@ void waterfall_sink_impl::compute_decimation(const gr_complex* in, size_t n_fft)
             memcpy(fft_in, in + i * d_fft_size, d_fft_size * sizeof(gr_complex));
             d_fft.execute();
             /* Perform FFT shift */
-            memcpy(d_shift_buffer,
+            memcpy(d_shift_buffer.data(),
                    &d_fft.get_outbuf()[d_fft_shift],
                    sizeof(gr_complex) * (d_fft_size - d_fft_shift));
             memcpy(&d_shift_buffer[d_fft_size - d_fft_shift],
@@ -161,11 +136,14 @@ void waterfall_sink_impl::compute_decimation(const gr_complex* in, size_t n_fft)
                    sizeof(gr_complex) * d_fft_shift);
 
             /* Compute the energy in dB */
-            volk_32fc_s32f_x2_power_spectral_density_32f(
-                d_hold_buffer, d_shift_buffer, (float)d_fft_size, 1.0, d_fft_size);
+            volk_32fc_s32f_x2_power_spectral_density_32f(d_hold_buffer.data(),
+                                                         d_shift_buffer.data(),
+                                                         (float)d_fft_size,
+                                                         1.0,
+                                                         d_fft_size);
             /* Write the result to the file */
             write_timestamp();
-            d_fos.write((char*)d_hold_buffer, d_fft_size * sizeof(float));
+            d_fos.write((char*)d_hold_buffer.data(), d_fft_size * sizeof(float));
             d_fft_cnt = 0;
         }
         d_samples_cnt += d_fft_size;
@@ -182,7 +160,7 @@ void waterfall_sink_impl::compute_max_hold(const gr_complex* in, size_t n_fft)
         memcpy(fft_in, in + i * d_fft_size, d_fft_size * sizeof(gr_complex));
         d_fft.execute();
         /* Perform FFT shift */
-        memcpy(d_shift_buffer,
+        memcpy(d_shift_buffer.data(),
                &d_fft.get_outbuf()[d_fft_shift],
                sizeof(gr_complex) * (d_fft_size - d_fft_shift));
         memcpy(&d_shift_buffer[d_fft_size - d_fft_shift],
@@ -191,12 +169,14 @@ void waterfall_sink_impl::compute_max_hold(const gr_complex* in, size_t n_fft)
 
         /* Normalization factor */
         volk_32fc_s32fc_multiply_32fc(
-            d_shift_buffer, d_shift_buffer, 1.0 / d_fft_size, d_fft_size);
+            d_shift_buffer.data(), d_shift_buffer.data(), 1.0 / d_fft_size, d_fft_size);
 
         /* Compute the mag^2 */
-        volk_32fc_magnitude_squared_32f(d_tmp_buffer, d_shift_buffer, d_fft_size);
+        volk_32fc_magnitude_squared_32f(
+            d_tmp_buffer.data(), d_shift_buffer.data(), d_fft_size);
         /* Max hold */
-        volk_32f_x2_max_32f(d_hold_buffer, d_hold_buffer, d_tmp_buffer, d_fft_size);
+        volk_32f_x2_max_32f(
+            d_hold_buffer.data(), d_hold_buffer.data(), d_tmp_buffer.data(), d_fft_size);
         d_fft_cnt++;
         if (d_fft_cnt == d_refresh) {
             /* Compute the energy in dB */
@@ -206,11 +186,11 @@ void waterfall_sink_impl::compute_max_hold(const gr_complex* in, size_t n_fft)
 
             /* Write the result to the file */
             write_timestamp();
-            d_fos.write((char*)d_hold_buffer, d_fft_size * sizeof(float));
+            d_fos.write((char*)d_hold_buffer.data(), d_fft_size * sizeof(float));
 
             /* Reset */
             d_fft_cnt = 0;
-            memset(d_hold_buffer, 0, d_fft_size * sizeof(float));
+            std::fill(d_hold_buffer.begin(), d_hold_buffer.end(), 0.0f);
         }
         d_samples_cnt += d_fft_size;
     }
@@ -229,9 +209,11 @@ void waterfall_sink_impl::apply_header()
     h.fft_size = htonl(d_fft_size);
     h.samp_rate = htonl(d_samp_rate);
     h.nfft_per_row = htonl(d_refresh);
-    uint32_t tmp = htonl(*((uint32_t*)&d_center_freq));
+    uint32_t tmp;
+    /* Respect strict aliasing */
+    memcpy(&tmp, &d_center_freq, sizeof(uint32_t));
+    tmp = htonl(tmp);
     memcpy(&h.center_freq, &tmp, sizeof(uint32_t));
-    h.center_freq = *((float*)&tmp);
     h.endianness = !(1 == htonl(1));
 
     /*
@@ -263,7 +245,7 @@ void waterfall_sink_impl::compute_mean(const gr_complex* in, size_t n_fft)
         memcpy(fft_in, in + i * d_fft_size, d_fft_size * sizeof(gr_complex));
         d_fft.execute();
         /* Perform FFT shift */
-        memcpy(d_shift_buffer,
+        memcpy(d_shift_buffer.data(),
                &d_fft.get_outbuf()[d_fft_shift],
                sizeof(gr_complex) * (d_fft_size - d_fft_shift));
         memcpy(&d_shift_buffer[d_fft_size - d_fft_shift],
@@ -271,27 +253,30 @@ void waterfall_sink_impl::compute_mean(const gr_complex* in, size_t n_fft)
                sizeof(gr_complex) * d_fft_shift);
 
         /* Accumulate the complex numbers  */
-        volk_32f_x2_add_32f(
-            d_hold_buffer, d_hold_buffer, (float*)d_shift_buffer, 2 * d_fft_size);
+        volk_32f_x2_add_32f(d_hold_buffer.data(),
+                            d_hold_buffer.data(),
+                            (float*)d_shift_buffer.data(),
+                            2 * d_fft_size);
         d_fft_cnt++;
         if (d_fft_cnt == d_refresh) {
             /*
              * Compute the energy in dB performing the proper normalization
              * before any dB calculation, emulating the mean
              */
-            volk_32fc_s32f_x2_power_spectral_density_32f(d_hold_buffer,
-                                                         (gr_complex*)d_hold_buffer,
-                                                         (float)d_fft_cnt * d_fft_size,
-                                                         1.0,
-                                                         d_fft_size);
+            volk_32fc_s32f_x2_power_spectral_density_32f(
+                d_hold_buffer.data(),
+                (gr_complex*)d_hold_buffer.data(),
+                (float)d_fft_cnt * d_fft_size,
+                1.0,
+                d_fft_size);
 
             /* Write the result to the file */
             write_timestamp();
-            d_fos.write((char*)d_hold_buffer, d_fft_size * sizeof(float));
+            d_fos.write((char*)d_hold_buffer.data(), d_fft_size * sizeof(float));
 
             /* Reset */
             d_fft_cnt = 0;
-            memset(d_hold_buffer, 0, 2 * d_fft_size * sizeof(float));
+            std::fill(d_hold_buffer.begin(), d_hold_buffer.end(), 0.0f);
         }
         d_samples_cnt += d_fft_size;
     }
