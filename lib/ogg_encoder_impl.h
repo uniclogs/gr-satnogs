@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2017, Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2017,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_OGG_ENCODER_IMPL_H
 #define INCLUDED_SATNOGS_OGG_ENCODER_IMPL_H
 
-#include <satnogs/ogg_encoder.h>
+#include <gnuradio/satnogs/ogg_encoder.h>
 #include <vorbis/vorbisenc.h>
 
 namespace gr {
@@ -41,11 +41,9 @@ private:
     vorbis_dsp_state d_vd;
     vorbis_block d_vb;
     FILE* d_out;
-    double d_samp_rate;
-    float d_quality;
 
 public:
-    ogg_encoder_impl(char* filename, double samp_rate, float quality);
+    ogg_encoder_impl(const std::string& filename, double samp_rate, float quality);
     ~ogg_encoder_impl();
 
     // Where all the action really happens

@@ -13,8 +13,10 @@ include(GrPlatform) # define LIB_SUFFIX
 
 add_subdirectory(code)
 
-list(APPEND satnogs_sources # cmake-format: sortable
-     utils.cc waterfall_sink_impl.cc whitening.cc)
+set(satnogs_sources
+    # cmake-format: sortable
+    ogg_encoder_impl.cc ogg_source_impl.cc utils.cc waterfall_sink_impl.cc
+    whitening.cc)
 
 set(satnogs_sources
     "${satnogs_sources}"
@@ -33,6 +35,7 @@ target_link_libraries(
   gnuradio::gnuradio-digital
   gnuradio-satnogs-code
   ${ITPP_LIBRARIES}
+  ${OGGVORBIS_LIBRARIES}
   Volk::volk)
 
 target_include_directories(

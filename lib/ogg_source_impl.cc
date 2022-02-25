@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2017, Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2017,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -22,22 +22,18 @@
 #include "config.h"
 #endif
 
-#include <gnuradio/io_signature.h>
 #include <volk/volk.h>
 #include <vorbis/codec.h>
 #include <vorbis/vorbisfile.h>
 
 #include "ogg_source_impl.h"
-#include <satnogs/log.h>
-
-#define PCM_BUF_SIZE 4096
 
 namespace gr {
 namespace satnogs {
 
 ogg_source::sptr ogg_source::make(const std::string& filename, int channels, bool repeat)
 {
-    return gnuradio::get_initial_sptr(new ogg_source_impl(filename, channels, repeat));
+    return ogg_source::sptr(new ogg_source_impl(filename, channels, repeat));
 }
 
 /*
@@ -47,49 +43,40 @@ ogg_source_impl::ogg_source_impl(const std::string& filename, int channels, bool
     : gr::sync_block("ogg_source",
                      gr::io_signature::make(0, 0, 0),
                      gr::io_signature::make(channels, channels, sizeof(float))),
-      d_channels(channels),
-      d_repeat(repeat)
+      m_channels(channels),
+      m_repeat(repeat),
+      m_in_buffer(pcm_buffer_size, 0),
+      m_out_buffer(pcm_buffer_size, 0)
 {
     if (channels < 1) {
+        GR_LOG_FATAL(d_logger, "At least one output channels should be specified");
         throw std::invalid_argument("At least one output channels should"
                                     " be specified");
     }
 
-    if (ov_fopen(filename.c_str(), &d_ogvorb_f) < 0) {
-        throw std::invalid_argument("Invalid .ogg file");
+    if (ov_fopen(filename.c_str(), &m_ogvorb_f) < 0) {
+        GR_LOG_FATAL(d_logger, boost::format("Could not open %1%") % filename);
+        throw std::invalid_argument(
+            boost::str(boost::format("Could not open %1%") % filename));
     }
 
-    vorbis_info* vi = ov_info(&d_ogvorb_f, -1);
-    if (vi->channels != (int)channels) {
-        throw std::invalid_argument(std::string("Channels number specified (") +
-                                    std::to_string(channels) +
-                                    ") does not match the channels of "
-                                    "the ogg stream (" +
-                                    std::to_string(vi->channels) + ")");
+    vorbis_info* vi = ov_info(&m_ogvorb_f, -1);
+    if (vi->channels != channels) {
+        GR_LOG_FATAL(d_logger,
+                     boost::format("Channels number specified (%1%) does not match the "
+                                   "channels of the ogg stream (%2%)") %
+                         channels % vi->channels);
     }
 
     const int alignment_multiple = volk_get_alignment() / sizeof(float);
     set_alignment(std::max(1, alignment_multiple));
-    set_max_noutput_items(PCM_BUF_SIZE);
-
-    d_in_buffer =
-        (int16_t*)volk_malloc(PCM_BUF_SIZE * sizeof(int16_t), volk_get_alignment());
-    d_out_buffer =
-        (float*)volk_malloc(PCM_BUF_SIZE * sizeof(float), volk_get_alignment());
-    if (!d_in_buffer || !d_out_buffer) {
-        throw std::runtime_error("Could not allocate memory");
-    }
+    set_max_noutput_items(pcm_buffer_size);
 }
 
 /*
  * Our virtual destructor.
  */
-ogg_source_impl::~ogg_source_impl()
-{
-    ov_clear(&d_ogvorb_f);
-    volk_free(d_in_buffer);
-    volk_free(d_out_buffer);
-}
+ogg_source_impl::~ogg_source_impl() { ov_clear(&m_ogvorb_f); }
 
 int ogg_source_impl::work(int noutput_items,
                           gr_vector_const_void_star& input_items,
@@ -97,12 +84,12 @@ int ogg_source_impl::work(int noutput_items,
 {
     long int ret;
     int section = 0;
-    int available = (noutput_items / d_channels);
+    int available = (noutput_items / m_channels);
     int available_samples = 0;
     int produced = 0;
 
-    ret = ov_read(&d_ogvorb_f,
-                  (char*)d_in_buffer,
+    ret = ov_read(&m_ogvorb_f,
+                  reinterpret_cast<char*>(m_in_buffer.data()),
                   available * sizeof(int16_t),
                   0,
                   sizeof(int16_t),
@@ -113,24 +100,27 @@ int ogg_source_impl::work(int noutput_items,
          * If return value is EOF and the repeat mode is set seek back to the
          * start of the ogg stream
          */
-        if (ret == 0 && d_repeat) {
-            if (ov_seekable(&d_ogvorb_f)) {
-                ov_time_seek(&d_ogvorb_f, 0);
+        if (ret == 0 && m_repeat) {
+            if (ov_seekable(&m_ogvorb_f)) {
+                ov_time_seek(&m_ogvorb_f, 0);
                 return 0;
             }
-            LOG_WARN("File is not seakable.");
+            GR_LOG_WARN(d_logger, "File is not seakable.");
         }
         return WORK_DONE;
     }
 
     available_samples = ret / sizeof(int16_t);
     /* Convert to float the signed-short audio samples */
-    volk_16i_s32f_convert_32f(d_out_buffer, d_in_buffer, 2 << 15, available_samples);
+    volk_16i_s32f_convert_32f(
+        m_out_buffer.data(), m_in_buffer.data(), 1 << 15, available_samples);
 
     /* De-interleave the available channels */
-    for (int i = 0; i < available_samples; i += d_channels, produced++) {
-        for (int chan = 0; chan < d_channels; chan++) {
-            ((float*)output_items[chan])[produced] = d_out_buffer[i * d_channels + chan];
+
+    for (int i = 0; i < available_samples; i += m_channels, produced++) {
+        for (int chan = 0; chan < m_channels; chan++) {
+            auto out = static_cast<float*>(output_items[chan]);
+            out[produced] = m_out_buffer[i * m_channels + chan];
         }
     }
 

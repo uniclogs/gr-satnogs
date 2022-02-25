@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2017, Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2017,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -21,8 +21,8 @@
 #ifndef INCLUDED_SATNOGS_OGG_SOURCE_H
 #define INCLUDED_SATNOGS_OGG_SOURCE_H
 
+#include <gnuradio/satnogs/api.h>
 #include <gnuradio/sync_block.h>
-#include <satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -37,7 +37,7 @@ namespace satnogs {
 class SATNOGS_API ogg_source : virtual public gr::sync_block
 {
 public:
-    typedef boost::shared_ptr<ogg_source> sptr;
+    using sptr = std::shared_ptr<ogg_source>;
 
     /*!
      *

@@ -24,8 +24,10 @@ include(GrPybind)
 # Python Bindings
 # ##############################################################################
 
-list(APPEND satnogs_python_files # cmake-format: sortable
-     python_bindings.cc waterfall_sink_python.cc whitening_python.cc)
+set(satnogs_python_files
+    # cmake-format: sortable
+    ogg_encoder_python.cc ogg_source_python.cc python_bindings.cc
+    waterfall_sink_python.cc whitening_python.cc)
 
 gr_pybind_make_oot(satnogs ../../.. gr::satnogs "${satnogs_python_files}")
 

@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2017, Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2017,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -21,7 +21,9 @@
 #ifndef INCLUDED_SATNOGS_OGG_SOURCE_IMPL_H
 #define INCLUDED_SATNOGS_OGG_SOURCE_IMPL_H
 
-#include <satnogs/ogg_source.h>
+#include <gnuradio/satnogs/ogg_source.h>
+#include <volk/volk.h>
+#include <volk/volk_alloc.hh>
 #include <vorbis/codec.h>
 #include <vorbis/vorbisfile.h>
 
@@ -31,12 +33,12 @@ namespace satnogs {
 class ogg_source_impl : public ogg_source
 {
 private:
-    const int d_channels;
-    const bool d_repeat;
-    OggVorbis_File d_ogvorb_f;
-
-    int16_t* d_in_buffer;
-    float* d_out_buffer;
+    static constexpr size_t pcm_buffer_size = 4096;
+    const int m_channels;
+    const bool m_repeat;
+    volk::vector<int16_t> m_in_buffer;
+    volk::vector<float> m_out_buffer;
+    OggVorbis_File m_ogvorb_f;
 
 public:
     ogg_source_impl(const std::string& filename, int channels, bool repeat);

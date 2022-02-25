@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2017, Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2017,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -21,8 +21,8 @@
 #ifndef INCLUDED_SATNOGS_OGG_ENCODER_H
 #define INCLUDED_SATNOGS_OGG_ENCODER_H
 
+#include <gnuradio/satnogs/api.h>
 #include <gnuradio/sync_block.h>
-#include <satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -35,7 +35,7 @@ namespace satnogs {
 class SATNOGS_API ogg_encoder : virtual public gr::sync_block
 {
 public:
-    typedef boost::shared_ptr<ogg_encoder> sptr;
+    using sptr = std::shared_ptr<ogg_encoder>;
 
     /*!
      * Ogg encoder and sink block.
@@ -43,7 +43,7 @@ public:
      * @param samp_rate the sampling rate
      * @param quality the quality of the output file. [0.1 - 1.0] (worst - best)
      */
-    static sptr make(char* filename, double samp_rate, float quality);
+    static sptr make(const std::string& filename, double samp_rate, float quality);
 };
 
 } // namespace satnogs

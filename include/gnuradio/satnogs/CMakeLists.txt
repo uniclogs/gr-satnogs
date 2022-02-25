@@ -11,6 +11,13 @@ add_subdirectory(code)
 # ##############################################################################
 # Install public header files
 # ##############################################################################
-install(FILES # cmake-format: sortable
-              api.h date.h utils.h waterfall_sink.h whitening.h
-        DESTINATION include/gnuradio/satnogs)
+install(
+  FILES # cmake-format: sortable
+        api.h
+        date.h
+        ogg_encoder.h
+        ogg_source.h
+        utils.h
+        waterfall_sink.h
+        whitening.h
+  DESTINATION include/gnuradio/satnogs)

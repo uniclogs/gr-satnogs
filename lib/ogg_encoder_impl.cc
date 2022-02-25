@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2017, Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2017,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -34,26 +34,28 @@
 namespace gr {
 namespace satnogs {
 
-ogg_encoder::sptr ogg_encoder::make(char* filename, double samp_rate, float quality)
+ogg_encoder::sptr
+ogg_encoder::make(const std::string& filename, double samp_rate, float quality)
 {
-    return gnuradio::get_initial_sptr(new ogg_encoder_impl(filename, samp_rate, quality));
+    return ogg_encoder::sptr(new ogg_encoder_impl(filename, samp_rate, quality));
 }
 
 /*
  * The private constructor
  */
-ogg_encoder_impl::ogg_encoder_impl(char* filename, double samp_rate, float quality)
+ogg_encoder_impl::ogg_encoder_impl(const std::string& filename,
+                                   double samp_rate,
+                                   float quality)
     : gr::sync_block("ogg_encoder",
                      gr::io_signature::make(1, 1, sizeof(float)),
                      gr::io_signature::make(0, 0, 0))
 {
-    d_quality = quality;
-    d_out = fopen(filename, "wb");
-    d_samp_rate = samp_rate;
+    d_out = fopen(filename.c_str(), "wb");
     vorbis_info_init(&d_vi);
-    int ret = vorbis_encode_init_vbr(&d_vi, 1, d_samp_rate, d_quality);
+    int ret = vorbis_encode_init_vbr(&d_vi, 1, samp_rate, quality);
     if (ret) {
-        exit(1);
+        GR_LOG_ERROR(d_logger, "Could not create vorbis encoder");
+        throw std::runtime_error("Could not create vorbis encoder");
     }
 
     vorbis_comment_init(&d_vc);
@@ -99,8 +101,7 @@ int ogg_encoder_impl::work(int noutput_items,
                            gr_vector_const_void_star& input_items,
                            gr_vector_void_star& output_items)
 {
-    const char* in = (const char*)input_items[0];
-    int i;
+    const char* in = static_cast<const char*>(input_items[0]);
     float** buffer = vorbis_analysis_buffer(&d_vd, noutput_items);
     memcpy(buffer[0], in, noutput_items * sizeof(float));
 

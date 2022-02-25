@@ -21,6 +21,8 @@ namespace py = pybind11;
 // Please do not delete
 /**************************************/
 // BINDING_FUNCTION_PROTOTYPES(
+void bind_ogg_encoder(py::module& m);
+void bind_ogg_source(py::module& m);
 void bind_waterfall_sink(py::module& m);
 void bind_whitening(py::module& m);
 // ) END BINDING_FUNCTION_PROTOTYPES
@@ -51,6 +53,8 @@ PYBIND11_MODULE(satnogs_python, m)
     // Please do not delete
     /**************************************/
     // BINDING_FUNCTION_CALLS(
+    bind_ogg_encoder(m);
+    bind_ogg_source(m);
     bind_waterfall_sink(m);
     bind_whitening(m);
     // ) END BINDING_FUNCTION_CALLS
