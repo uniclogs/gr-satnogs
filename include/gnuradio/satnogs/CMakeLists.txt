@@ -15,8 +15,12 @@ install(
   FILES # cmake-format: sortable
         api.h
         date.h
+        doppler_correction.h
+        doppler_correction_cc.h
+        dummy_doppler_correction.h
         ogg_encoder.h
         ogg_source.h
+        rigctl_doppler_correction.h
         utils.h
         waterfall_sink.h
         whitening.h

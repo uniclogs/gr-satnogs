@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2016, Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2022, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -18,39 +18,37 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef INCLUDED_SATNOGS_DOPPLER_FIT_H
-#define INCLUDED_SATNOGS_DOPPLER_FIT_H
+#ifndef DUMMY_DOPPLER_CORRECTION_H
+#define DUMMY_DOPPLER_CORRECTION_H
 
-#include <satnogs/api.h>
-#include <deque>
-#include <mutex>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/doppler_correction.h>
 
 namespace gr {
 namespace satnogs {
 
-/*!
- * \brief Doppler frequency fitting using Lagrange extrapolation
- * \ingroup satnogs
- */
-class SATNOGS_API doppler_fit
+class SATNOGS_API dummy_doppler_correction : virtual public doppler_correction
 {
 public:
-    doppler_fit(size_t degree);
+    static doppler_correction::sptr make(double offset = 0);
 
-    void fit(uint64_t x, double y);
 
-    void predict_freqs(double* freqs, size_t ncorrections, size_t samples_per_correction);
+    void start() override;
+
+    void stop() override;
+
+    double offset() override;
+
+    void reset() override;
+
+protected:
+    dummy_doppler_correction(double offset = 0);
 
 private:
-    const size_t d_degree;
-    bool d_ready;
-    std::deque<std::pair<uint64_t, double>> d_data;
-    std::mutex d_mtx;
-
-    double L(uint64_t x);
+    const double m_offset;
 };
 
 } // namespace satnogs
 } // namespace gr
 
-#endif /* INCLUDED_SATNOGS_DOPPLER_FIT_H */
+#endif // DUMMY_DOPPLER_CORRECTION_H

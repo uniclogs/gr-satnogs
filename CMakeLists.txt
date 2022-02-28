@@ -65,6 +65,7 @@ find_package(
 find_package(itpp REQUIRED)
 find_package(Volk REQUIRED)
 find_package(OggVorbis REQUIRED)
+find_package(hamlib REQUIRED)
 find_package(GSL)
 
 # Set the version information here

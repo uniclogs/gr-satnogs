@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2016,2019 Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2016,2019,2022 Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -21,8 +21,9 @@
 #ifndef INCLUDED_SATNOGS_DOPPLER_CORRECTION_CC_H
 #define INCLUDED_SATNOGS_DOPPLER_CORRECTION_CC_H
 
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/doppler_correction.h>
 #include <gnuradio/sync_block.h>
-#include <satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -40,25 +41,29 @@ namespace satnogs {
 class SATNOGS_API doppler_correction_cc : virtual public gr::sync_block
 {
 public:
-    typedef boost::shared_ptr<doppler_correction_cc> sptr;
+    using sptr = std::shared_ptr<doppler_correction_cc>;
 
-    /*!
-     * The doppler correction block. The input is the complex signal at
-     * baseband as it comes from the SDR device. The message input \p freq
-     * received periodically messages containing the predicted absolute
-     * frequency of the satellite at that specific time.
-     * @param target_freq the absolute frequency of the satellite
-     * @param offset the frequency offset from the actual target frequency.
-     * This is very common on SDR receivers to avoid DC spikes at the center
-     * frequency. This block can automatically compensate this offset
+    /**
+     * @brief Generic Doppler correction block. The input is the complex signat at
+     * baseband from the SDR device.
+     *
+     * @param doppler a Doppler correction definition
      * @param sampling_rate the sampling rate of the signal
-     * @param corrections_per_sec the number of the corrections every second
-     * that the block should perform
+     * @param offset the frequency offset from the actual target frequency. This is very
+     * common on SDR receivers to avoid DC spikes at the center frequency. This block can
+     * automatically compensate this offset. The offset and the doppler shift are
+     * substracted for the final compensation.
+     * @param corrections_per_sec the number of the corrections every second that the
+     * block should perform
+     * @param doppler_tag_name the name of the stream tag indicating the Doppler offset
+     * from the center frequency
+     * @return sptr
      */
-    static sptr make(double target_freq,
-                     double offset,
+    static sptr make(doppler_correction::sptr doppler,
                      double sampling_rate,
-                     size_t corrections_per_sec = 1000);
+                     double offset = 0.0,
+                     size_t corrections_per_sec = 1000,
+                     const std::string& doppler_tag_name = "doppler");
 };
 
 } // namespace satnogs

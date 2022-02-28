@@ -15,7 +15,13 @@ add_subdirectory(code)
 
 set(satnogs_sources
     # cmake-format: sortable
-    ogg_encoder_impl.cc ogg_source_impl.cc utils.cc waterfall_sink_impl.cc
+    doppler_correction_cc_impl.cc
+    dummy_doppler_correction.cc
+    ogg_encoder_impl.cc
+    ogg_source_impl.cc
+    rigctl_doppler_correction.cc
+    utils.cc
+    waterfall_sink_impl.cc
     whitening.cc)
 
 set(satnogs_sources
@@ -36,6 +42,7 @@ target_link_libraries(
   gnuradio-satnogs-code
   ${ITPP_LIBRARIES}
   ${OGGVORBIS_LIBRARIES}
+  ${hamlib++_LIBRARIES}
   Volk::volk)
 
 target_include_directories(
