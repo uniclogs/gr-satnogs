@@ -23,8 +23,6 @@ install(
         satnogs_cw_decoder.block.yml
         satnogs_cw_encoder.block.yml
         satnogs_cw_to_symbol.block.yml
-        satnogs_debug_msg_source.block.yml
-        satnogs_debug_msg_source_raw.block.yml
         satnogs_doppler_compensation.block.yml
         satnogs_doppler_correction_cc.block.yml
         satnogs_frame_decoder.block.yml
@@ -43,7 +41,6 @@ install(
         satnogs_noaa_apt_sink.block.yml
         satnogs_ogg_encoder.block.yml
         satnogs_ogg_source.block.yml
-        satnogs_rs_encoder.block.yml
         satnogs_sigmf_metadata.block.yml
         satnogs_sstv_pd120_sink.block.yml
         satnogs_tcp_rigctl_msg_source.block.yml
