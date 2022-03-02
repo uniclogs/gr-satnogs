@@ -13,6 +13,7 @@ add_subdirectory(code)
 # ##############################################################################
 install(
   FILES # cmake-format: sortable
+        ${PROJECT_SOURCE_DIR}/CRCpp/inc/CRC.h
         api.h
         date.h
         doppler_correction.h

@@ -48,6 +48,7 @@ target_link_libraries(
 target_include_directories(
   gnuradio-satnogs
   PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
+         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../CRCpp/inc>
   PUBLIC $<INSTALL_INTERFACE:include>)
 
 set_target_properties(gnuradio-satnogs PROPERTIES DEFINE_SYMBOL
@@ -78,7 +79,7 @@ include(GrTest)
 # If your unit tests require special include paths, add them here
 # include_directories() List all files that contain Boost.UTF unit tests here
 set(test_satnogs_sources # cmake-format: sortable
-                         qa_ccsds_rs.cc qa_egolay.cc)
+                         qa_ccsds_rs.cc qa_crc.cc qa_egolay.cc)
 # Anything we need to link to for the unit tests go here
 list(APPEND GR_TEST_TARGET_DEPS gnuradio-satnogs)
 
