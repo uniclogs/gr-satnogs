@@ -7,8 +7,9 @@
 #
 
 include(GrPlatform) # define LIB_SUFFIX
-set(satnogs_code_sources # cmake-format: sortable
-                         ccsds_rs_decoder.cc ccsds_rs_encoder.cc)
+set(satnogs_code_sources
+    # cmake-format: sortable
+    ccsds_rs_decoder.cc ccsds_rs_encoder.cc egolay_decoder.cc egolay_encoder.cc)
 
 add_library(gnuradio-satnogs-code SHARED ${satnogs_code_sources})
 
@@ -16,7 +17,7 @@ message(STATUS ${GNURADIO_RUNTIME_LIBRARIES})
 
 target_link_libraries(
   gnuradio-satnogs-code
-  PUBLIC gnuradio::gnuradio-fec
+  PUBLIC gnuradio::gnuradio-fec ${ITPP_LIBRARIES}
   PRIVATE gnuradio::gnuradio-runtime)
 
 target_include_directories(
