@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2020,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -21,7 +21,7 @@
 #ifndef LIB_CRC_ASYNC_IMPL_H_
 #define LIB_CRC_ASYNC_IMPL_H_
 
-#include <satnogs/crc_async.h>
+#include <gnuradio/satnogs/crc_async.h>
 
 namespace gr {
 namespace satnogs {
@@ -30,15 +30,23 @@ class crc_async_impl : public crc_async
 {
 
 public:
-    crc_async_impl(crc::crc_t crc, bool check);
+    template <typename CRCType, crcpp_uint16 CRCWidth>
+    crc_async_impl(const CRC::Parameters<CRCType, CRCWidth>& crc, bool check, bool nbo);
     ~crc_async_impl();
 
+    int general_work(int noutput_items,
+                     gr_vector_int& ninput_items,
+                     gr_vector_const_void_star& input_items,
+                     gr_vector_void_star& output_items) override;
+
 private:
-    crc::crc_t d_crc;
+    const bool m_nbo;
 
-    void append(pmt::pmt_t msg);
+    template <typename CRCType, crcpp_uint16 CRCWidth>
+    void append(const CRC::Parameters<CRCType, CRCWidth>& crc, pmt::pmt_t msg);
 
-    void check(pmt::pmt_t msg);
+    template <typename CRCType, crcpp_uint16 CRCWidth>
+    void check(const CRC::Parameters<CRCType, CRCWidth>& crc, pmt::pmt_t msg);
 };
 
 } // namespace satnogs

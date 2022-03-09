@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2020,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -23,32 +23,47 @@
 
 
 #include <gnuradio/block.h>
-#include <satnogs/api.h>
-#include <satnogs/crc.h>
+#include <gnuradio/satnogs/api.h>
+
+#define CRCPP_INCLUDE_ESOTERIC_CRC_DEFINITIONS 1
+#define CRCPP_USE_CPP11 1
+
+#include <CRC.h>
 
 namespace gr {
 namespace satnogs {
 
 /*!
- * \brief An extended version of the CRC Async block of GNU Radio
+ * \brief An extended version of the CRC Async block of GNU Radio, supporting a wide range
+ * of different CRCs via the CRCpp
+ *
  * \ingroup satnogs
  *
  */
 class SATNOGS_API crc_async : virtual public gr::block
 {
 public:
-    typedef boost::shared_ptr<crc_async> sptr;
+    using sptr = std::shared_ptr<crc_async>;
 
-    /*!
-     * \brief Return a shared_ptr to a new instance of satnogs::crc_async.
+    /**
+     * @brief Creates a CRC check/append block
      *
-     * To avoid accidental use of raw pointers, satnogs::crc_async
-     * constructor is in a private implementation
-     * class. satnogs::crc_async::make is the public interface for
-     * creating new instances.
+     * @tparam CRCType the CRC datatyoe
+     * @tparam CRCWidth the CRC Width in bits. Currently only lengths multiple of 8 bits
+     * are supported
+     * @param crc the CRC parameters
+     * @param check true if the block should check for the CRC, false if the block should
+     * append the CRC
+     * @param nbo true if the CRC should be appended in Network Byte Order (big endian),
+     * false for little endian
+     * @return sptr a shared pointer to the block instance
      */
-    static sptr make(crc::crc_t crc, bool check = false);
+    template <typename CRCType, crcpp_uint16 CRCWidth>
+    static sptr make(const CRC::Parameters<CRCType, CRCWidth>& crc,
+                     bool check = false,
+                     bool nbo = true);
 };
+
 
 } // namespace satnogs
 } // namespace gr

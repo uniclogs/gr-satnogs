@@ -1,0 +1,242 @@
+options:
+  parameters:
+    author: surligas
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: no_gui
+    hier_block_src_path: '.:'
+    id: test_crc
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: run
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Test CRC
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '32000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 12]
+    rotation: 0
+    state: enabled
+- name: blocks_message_strobe_1
+  id: blocks_message_strobe
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    msg: pmt.cons(pmt.PMT_NIL,pmt.intern("TEST"))
+    period: '50'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [384, 348.0]
+    rotation: 180
+    state: true
+- name: satnogs_ber_calculator_0
+  id: satnogs_ber_calculator
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    frame_size: '64'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nframes: '100'
+    skip: '10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [160, 436.0]
+    rotation: 180
+    state: true
+- name: satnogs_crc_async_0
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'False'
+    comment: ''
+    crc: satnogs.CRC.CRC_16_CCITTFALSE()
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [136, 164.0]
+    rotation: 0
+    state: true
+- name: satnogs_crc_async_0_0
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'True'
+    comment: ''
+    crc: satnogs.CRC.CRC_16_CCITTFALSE()
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [368, 164.0]
+    rotation: 0
+    state: true
+- name: satnogs_crc_async_0_0_0
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'True'
+    comment: ''
+    crc: satnogs.CRC.CRC_16_XMODEM()
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [776, 164.0]
+    rotation: 0
+    state: true
+- name: satnogs_crc_async_0_0_0_0
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'True'
+    comment: ''
+    crc: satnogs.CRC.CRC_32_C()
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1200, 164.0]
+    rotation: 0
+    state: true
+- name: satnogs_crc_async_0_0_0_1
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'True'
+    comment: ''
+    crc: satnogs.CRC.CRC_32_C()
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1656, 164.0]
+    rotation: 0
+    state: true
+- name: satnogs_crc_async_0_1
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'False'
+    comment: ''
+    crc: satnogs.CRC.CRC_16_XMODEM()
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [576, 164.0]
+    rotation: 0
+    state: true
+- name: satnogs_crc_async_0_1_0
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'False'
+    comment: ''
+    crc: satnogs.CRC.CRC_32_C()
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [992, 164.0]
+    rotation: 0
+    state: true
+- name: satnogs_crc_async_0_1_1
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'False'
+    comment: ''
+    crc: satnogs.CRC.CRC_32_C()
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1432, 164.0]
+    rotation: 0
+    state: true
+
+connections:
+- [blocks_message_strobe_1, strobe, satnogs_ber_calculator_0, trigger]
+- [satnogs_ber_calculator_0, pdu, satnogs_crc_async_0, in]
+- [satnogs_crc_async_0, out, satnogs_crc_async_0_0, in]
+- [satnogs_crc_async_0_0, out, satnogs_crc_async_0_1, in]
+- [satnogs_crc_async_0_0_0, out, satnogs_crc_async_0_1_0, in]
+- [satnogs_crc_async_0_0_0_0, out, satnogs_crc_async_0_1_1, in]
+- [satnogs_crc_async_0_0_0_1, out, satnogs_ber_calculator_0, received]
+- [satnogs_crc_async_0_1, out, satnogs_crc_async_0_0_0, in]
+- [satnogs_crc_async_0_1_0, out, satnogs_crc_async_0_0_0_0, in]
+- [satnogs_crc_async_0_1_1, out, satnogs_crc_async_0_0_0_1, in]
+
+metadata:
+  file_format: 1
+  grc_version: v3.10.0.0-29-gb96c91f7

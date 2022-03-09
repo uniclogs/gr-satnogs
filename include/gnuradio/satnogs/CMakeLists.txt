@@ -15,6 +15,7 @@ install(
   FILES # cmake-format: sortable
         ${PROJECT_SOURCE_DIR}/CRCpp/inc/CRC.h
         api.h
+        crc_async.h
         date.h
         doppler_correction.h
         doppler_correction_cc.h

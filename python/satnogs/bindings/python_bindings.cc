@@ -21,6 +21,8 @@ namespace py = pybind11;
 // Please do not delete
 /**************************************/
 // BINDING_FUNCTION_PROTOTYPES(
+void bind_crc_async(py::module& m);
+void bind_crcpp(py::module& m);
 void bind_doppler_correction_cc(py::module& m);
 void bind_doppler_correction(py::module& m);
 void bind_dummy_doppler_correction(py::module& m);
@@ -57,6 +59,8 @@ PYBIND11_MODULE(satnogs_python, m)
     // Please do not delete
     /**************************************/
     // BINDING_FUNCTION_CALLS(
+    bind_crcpp(m);
+    bind_crc_async(m);
     bind_doppler_correction_cc(m);
     bind_doppler_correction(m);
     bind_dummy_doppler_correction(m);

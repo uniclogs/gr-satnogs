@@ -26,7 +26,6 @@
 #define CRCPP_USE_CPP11 1
 
 #include <CRC.h>
-#include <boost/format.hpp>
 
 namespace gr::satnogs {
 
