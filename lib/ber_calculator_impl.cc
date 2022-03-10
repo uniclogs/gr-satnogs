@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2020,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -19,10 +19,7 @@
  */
 
 #include "ber_calculator_impl.h"
-#include <satnogs/crc.h>
-#include <satnogs/metadata.h>
-#include <satnogs/utils.h>
-#include <satnogs/whitening.h>
+#include <CRC.h>
 #include <cstring>
 #include <random>
 #include <thread>
@@ -48,25 +45,26 @@ ber_calculator_impl::ber_calculator_impl(size_t frame_size, size_t nframes, size
     : gr::block("ber_calculator",
                 gr::io_signature::make(0, 0, 0),
                 gr::io_signature::make(0, 0, 0)),
-      d_frame_size(frame_size),
-      d_nframes(nframes),
-      d_skip(skip),
-      d_cnt(0),
-      d_inval_cnt(0),
-      d_last_ack(0),
-      d_dropped(0),
-      d_received(0)
+      m_frame_size(frame_size),
+      m_nframes(nframes),
+      m_skip(skip),
+      m_cnt(0),
+      m_inval_cnt(0),
+      m_last_ack(0),
+      m_dropped(0),
+      m_received(0)
 {
     if (frame_size < 8) {
-        throw std::invalid_argument(alias() +
-                                    ": Minimum supported frame size is 8 bytes");
+        GR_LOG_FATAL(d_logger, "Minimum supported frame size is 8 bytes");
+        throw std::invalid_argument("Minimum supported frame size is 8 bytes");
     }
 
     message_port_register_in(pmt::mp("trigger"));
     message_port_register_in(pmt::mp("received"));
     message_port_register_out(pmt::mp("pdu"));
 
-    set_msg_handler(pmt::mp("trigger"), [this](pmt::pmt_t msg) { this->create_pdu(); });
+    set_msg_handler(pmt::mp("trigger"),
+                    [this](pmt::pmt_t msg) { this->create_pdu(msg); });
 
     set_msg_handler(pmt::mp("received"),
                     [this](pmt::pmt_t msg) { this->received_pdu(msg); });
@@ -77,96 +75,78 @@ ber_calculator_impl::~ber_calculator_impl() {}
 bool ber_calculator_impl::stop()
 {
     print_stats();
+    /* FIXME: GNU Radio does not exit, if only message passing blocks are used */
+    exit(EXIT_SUCCESS);
     return true;
 }
 
 /**
  * Appends an PDU that was sent from the transmitter at the DB.
- * @param msg
+ * @param msg a PMT pair with metadata and PDU
  */
-void ber_calculator_impl::create_pdu()
+void ber_calculator_impl::create_pdu(pmt::pmt_t msg)
 {
     std::random_device rd;
     std::mt19937 mt(rd());
     std::uniform_int_distribution<uint8_t> uni(0, 0xFF);
-    std::vector<uint8_t> d(d_frame_size);
+    std::vector<uint8_t> d(m_frame_size);
     std::generate(d.begin(), d.end(), [&] { return uni(mt); });
 
-    memcpy(d.data(), &d_cnt, sizeof(uint64_t));
-    d_cnt++;
-    const size_t crc_size = crc::crc_size(crc::crc_t::CRC32_C);
-    crc::append(crc::crc_t::CRC32_C,
-                d.data() + d_frame_size - crc_size,
-                d.data(),
-                d_frame_size - crc_size);
-    /* CCSDS variant to avoid using the same scrambler by an encoder */
-    whitening::whitening_sptr w = whitening::make(0xA9, 0xAA, 7, true);
-    w->scramble(d.data(), d.data(), d_frame_size);
-    message_port_pub(pmt::mp("pdu"),
-                     pmt::cons(pmt::PMT_NIL, pmt::init_u8vector(d_frame_size, d)));
+    pmt::pmt_t meta(pmt::car(msg));
 
-    if (d_nframes != 0 && d_cnt == d_nframes) {
+    memcpy(d.data(), &m_cnt, sizeof(uint64_t));
+    auto crc = CRC::Calculate(d.data(), m_frame_size - 4, CRC::CRC_32_BZIP2());
+    memcpy(d.data() + m_frame_size - 4, &crc, 4);
+    m_cnt++;
+
+
+    message_port_pub(pmt::mp("pdu"),
+                     pmt::cons(meta, pmt::init_u8vector(m_frame_size, d)));
+
+    if (m_nframes != 0 && m_cnt == m_nframes) {
         system_handler(pmt::cons(pmt::intern("done"), pmt::mp(true)));
     }
 }
 
 /**
  * Appends an PDU that was sent from the transmitter at the DB
- * @param msg
+ * @param msg a PMT pair with metadata and PDU
  */
 void ber_calculator_impl::received_pdu(pmt::pmt_t msg)
 {
-    pmt::pmt_t b;
-    /*
-     * Try to support most of the known PDU formats, including GNU Radio,
-     * raw blobs and SatNOGS dictionaries
-     */
-    if (pmt::is_blob(msg)) {
-        b = msg;
-    } else if (pmt::dict_has_key(msg, pmt::mp(metadata::value(metadata::PDU)))) {
-        b = pmt::dict_ref(msg, pmt::mp(metadata::value(metadata::PDU)), pmt::PMT_NIL);
-    } else if (pmt::is_pair(msg)) {
-        b = pmt::cdr(msg);
-    } else {
-        throw std::runtime_error(alias() + ": received a malformed pdu message");
-    }
-    /* Descramble it and check for the frame validity */
-    size_t len;
-    uint8_t* d;
-    if (pmt::is_blob(b)) {
-        len = pmt::blob_length(b);
-        d = (uint8_t*)pmt::blob_data(b);
-    } else {
-        d = (uint8_t*)pmt::uniform_vector_writable_elements(b, len);
-    }
-    if (len != d_frame_size) {
-        d_inval_cnt++;
+    pmt::pmt_t meta(pmt::car(msg));
+    pmt::pmt_t bytes(pmt::cdr(msg));
+
+    size_t pkt_len(0);
+    const uint8_t* bytes_in = pmt::u8vector_elements(bytes, pkt_len);
+    if (pkt_len != m_frame_size) {
+        m_inval_cnt++;
         return;
     }
 
-    /* CCSDS variant to avoid using the same scrambler by an encoder */
-    whitening::whitening_sptr w = whitening::make(0xA9, 0xAA, 7, true);
-    w->descramble(d, d, d_frame_size);
-    if (!crc::check(crc::crc_t::CRC32_C, d, d_frame_size)) {
-        d_inval_cnt++;
+    auto crc_calc = CRC::Calculate(bytes_in, m_frame_size - 4, CRC::CRC_32_BZIP2());
+    uint32_t crc_recv = 0;
+    memcpy(&crc_recv, bytes_in + m_frame_size - 4, 4);
+    if (crc_recv != crc_calc) {
+        m_inval_cnt++;
         return;
     }
 
     uint64_t cnt = 0;
-    memcpy(&cnt, d, sizeof(uint64_t));
-    if (cnt < d_last_ack || cnt > d_cnt) {
-        d_inval_cnt++;
+    memcpy(&cnt, bytes_in, sizeof(uint64_t));
+    if (cnt < m_last_ack || cnt > m_cnt) {
+        m_inval_cnt++;
         return;
     }
 
-    if (cnt < d_skip) {
-        d_last_ack = cnt + 1;
+    if (cnt < m_skip) {
+        m_last_ack = cnt + 1;
         return;
     }
 
-    d_dropped += (cnt - d_last_ack);
-    d_last_ack = cnt + 1;
-    d_received++;
+    m_dropped += (cnt - m_last_ack);
+    m_last_ack = cnt + 1;
+    m_received++;
 }
 
 /**
@@ -177,10 +157,10 @@ void ber_calculator_impl::received_pdu(pmt::pmt_t msg)
  */
 double ber_calculator_impl::fer()
 {
-    if (d_last_ack == 0) {
+    if (m_last_ack == 0) {
         return 1.0;
     }
-    return (double)d_dropped / d_last_ack;
+    return (double)m_dropped / m_last_ack;
 }
 
 /**
@@ -193,17 +173,28 @@ double ber_calculator_impl::fer()
  */
 double ber_calculator_impl::ber()
 {
-    return 1.0 - std::pow(10.0, std::log10(1.0 - fer()) / d_frame_size * 8);
+    return 1.0 - std::pow(10.0, std::log10(1.0 - fer()) / m_frame_size * 8);
 }
 
 void ber_calculator_impl::print_stats()
 {
-    std::cout << "Frames sent     : " << d_cnt << std::endl;
-    std::cout << "Frames received : " << d_received << std::endl;
-    std::cout << "Frames lost     : " << d_dropped << std::endl;
-    std::cout << "Frames invalid  : " << d_inval_cnt << std::endl;
+    std::cout << "Frames sent     : " << m_cnt << std::endl;
+    std::cout << "Frames received : " << m_received << std::endl;
+    std::cout << "Frames lost     : " << m_dropped << std::endl;
+    std::cout << "Frames invalid  : " << m_inval_cnt << std::endl;
     std::cout << "FER             : " << fer() << std::endl;
     std::cout << "BER estimation  : " << ber() << std::endl;
+}
+
+int ber_calculator_impl::general_work(int noutput_items,
+                                      gr_vector_int& ninput_items,
+                                      gr_vector_const_void_star& input_items,
+                                      gr_vector_void_star& output_items)
+{
+    if (m_nframes != 0 && m_cnt == m_nframes) {
+        return WORK_DONE;
+    }
+    return 0;
 }
 
 } /* namespace satnogs */

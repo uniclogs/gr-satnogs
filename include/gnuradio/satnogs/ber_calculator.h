@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2020,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -22,7 +22,7 @@
 #define INCLUDE_SATNOGS_BER_CALCULATOR_H_
 
 #include <gnuradio/block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 #include <string>
 
 namespace gr {
@@ -37,7 +37,7 @@ namespace satnogs {
 class SATNOGS_API ber_calculator : virtual public gr::block
 {
 public:
-    typedef boost::shared_ptr<ber_calculator> sptr;
+    using sptr = std::shared_ptr<ber_calculator>;
 
     static sptr make(size_t frame_size = 64, size_t nframes = 0, size_t skip = 10);
 };

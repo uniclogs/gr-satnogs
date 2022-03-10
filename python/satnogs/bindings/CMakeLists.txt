@@ -26,6 +26,7 @@ include(GrPybind)
 
 set(satnogs_python_files
     # cmake-format: sortable
+    ber_calculator_python.cc
     crc_async_python.cc
     crcpp_python.cc
     doppler_correction_cc_python.cc

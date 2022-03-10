@@ -15,6 +15,7 @@ add_subdirectory(code)
 
 set(satnogs_sources
     # cmake-format: sortable
+    ber_calculator_impl.cc
     crc_async_impl.cc
     doppler_correction_cc_impl.cc
     dummy_doppler_correction.cc

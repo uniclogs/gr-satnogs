@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2016, Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2020,2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -17,12 +17,12 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 #ifndef LIB_BER_CALCULATOR_IMPL_H_
 #define LIB_BER_CALCULATOR_IMPL_H_
 
-#include <satnogs/ber_calculator.h>
+#include <gnuradio/satnogs/ber_calculator.h>
 #include <cstdint>
-#include <deque>
 
 namespace gr {
 namespace satnogs {
@@ -34,19 +34,24 @@ public:
 
     ~ber_calculator_impl();
 
-    bool stop();
+    int general_work(int noutput_items,
+                     gr_vector_int& ninput_items,
+                     gr_vector_const_void_star& input_items,
+                     gr_vector_void_star& output_items) override;
+
+    bool stop() override;
 
 private:
-    const size_t d_frame_size;
-    const size_t d_nframes;
-    const size_t d_skip;
-    uint64_t d_cnt;
-    uint64_t d_inval_cnt;
-    uint64_t d_last_ack;
-    uint64_t d_dropped;
-    uint64_t d_received;
+    const size_t m_frame_size;
+    const size_t m_nframes;
+    const size_t m_skip;
+    uint64_t m_cnt;
+    uint64_t m_inval_cnt;
+    uint64_t m_last_ack;
+    uint64_t m_dropped;
+    uint64_t m_received;
 
-    void create_pdu();
+    void create_pdu(pmt::pmt_t msg);
 
     void received_pdu(pmt::pmt_t msg);
 
