@@ -70,6 +70,7 @@ test:
     - make install
     - ldconfig
     - python3 -c "from gnuradio import satnogs"
+    - grcc -r ../test/flowgraphs/test_crc.grc
 
 # 'build' stage
 debian:
