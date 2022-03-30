@@ -59,7 +59,7 @@ test:
       swig
       nlohmann-json3-dev
       libitpp-dev
-    
+
   script:
     - mkdir -p build
     - cd build
