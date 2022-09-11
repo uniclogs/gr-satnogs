@@ -109,10 +109,10 @@ class doppler_compensation(gr.hier_block2):
         # As we now that we are going to only decimate, we use a XLating
         # filter instead of a resampler that handles LO offset, filtering and
         # decimation at the same time to decrease the CPU consumption
-        self.dec = filter.freq_xlating_fir_filter_ccf(decimation,
+        self.dec = filter.freq_xlating_fft_filter_ccc(decimation,
          firdes.low_pass(1,
             samp_rate, passband * 2,
-            1000), lo_offset, samp_rate)
+            max(passband / 4, 2000)), lo_offset, samp_rate)
 
         if fine_correction:
             # LO offset has been compensated by the XLating filter
