@@ -111,7 +111,7 @@ class doppler_compensation(gr.hier_block2):
         # decimation at the same time to decrease the CPU consumption
         self.dec = filter.freq_xlating_fft_filter_ccc(decimation,
          firdes.low_pass(1,
-            samp_rate, passband * 2,
+            samp_rate, passband,
             max(passband / 4, 2000)), lo_offset, samp_rate)
 
         if fine_correction:
