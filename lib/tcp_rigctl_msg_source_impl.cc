@@ -32,6 +32,7 @@
 #include <limits.h>
 #include <sys/time.h>
 #include <sys/types.h>
+#include <netdb.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
@@ -116,7 +117,7 @@ void
 tcp_rigctl_msg_source_impl::rigctl_client()
 {
   int sock;
-  struct sockaddr_in sin;
+  struct addrinfo hints, *res;
   ssize_t ret;
   uint8_t *buf;
   double freq = 0.0;
@@ -125,23 +126,23 @@ tcp_rigctl_msg_source_impl::rigctl_client()
   timeout.tv_sec = 2;
   timeout.tv_usec = 0;
 
-  if ((sock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP)) == -1) {
-    perror("opening UDP socket");
+  memset(&hints, 0, sizeof hints);
+  hints.ai_family     = AF_INET;
+  hints.ai_socktype   = SOCK_STREAM;
+  hints.ai_protocol   = IPPROTO_TCP;
+
+  if (getaddrinfo(d_ip_addr.c_str(), std::to_string(d_port).c_str(), &hints,
+                  &res) != 0) {
+    LOG_ERROR("Unable to resolve address %s", d_ip_addr.c_str());
     exit(EXIT_FAILURE);
   }
 
-  memset(&sin, 0, sizeof(struct sockaddr_in));
-  sin.sin_family = AF_INET;
-  sin.sin_port = htons(d_port);
-  sin.sin_addr.s_addr = INADDR_ANY;
-
-  if (inet_aton(d_ip_addr.c_str(), &(sin.sin_addr)) == 0) {
-    LOG_ERROR("Wrong IP address");
-    close(sock);
+  if ((sock = socket(res->ai_family, res->ai_socktype, res->ai_protocol)) == -1) {
+    perror("opening socket");
     exit(EXIT_FAILURE);
   }
 
-  if (connect(sock, (struct sockaddr *)&sin, sizeof(struct sockaddr_in)) != 0) {
+  if (connect(sock, res->ai_addr, res->ai_addrlen) != 0) {
     LOG_ERROR("Could not connect at rigctl server %s", d_ip_addr.c_str());
     close(sock);
     exit(EXIT_FAILURE);
@@ -196,6 +197,7 @@ tcp_rigctl_msg_source_impl::rigctl_client()
   send_quit(sock);
   shutdown(sock, SHUT_RDWR);
   close(sock);
+  freeaddrinfo(res);
   delete[] buf;
   exit(EXIT_SUCCESS);
 }
