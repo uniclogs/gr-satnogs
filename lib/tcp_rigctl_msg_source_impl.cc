@@ -139,14 +139,17 @@ tcp_rigctl_msg_source_impl::rigctl_client()
 
   if ((sock = socket(res->ai_family, res->ai_socktype, res->ai_protocol)) == -1) {
     perror("opening socket");
+    freeaddrinfo(res);
     exit(EXIT_FAILURE);
   }
 
   if (connect(sock, res->ai_addr, res->ai_addrlen) != 0) {
     LOG_ERROR("Could not connect at rigctl server %s", d_ip_addr.c_str());
     close(sock);
+    freeaddrinfo(res);
     exit(EXIT_FAILURE);
   }
+  freeaddrinfo(res);
 
   /*
    * Apply the TCP_NODELAY option at the socket for a packet based
@@ -197,7 +200,6 @@ tcp_rigctl_msg_source_impl::rigctl_client()
   send_quit(sock);
   shutdown(sock, SHUT_RDWR);
   close(sock);
-  freeaddrinfo(res);
   delete[] buf;
   exit(EXIT_SUCCESS);
 }
