@@ -63,7 +63,8 @@ sudo apt install -y \
       nlohmann-json3-dev \
       libpng++-dev \
       libvorbis-dev \
-      git
+      git \
+      libhamlib-dev
 ```
 #### openSUSE
 ```bash
