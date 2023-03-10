@@ -64,7 +64,8 @@ sudo apt install -y \
       libpng++-dev \
       libvorbis-dev \
       git \
-      libhamlib-dev
+      libhamlib-dev \
+      libgsl-dev
 ```
 #### openSUSE
 ```bash
