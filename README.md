@@ -65,6 +65,7 @@ sudo apt install -y \
       libvorbis-dev \
       git \
       libhamlib-dev \
+      libhamlib++-dev \
       libgsl-dev
 ```
 #### openSUSE
