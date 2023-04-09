@@ -135,9 +135,8 @@ deploy:
           for project in $PROJECTS; do
               mkdir -p "$OSC_WORKDIR"
               cd "$OSC_WORKDIR"
-              [ -d "$project" ] || osc co "$project"
-              cd "$project"
-              [ -d "$package" ] || osc mkpac "$package"
+              osc init "$project"
+              osc co "$package" 2>&1 || osc mkpac "$package"
               rm -f "$package"/*.{dsc,debian.tar.xz,orig.tar.gz}
               cp -a "$ARTIFACTS_DIR"/*.{dsc,debian.tar.xz,orig.tar.gz} "$package"
               osc addremove -r
