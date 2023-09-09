@@ -22,7 +22,7 @@ namespace py = pybind11;
 /**************************************/
 // BINDING_FUNCTION_PROTOTYPES(
 void bind_ber_calculator(py::module& m);
-//void bind_crc_async(py::module& m);
+void bind_crc_async(py::module& m);
 void bind_cw_encoder(py::module& m);
 //void bind_doppler_correction(py::module& m);
 void bind_frame_decoder(py::module& m);
@@ -68,7 +68,7 @@ PYBIND11_MODULE(satnogs_python, m)
     /**************************************/
     // BINDING_FUNCTION_CALLS(
     bind_ber_calculator(m);
-    // bind_crc_async(m);
+    bind_crc_async(m);
     bind_cw_encoder(m);
     // bind_doppler_correction(m);
     bind_frame_decoder(m);

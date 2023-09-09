@@ -16,6 +16,5 @@
 
 
 static const char* __doc_gr_satnogs_crc_async = R"doc()doc";
-
-
 static const char* __doc_gr_satnogs_crc_async_crc_async = R"doc()doc";
+static const char* __doc_gr_satnogs_crc_async_crc_async_0 = R"doc()doc";
