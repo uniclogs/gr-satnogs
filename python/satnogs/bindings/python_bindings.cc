@@ -36,7 +36,7 @@ void bind_multi_format_msg_sink(py::module& m);
 void bind_noaa_apt_sink(py::module& m);
 void bind_ogg_encoder(py::module& m);
 void bind_ogg_source(py::module& m);
-//void bind_sigmf_metadata(py::module& m);
+void bind_sigmf_metadata(py::module& m);
 void bind_sstv_pd120_sink(py::module& m);
 void bind_waterfall_sink(py::module& m);
 // ) END BINDING_FUNCTION_PROTOTYPES
@@ -82,7 +82,7 @@ PYBIND11_MODULE(satnogs_python, m)
     bind_noaa_apt_sink(m);
     bind_ogg_encoder(m);
     bind_ogg_source(m);
-    // bind_sigmf_metadata(m);
+    bind_sigmf_metadata(m);
     bind_sstv_pd120_sink(m);
     bind_waterfall_sink(m);
     // ) END BINDING_FUNCTION_CALLS

@@ -36,11 +36,6 @@ void bind_sigmf_metadata(py::module& m)
     py::class_<sigmf_metadata, gr::satnogs::metadata, std::shared_ptr<sigmf_metadata>>(
         m, "sigmf_metadata", D(sigmf_metadata))
 
-        .def(py::init(&sigmf_metadata::make),
-             py::arg("global_segment_json") = "{}",
-             D(sigmf_metadata, make))
-
-
         .def("transform",
              &sigmf_metadata::transform,
              py::arg("m"),

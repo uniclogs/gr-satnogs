@@ -44,7 +44,7 @@ list(APPEND satnogs_python_files
         noaa_apt_sink_python.cc
         ogg_encoder_python.cc
         ogg_source_python.cc
-        #sigmf_metadata_python.cc
+        sigmf_metadata_python.cc
         sstv_pd120_sink_python.cc
         waterfall_sink_python.cc
         python_bindings.cc)
