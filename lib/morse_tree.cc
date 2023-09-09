@@ -23,8 +23,8 @@
 #endif
 
 #include <gnuradio/io_signature.h>
-#include <satnogs/log.h>
-#include <satnogs/morse_tree.h>
+#include <gnuradio/satnogs/log.h>
+#include <gnuradio/satnogs/morse_tree.h>
 #include <string.h>
 
 namespace gr {

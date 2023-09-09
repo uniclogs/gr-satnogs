@@ -18,9 +18,9 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <satnogs/base64.h>
-#include <satnogs/date.h>
-#include <satnogs/metadata.h>
+#include <gnuradio/satnogs/base64.h>
+#include <gnuradio/satnogs/date.h>
+#include <gnuradio/satnogs/metadata.h>
 #include <chrono>
 #include <stdexcept>
 

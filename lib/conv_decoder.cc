@@ -18,8 +18,8 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <satnogs/conv_decoder.h>
-#include <satnogs/libfec/fec.h>
+#include <gnuradio/satnogs/conv_decoder.h>
+#include <gnuradio/satnogs/libfec/fec.h>
 #include <cstring>
 #include <iostream>
 

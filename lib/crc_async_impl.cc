@@ -145,7 +145,7 @@ void crc_async_impl::check(const CRC::Parameters<CRCType, CRCWidth>& crc, pmt::p
 
     if (c_calc != c_recv) {
         GR_LOG_DEBUG(this->d_logger,
-                     boost::format("expected CRC %1%, got %2%") % c_recv % c_calc);
+                     fmt::format("expected CRC {}, got {}",c_recv,c_calc));
         return;
     }
 

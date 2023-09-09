@@ -55,17 +55,17 @@ ogg_source_impl::ogg_source_impl(const std::string& filename, int channels, bool
     }
 
     if (ov_fopen(filename.c_str(), &m_ogvorb_f) < 0) {
-        GR_LOG_FATAL(d_logger, boost::format("Could not open %1%") % filename);
+        GR_LOG_FATAL(d_logger, fmt::format("Could not open {}",filename));
         throw std::invalid_argument(
-            boost::str(boost::format("Could not open %1%") % filename));
+            (fmt::format("Could not open {}",filename)));
     }
 
     vorbis_info* vi = ov_info(&m_ogvorb_f, -1);
     if (vi->channels != channels) {
         GR_LOG_FATAL(d_logger,
-                     boost::format("Channels number specified (%1%) does not match the "
-                                   "channels of the ogg stream (%2%)") %
-                         channels % vi->channels);
+                     fmt::format("Channels number specified ({}) does not match the "
+                                   "channels of the ogg stream ({})",
+                         channels, vi->channels));
     }
 
     const int alignment_multiple = volk_get_alignment() / sizeof(float);

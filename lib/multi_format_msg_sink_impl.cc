@@ -24,8 +24,8 @@
 
 #include "multi_format_msg_sink_impl.h"
 #include <gnuradio/io_signature.h>
-#include <satnogs/base64.h>
-#include <satnogs/metadata.h>
+#include <gnuradio/satnogs/base64.h>
+#include <gnuradio/satnogs/metadata.h>
 #include <ctime>
 #include <iomanip>
 #include <iostream>

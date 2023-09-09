@@ -23,7 +23,7 @@
 #define INCLUDED_SATNOGS_CW_ENCODER_H
 
 #include <gnuradio/sync_block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -38,7 +38,7 @@ namespace satnogs {
 class SATNOGS_API cw_encoder : virtual public gr::sync_block
 {
 public:
-    typedef boost::shared_ptr<cw_encoder> sptr;
+    typedef std::shared_ptr<cw_encoder> sptr;
 
     /*!
      * \brief Return a shared_ptr to a new instance of satnogs::cw_encoder.

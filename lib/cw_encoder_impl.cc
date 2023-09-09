@@ -25,7 +25,7 @@
 
 #include "cw_encoder_impl.h"
 #include <gnuradio/io_signature.h>
-#include <satnogs/log.h>
+#include <gnuradio/satnogs/log.h>
 
 namespace gr {
 namespace satnogs {

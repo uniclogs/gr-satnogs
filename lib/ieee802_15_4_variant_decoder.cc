@@ -23,10 +23,10 @@
 #endif
 
 #include <gnuradio/io_signature.h>
-#include <satnogs/ieee802_15_4_variant_decoder.h>
-#include <satnogs/libfec/fec.h>
-#include <satnogs/log.h>
-#include <satnogs/metadata.h>
+#include <gnuradio/satnogs/ieee802_15_4_variant_decoder.h>
+#include <gnuradio/satnogs/libfec/fec.h>
+#include <gnuradio/satnogs/log.h>
+#include <gnuradio/satnogs/metadata.h>
 
 #include <arpa/inet.h>
 

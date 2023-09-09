@@ -23,8 +23,8 @@
 
 #include <nlohmann/json.hpp>
 #include <pmt/pmt.h>
-#include <satnogs/api.h>
-#include <satnogs/decoder.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/decoder.h>
 #include <cstdint>
 #include <string>
 
@@ -35,7 +35,7 @@ namespace satnogs {
 class SATNOGS_API metadata
 {
 public:
-    typedef boost::shared_ptr<metadata> metadata_sptr;
+    typedef std::shared_ptr<metadata> metadata_sptr;
 
     typedef enum key {
         PDU = 0,

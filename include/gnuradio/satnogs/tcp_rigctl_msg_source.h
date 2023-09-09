@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_TCP_RIGCTL_MSG_SOURCE_H
 
 #include <gnuradio/block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -37,7 +37,7 @@ namespace satnogs {
 class SATNOGS_API tcp_rigctl_msg_source : virtual public gr::block
 {
 public:
-    typedef boost::shared_ptr<tcp_rigctl_msg_source> sptr;
+    typedef std::shared_ptr<tcp_rigctl_msg_source> sptr;
 
 
     /**

@@ -23,8 +23,8 @@
 #define INCLUDED_SATNOGS_CW_ENCODER_IMPL_H
 
 #include <gnuradio/fxpt_nco.h>
-#include <satnogs/cw_encoder.h>
-#include <satnogs/morse.h>
+#include <gnuradio/satnogs/cw_encoder.h>
+#include <gnuradio/satnogs/morse.h>
 #include <string>
 #include <vector>
 

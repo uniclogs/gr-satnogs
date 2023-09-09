@@ -21,8 +21,8 @@
 #ifndef INCLUDED_SATNOGS_MORSE_TREE_H
 #define INCLUDED_SATNOGS_MORSE_TREE_H
 
-#include <satnogs/api.h>
-#include <satnogs/morse.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/morse.h>
 #include <string>
 
 namespace gr {

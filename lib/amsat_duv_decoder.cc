@@ -24,9 +24,9 @@
 
 #include <gnuradio/blocks/count_bits.h>
 #include <gnuradio/io_signature.h>
-#include <satnogs/amsat_duv_decoder.h>
-#include <satnogs/libfec/fec.h>
-#include <satnogs/metadata.h>
+#include <gnuradio/satnogs/amsat_duv_decoder.h>
+#include <gnuradio/satnogs/libfec/fec.h>
+#include <gnuradio/satnogs/metadata.h>
 
 namespace gr {
 namespace satnogs {

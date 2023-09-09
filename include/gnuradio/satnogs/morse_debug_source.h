@@ -23,7 +23,7 @@
 #define INCLUDED_SATNOGS_MORSE_DEBUG_SOURCE_H
 
 #include <gnuradio/block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -38,7 +38,7 @@ namespace satnogs {
 class SATNOGS_API morse_debug_source : virtual public gr::block
 {
 public:
-    typedef boost::shared_ptr<morse_debug_source> sptr;
+    typedef std::shared_ptr<morse_debug_source> sptr;
 
     /*!
      * \brief A Morse debug source block that produces messages corresponding

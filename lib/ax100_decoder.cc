@@ -26,7 +26,7 @@
 #include "ax100_mode6.h"
 
 #include <gnuradio/io_signature.h>
-#include <satnogs/ax100_decoder.h>
+#include <gnuradio/satnogs/ax100_decoder.h>
 
 namespace gr {
 namespace satnogs {

@@ -22,8 +22,8 @@
 #define INCLUDED_SATNOGS_AX25_DECODER_H
 
 #include <gnuradio/digital/lfsr.h>
-#include <satnogs/api.h>
-#include <satnogs/decoder.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/decoder.h>
 
 #include <deque>
 

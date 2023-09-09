@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_IQ_SINK_H
 
 #include <gnuradio/sync_block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -38,7 +38,7 @@ namespace satnogs {
 class SATNOGS_API iq_sink : virtual public gr::sync_block
 {
 public:
-    typedef boost::shared_ptr<iq_sink> sptr;
+    typedef std::shared_ptr<iq_sink> sptr;
 
     /**
      * This block converts a complex float input stream to short and stores

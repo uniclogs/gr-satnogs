@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_MOVING_SUM_H
 #define INCLUDED_SATNOGS_MOVING_SUM_H
 
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 #include <deque>
 
 namespace gr {

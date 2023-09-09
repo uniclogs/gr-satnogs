@@ -21,8 +21,8 @@
 #ifndef INCLUDED_SATNOGS_AMSAT_DUV_DECODER_H
 #define INCLUDED_SATNOGS_AMSAT_DUV_DECODER_H
 
-#include <satnogs/api.h>
-#include <satnogs/decoder.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/decoder.h>
 #include <deque>
 #include <string>
 

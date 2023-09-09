@@ -22,10 +22,10 @@
 #define INCLUDED_SATNOGS_CW_DECODER_H
 
 #include <gnuradio/fft/fft.h>
-#include <satnogs/api.h>
-#include <satnogs/cw_decoder_priv.h>
-#include <satnogs/decoder.h>
-#include <satnogs/moving_sum.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/cw_decoder_priv.h>
+#include <gnuradio/satnogs/decoder.h>
+#include <gnuradio/satnogs/moving_sum.h>
 #include <cstdlib>
 #include <deque>
 #include <vector>

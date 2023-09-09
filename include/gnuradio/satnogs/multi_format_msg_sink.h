@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_MULTI_FORMAT_MSG_SINK_H
 
 #include <gnuradio/block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -38,7 +38,7 @@ namespace satnogs {
 class SATNOGS_API multi_format_msg_sink : virtual public gr::block
 {
 public:
-    typedef boost::shared_ptr<multi_format_msg_sink> sptr;
+    typedef std::shared_ptr<multi_format_msg_sink> sptr;
 
     /*!
      * \brief Block accepting clear text messages from various decoders.

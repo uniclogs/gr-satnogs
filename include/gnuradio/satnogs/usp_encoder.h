@@ -20,9 +20,9 @@
 #ifndef INCLUDE_SATNOGS_USP_ENCODER_H
 #define INCLUDE_SATNOGS_USP_ENCODER_H
 
-#include <satnogs/conv_encoder.h>
-#include <satnogs/encoder.h>
-#include <satnogs/whitening.h>
+#include <gnuradio/satnogs/conv_encoder.h>
+#include <gnuradio/satnogs/encoder.h>
+#include <gnuradio/satnogs/whitening.h>
 
 namespace gr {
 namespace satnogs {

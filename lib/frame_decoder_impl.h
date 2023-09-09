@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_FRAME_DECODER_IMPL_H
 #define INCLUDED_SATNOGS_FRAME_DECODER_IMPL_H
 
-#include <satnogs/frame_decoder.h>
+#include <gnuradio/satnogs/frame_decoder.h>
 
 namespace gr {
 namespace satnogs {

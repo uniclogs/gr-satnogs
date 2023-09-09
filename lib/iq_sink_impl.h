@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_IQ_SINK_IMPL_H
 
 #include <gnuradio/blocks/file_sink_base.h>
-#include <satnogs/iq_sink.h>
+#include <gnuradio/satnogs/iq_sink.h>
 #include <chrono>
 #include <fstream>
 

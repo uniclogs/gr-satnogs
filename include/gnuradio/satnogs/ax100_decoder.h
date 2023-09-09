@@ -21,11 +21,11 @@
 #ifndef INCLUDED_SATNOGS_AX100_DECODER_H
 #define INCLUDED_SATNOGS_AX100_DECODER_H
 
-#include <satnogs/api.h>
-#include <satnogs/crc.h>
-#include <satnogs/decoder.h>
-#include <satnogs/shift_reg.h>
-#include <satnogs/whitening.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/crc.h>
+#include <gnuradio/satnogs/decoder.h>
+#include <gnuradio/satnogs/shift_reg.h>
+#include <gnuradio/satnogs/whitening.h>
 
 namespace gr {
 namespace satnogs {

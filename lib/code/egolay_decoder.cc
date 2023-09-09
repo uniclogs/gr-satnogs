@@ -20,6 +20,7 @@
 
 
 #include <gnuradio/satnogs/code/egolay_decoder.h>
+#include <gnuradio/logger.h>
 
 namespace gr::satnogs::code {
 
@@ -68,18 +69,19 @@ bool egolay_decoder::set_frame_size(unsigned int frame_size)
         if ((frame_size * 8) % 12) {
             GR_LOG_WARN(
                 d_logger,
-                boost::format("tried to set a packed frame length of %1%. The encoder "
-                              "supports lengths that are multiple of 12 bits") %
-                    frame_size);
+                fmt::format("tried to set a packed frame length of {}. The encoder "
+                              "supports lengths that are multiple of 12 bits",
+                    frame_size));
             return false;
         }
     } else {
         if (frame_size % 12) {
             GR_LOG_WARN(
                 d_logger,
-                boost::format("tried to set an upacked frame length of %1%. The encoder "
-                              "supports lengths that are multiple of 12 bits") %
-                    frame_size);
+                fmt::format(
+                            "tried to set an upacked frame length of {}. The encoder "
+                              "supports lengths that are multiple of 12 bits",
+                    frame_size));
             return false;
         }
     }

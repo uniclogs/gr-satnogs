@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_JSON_CONVERTER_IMPL_H
 #define INCLUDED_SATNOGS_JSON_CONVERTER_IMPL_H
 
-#include <satnogs/json_converter.h>
+#include <gnuradio/satnogs/json_converter.h>
 
 namespace gr {
 namespace satnogs {

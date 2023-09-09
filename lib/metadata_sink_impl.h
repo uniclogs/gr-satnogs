@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_METADATA_SINK_IMPL_H
 #define INCLUDED_SATNOGS_METADATA_SINK_IMPL_H
 
-#include <satnogs/metadata_sink.h>
+#include <gnuradio/satnogs/metadata_sink.h>
 
 namespace gr {
 namespace satnogs {

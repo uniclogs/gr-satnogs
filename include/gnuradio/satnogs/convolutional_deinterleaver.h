@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_CONVOLUTIONAL_DEINTERLEAVER_H
 #define INCLUDED_SATNOGS_CONVOLUTIONAL_DEINTERLEAVER_H
 
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 #include <deque>
 #include <vector>

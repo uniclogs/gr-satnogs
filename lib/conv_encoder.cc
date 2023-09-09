@@ -18,7 +18,7 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <satnogs/conv_encoder.h>
+#include <gnuradio/satnogs/conv_encoder.h>
 
 namespace gr {
 namespace satnogs {

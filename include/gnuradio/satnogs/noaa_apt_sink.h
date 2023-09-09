@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_NOAA_APT_SINK_H
 
 #include <gnuradio/sync_block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -35,7 +35,7 @@ namespace satnogs {
 class SATNOGS_API noaa_apt_sink : virtual public gr::sync_block
 {
 public:
-    typedef boost::shared_ptr<noaa_apt_sink> sptr;
+    typedef std::shared_ptr<noaa_apt_sink> sptr;
 
     /*!
      * Accepts a stream of floats in the range [0,1] which

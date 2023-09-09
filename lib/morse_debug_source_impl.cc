@@ -25,7 +25,7 @@
 
 #include "morse_debug_source_impl.h"
 #include <gnuradio/io_signature.h>
-#include <satnogs/morse.h>
+#include <gnuradio/satnogs/morse.h>
 #include <random>
 
 namespace gr {

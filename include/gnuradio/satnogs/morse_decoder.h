@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_MORSE_DECODER_H
 
 #include <gnuradio/block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -35,7 +35,7 @@ namespace satnogs {
 class SATNOGS_API morse_decoder : virtual public gr::block
 {
 public:
-    typedef boost::shared_ptr<morse_decoder> sptr;
+    typedef std::shared_ptr<morse_decoder> sptr;
 
     /*!
      * Creates a Morse decoder block

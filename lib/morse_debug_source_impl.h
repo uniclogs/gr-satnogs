@@ -22,7 +22,7 @@
 #ifndef INCLUDED_SATNOGS_MORSE_DEBUG_SOURCE_IMPL_H
 #define INCLUDED_SATNOGS_MORSE_DEBUG_SOURCE_IMPL_H
 
-#include <satnogs/morse_debug_source.h>
+#include <gnuradio/satnogs/morse_debug_source.h>
 #include <algorithm>
 #include <thread>
 #include <vector>

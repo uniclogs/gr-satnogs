@@ -24,7 +24,7 @@
 #include <libsigmf/sigmf.h>
 #include <libsigmf/sigmf_antenna_generated.h>
 #include <libsigmf/sigmf_satnogs_generated.h>
-#include <satnogs/sigmf_metadata.h>
+#include <gnuradio/satnogs/sigmf_metadata.h>
 
 
 namespace gr {

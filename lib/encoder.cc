@@ -23,8 +23,8 @@
 #endif
 
 #include <gnuradio/io_signature.h>
-#include <satnogs/encoder.h>
-#include <satnogs/log.h>
+#include <gnuradio/satnogs/encoder.h>
+#include <gnuradio/satnogs/log.h>
 
 namespace gr {
 namespace satnogs {

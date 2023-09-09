@@ -23,7 +23,7 @@
 #endif
 
 #include <gnuradio/io_signature.h>
-#include <satnogs/decoder.h>
+#include <gnuradio/satnogs/decoder.h>
 
 namespace gr {
 namespace satnogs {

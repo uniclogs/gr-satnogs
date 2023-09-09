@@ -22,8 +22,8 @@
 #define INCLUDE_SATNOGS_AX25_H_
 
 #include <limits.h>
-#include <satnogs/crc.h>
-#include <satnogs/log.h>
+#include <gnuradio/satnogs/crc.h>
+#include <gnuradio/satnogs/log.h>
 #include <stdint.h>
 #include <string>
 

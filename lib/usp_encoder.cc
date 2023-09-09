@@ -23,9 +23,9 @@
 #endif
 
 #include <fec.h>
-#include <satnogs/reed_muller.h>
-#include <satnogs/usp_encoder.h>
-#include <satnogs/utils.h>
+#include <gnuradio/satnogs/reed_muller.h>
+#include <gnuradio/satnogs/usp_encoder.h>
+#include <gnuradio/satnogs/utils.h>
 #include <bitset>
 
 namespace gr {

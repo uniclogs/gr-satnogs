@@ -25,7 +25,7 @@
 #include "ax100_mode5_encoder.h"
 #include <fec.h>
 #include <netinet/in.h>
-#include <satnogs/golay24.h>
+#include <gnuradio/satnogs/golay24.h>
 
 namespace gr {
 namespace satnogs {

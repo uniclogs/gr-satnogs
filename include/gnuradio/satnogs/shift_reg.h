@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_SHIFT_REG_H
 #define INCLUDED_SATNOGS_SHIFT_REG_H
 
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 #include <deque>
 #include <ostream>
 

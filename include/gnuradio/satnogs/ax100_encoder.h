@@ -21,10 +21,10 @@
 #ifndef INCLUDED_SATNOGS_AX100_ENCODER_H
 #define INCLUDED_SATNOGS_AX100_ENCODER_H
 
-#include <satnogs/api.h>
-#include <satnogs/crc.h>
-#include <satnogs/encoder.h>
-#include <satnogs/whitening.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/crc.h>
+#include <gnuradio/satnogs/encoder.h>
+#include <gnuradio/satnogs/whitening.h>
 
 #include <vector>
 

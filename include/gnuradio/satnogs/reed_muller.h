@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_REED_MULLER_H
 #define INCLUDED_SATNOGS_REED_MULLER_H
 
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 #include <array>
 #include <bitset>
 #include <cstdint>

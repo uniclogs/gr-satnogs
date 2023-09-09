@@ -22,8 +22,8 @@
 #define INCLUDED_SATNOGS_FRAME_ENCODER_H
 
 #include <gnuradio/block.h>
-#include <satnogs/api.h>
-#include <satnogs/encoder.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/encoder.h>
 
 namespace gr {
 namespace satnogs {
@@ -36,7 +36,7 @@ namespace satnogs {
 class SATNOGS_API frame_encoder : virtual public gr::block
 {
 public:
-    typedef boost::shared_ptr<frame_encoder> sptr;
+    typedef std::shared_ptr<frame_encoder> sptr;
 
     /*!
      * \brief Return a shared_ptr to a new instance of satnogs::frame_encoder.

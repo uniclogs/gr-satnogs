@@ -23,7 +23,7 @@
 #define INCLUDED_SATNOGS_SSTV_PD120_SINK_H
 
 #include <gnuradio/sync_block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -36,7 +36,7 @@ namespace satnogs {
 class SATNOGS_API sstv_pd120_sink : virtual public gr::sync_block
 {
 public:
-    typedef boost::shared_ptr<sstv_pd120_sink> sptr;
+    typedef std::shared_ptr<sstv_pd120_sink> sptr;
 
     /*!
      * \brief Return a shared_ptr to a new instance of satnogs::sstv_pd120_sink.

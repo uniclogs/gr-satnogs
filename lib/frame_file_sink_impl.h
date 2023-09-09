@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_FRAME_FILE_SINK_IMPL_H
 #define INCLUDED_SATNOGS_FRAME_FILE_SINK_IMPL_H
 
-#include <satnogs/frame_file_sink.h>
+#include <gnuradio/satnogs/frame_file_sink.h>
 #include <chrono>
 #include <fstream>
 

@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_JSON_CONVERTER_H
 
 #include <gnuradio/block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 #include <string>
 namespace gr {
 namespace satnogs {
@@ -37,7 +37,7 @@ namespace satnogs {
 class SATNOGS_API json_converter : virtual public gr::block
 {
 public:
-    typedef boost::shared_ptr<json_converter> sptr;
+    typedef std::shared_ptr<json_converter> sptr;
 
 
     /**

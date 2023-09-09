@@ -18,10 +18,10 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <satnogs/cw_decoder_priv.h>
-#include <satnogs/log.h>
-#include <satnogs/metadata.h>
-#include <satnogs/utils.h>
+#include <gnuradio/satnogs/cw_decoder_priv.h>
+#include <gnuradio/satnogs/log.h>
+#include <gnuradio/satnogs/metadata.h>
+#include <gnuradio/satnogs/utils.h>
 #include <cmath>
 #include <iostream>
 

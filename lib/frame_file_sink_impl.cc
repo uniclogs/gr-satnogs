@@ -25,8 +25,8 @@
 #include "frame_file_sink_impl.h"
 #include <gnuradio/io_signature.h>
 
-#include <satnogs/base64.h>
-#include <satnogs/metadata.h>
+#include <gnuradio/satnogs/base64.h>
+#include <gnuradio/satnogs/metadata.h>
 
 namespace gr {
 namespace satnogs {

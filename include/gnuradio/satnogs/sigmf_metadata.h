@@ -22,8 +22,8 @@
 #define INCLUDE_SATNOGS_SIGMF_METADATA_H
 
 #include <pmt/pmt.h>
-#include <satnogs/api.h>
-#include <satnogs/metadata.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/metadata.h>
 
 namespace gr {
 namespace satnogs {

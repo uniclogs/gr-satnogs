@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_CW_TO_SYMBOL_H
 
 #include <gnuradio/sync_block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 #define MIN_WPM 5
 #define MAX_WPM 50
@@ -43,7 +43,7 @@ namespace satnogs {
 class SATNOGS_API cw_to_symbol : virtual public gr::sync_block
 {
 public:
-    typedef boost::shared_ptr<cw_to_symbol> sptr;
+    typedef std::shared_ptr<cw_to_symbol> sptr;
 
     /*!
      * The CW to Symbol block tries to translate the received signal

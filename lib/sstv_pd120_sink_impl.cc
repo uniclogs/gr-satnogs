@@ -25,7 +25,7 @@
 
 #include "sstv_pd120_sink_impl.h"
 #include <gnuradio/io_signature.h>
-#include <satnogs/metadata.h>
+#include <gnuradio/satnogs/metadata.h>
 
 namespace gr {
 namespace satnogs {

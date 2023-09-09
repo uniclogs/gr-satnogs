@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_FRAME_FILE_SINK_H
 
 #include <gnuradio/block.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 
 namespace gr {
 namespace satnogs {
@@ -35,7 +35,7 @@ namespace satnogs {
 class SATNOGS_API frame_file_sink : virtual public gr::block
 {
 public:
-    typedef boost::shared_ptr<frame_file_sink> sptr;
+    typedef std::shared_ptr<frame_file_sink> sptr;
 
     /*!
      * Frame to file, sink block

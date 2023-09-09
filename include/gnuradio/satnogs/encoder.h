@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_ENCODER_H
 
 #include <pmt/pmt.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 #include <deque>
 
 namespace gr {
@@ -43,7 +43,7 @@ namespace satnogs {
 class SATNOGS_API encoder
 {
 public:
-    typedef boost::shared_ptr<encoder> encoder_sptr;
+    typedef std::shared_ptr<encoder> encoder_sptr;
 
     static int base_unique_id;
 

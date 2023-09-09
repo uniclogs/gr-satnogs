@@ -24,7 +24,7 @@
 #include <itpp/base/array.h>
 #include <itpp/comm/convcode.h>
 #include <itpp/comm/reedsolomon.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>

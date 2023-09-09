@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_NOAA_APT_SINK_IMPL_H
 #define INCLUDED_SATNOGS_NOAA_APT_SINK_IMPL_H
 
-#include <satnogs/noaa_apt_sink.h>
+#include <gnuradio/satnogs/noaa_apt_sink.h>
 #define PNG_DEBUG 3
 #include <png++/png.hpp>
 #include <chrono>

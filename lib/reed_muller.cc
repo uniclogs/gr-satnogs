@@ -22,7 +22,7 @@
 #include "config.h"
 #endif
 
-#include <satnogs/reed_muller.h>
+#include <gnuradio/satnogs/reed_muller.h>
 #include <cmath>
 
 namespace gr {

@@ -25,10 +25,10 @@
 #include "ax100_mode6.h"
 
 #include <gnuradio/io_signature.h>
-#include <satnogs/ax25.h>
-#include <satnogs/libfec/fec.h>
-#include <satnogs/metadata.h>
-#include <satnogs/utils.h>
+#include <gnuradio/satnogs/ax25.h>
+#include <gnuradio/satnogs/libfec/fec.h>
+#include <gnuradio/satnogs/metadata.h>
+#include <gnuradio/satnogs/utils.h>
 
 namespace gr {
 namespace satnogs {

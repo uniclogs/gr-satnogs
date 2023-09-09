@@ -23,9 +23,9 @@
 #endif
 
 #include <gnuradio/io_signature.h>
-#include <satnogs/argos_ldr_decoder.h>
-#include <satnogs/ax25.h>
-#include <satnogs/metadata.h>
+#include <gnuradio/satnogs/argos_ldr_decoder.h>
+#include <gnuradio/satnogs/ax25.h>
+#include <gnuradio/satnogs/metadata.h>
 
 namespace gr {
 namespace satnogs {

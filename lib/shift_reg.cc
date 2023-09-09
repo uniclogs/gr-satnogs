@@ -23,7 +23,7 @@
 #endif
 
 #include <gnuradio/io_signature.h>
-#include <satnogs/shift_reg.h>
+#include <gnuradio/satnogs/shift_reg.h>
 
 namespace gr {
 namespace satnogs {

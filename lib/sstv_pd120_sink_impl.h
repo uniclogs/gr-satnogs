@@ -23,7 +23,7 @@
 #ifndef INCLUDED_SATNOGS_SSTV_PD120_SINK_IMPL_H
 #define INCLUDED_SATNOGS_SSTV_PD120_SINK_IMPL_H
 
-#include <satnogs/sstv_pd120_sink.h>
+#include <gnuradio/satnogs/sstv_pd120_sink.h>
 
 #define PNG_DEBUG 3
 #include <png++/png.hpp>

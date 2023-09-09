@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_CONV_DECODER_H
 #define INCLUDED_SATNOGS_CONV_DECODER_H
 
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 #include <cstddef>
 #include <cstdint>
 

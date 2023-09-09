@@ -22,7 +22,7 @@
 #include "config.h"
 #endif
 
-#include <satnogs/ax100_encoder.h>
+#include <gnuradio/satnogs/ax100_encoder.h>
 
 #include "ax100_mode5_encoder.h"
 #include "ax100_mode6_encoder.h"

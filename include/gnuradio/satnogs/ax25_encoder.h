@@ -22,7 +22,7 @@
 #define INCLUDE_SATNOGS_AX25_ENCODER_H_
 
 
-#include <satnogs/encoder.h>
+#include <gnuradio/satnogs/encoder.h>
 
 
 namespace gr {

@@ -23,8 +23,8 @@
 #endif
 
 #include <gnuradio/io_signature.h>
-#include <satnogs/cw_decoder.h>
-#include <satnogs/metadata.h>
+#include <gnuradio/satnogs/cw_decoder.h>
+#include <gnuradio/satnogs/metadata.h>
 #include <volk/volk.h>
 
 namespace gr {

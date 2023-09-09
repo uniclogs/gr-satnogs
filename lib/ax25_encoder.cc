@@ -18,9 +18,9 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <satnogs/ax25.h>
-#include <satnogs/ax25_encoder.h>
-#include <satnogs/whitening.h>
+#include <gnuradio/satnogs/ax25.h>
+#include <gnuradio/satnogs/ax25_encoder.h>
+#include <gnuradio/satnogs/whitening.h>
 #include <iostream>
 
 namespace gr {

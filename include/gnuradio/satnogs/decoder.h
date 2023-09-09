@@ -22,7 +22,7 @@
 #define INCLUDED_SATNOGS_DECODER_H
 
 #include <pmt/pmt.h>
-#include <satnogs/api.h>
+#include <gnuradio/satnogs/api.h>
 #include <cstdint>
 #include <cstdlib>
 
@@ -64,7 +64,7 @@ typedef class decoder_status decoder_status_t;
 class SATNOGS_API decoder
 {
 public:
-    typedef boost::shared_ptr<decoder> decoder_sptr;
+    typedef std::shared_ptr<decoder> decoder_sptr;
 
     static int base_unique_id;
 

@@ -22,10 +22,10 @@
 #define INCLUDED_SATNOGS_AX100_MODE6_H
 
 #include <gnuradio/digital/lfsr.h>
-#include <satnogs/api.h>
-#include <satnogs/crc.h>
-#include <satnogs/decoder.h>
-#include <satnogs/whitening.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/crc.h>
+#include <gnuradio/satnogs/decoder.h>
+#include <gnuradio/satnogs/whitening.h>
 
 #include <deque>
 

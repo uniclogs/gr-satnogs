@@ -21,7 +21,7 @@
 #ifndef INCLUDED_SATNOGS_MULTI_FORMAT_MSG_SINK_IMPL_H
 #define INCLUDED_SATNOGS_MULTI_FORMAT_MSG_SINK_IMPL_H
 
-#include <satnogs/multi_format_msg_sink.h>
+#include <gnuradio/satnogs/multi_format_msg_sink.h>
 #include <fstream>
 
 namespace gr {

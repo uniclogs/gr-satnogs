@@ -22,8 +22,8 @@
 #define INCLUDED_SATNOGS_METADATA_SINK_H
 
 #include <gnuradio/block.h>
-#include <satnogs/api.h>
-#include <satnogs/metadata.h>
+#include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/metadata.h>
 
 namespace gr {
 namespace satnogs {
@@ -36,7 +36,7 @@ namespace satnogs {
 class SATNOGS_API metadata_sink : virtual public gr::block
 {
 public:
-    typedef boost::shared_ptr<metadata_sink> sptr;
+    typedef std::shared_ptr<metadata_sink> sptr;
 
     /*!
      * \brief Return a shared_ptr to a new instance of satnogs::metadata_sink.
