@@ -32,7 +32,7 @@ list(APPEND satnogs_python_files
         ber_calculator_python.cc
         crc_async_python.cc
         cw_encoder_python.cc
-        #doppler_correction_python.cc
+        doppler_correction_cc_python.cc
         frame_decoder_python.cc
         frame_encoder_python.cc
         frame_file_sink_python.cc
