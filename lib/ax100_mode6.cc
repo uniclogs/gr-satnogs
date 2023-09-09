@@ -34,14 +34,14 @@ namespace gr {
 namespace satnogs {
 
 decoder::decoder_sptr ax100_mode6::make(crc::crc_t crc,
-                                        whitening::whitening_sptr descrambler,
+                                        whitening::sptr descrambler,
                                         bool ax25_descramble)
 {
     return decoder::decoder_sptr(new ax100_mode6(crc, descrambler, ax25_descramble));
 }
 
 ax100_mode6::ax100_mode6(crc::crc_t crc,
-                         whitening::whitening_sptr descrambler,
+                         whitening::sptr descrambler,
                          bool ax25_descramble)
     : decoder("ax100_mode6", "1.0", sizeof(uint8_t), 255 * 8),
       d_crc(crc),

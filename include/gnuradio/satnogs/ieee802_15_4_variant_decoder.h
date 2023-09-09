@@ -80,7 +80,7 @@ public:
                                       const std::vector<uint8_t>& sync,
                                       size_t sync_threshold,
                                       crc::crc_t crc,
-                                      whitening::whitening_sptr descrambler,
+                                      whitening::sptr descrambler,
                                       bool var_len = true,
                                       size_t max_len = 1024,
                                       bool drop_invalid = true,
@@ -91,7 +91,7 @@ public:
                                  const std::vector<uint8_t>& sync,
                                  size_t sync_threshold,
                                  crc::crc_t crc,
-                                 whitening::whitening_sptr descrambler,
+                                 whitening::sptr descrambler,
                                  bool var_len = true,
                                  size_t max_len = 1024,
                                  bool drop_invalid = true,
@@ -124,7 +124,7 @@ private:
     const size_t d_sync_len;
     const size_t d_sync_thrsh;
     crc::crc_t d_crc;
-    whitening::whitening_sptr d_descrambler;
+    whitening::sptr d_descrambler;
     const bool d_var_len;
     const bool d_drop_invalid;
     const bool d_rs;

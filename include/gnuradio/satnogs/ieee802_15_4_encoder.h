@@ -39,14 +39,14 @@ public:
                                       size_t preamble_len,
                                       const std::vector<uint8_t>& sync_word,
                                       crc::crc_t crc,
-                                      whitening::whitening_sptr scrambler,
+                                      whitening::sptr scrambler,
                                       bool var_len = true);
 
     ieee802_15_4_encoder(uint8_t preamble,
                          size_t preamble_len,
                          const std::vector<uint8_t>& sync_word,
                          crc::crc_t crc,
-                         whitening::whitening_sptr scrambler,
+                         whitening::sptr scrambler,
                          bool var_len);
     ~ieee802_15_4_encoder();
 
@@ -56,7 +56,7 @@ private:
     const size_t d_max_frame_len;
     const size_t d_preamle_len;
     const crc::crc_t d_crc;
-    whitening::whitening_sptr d_scrambler;
+    whitening::sptr d_scrambler;
     const bool d_var_len;
     uint8_t* d_buffer;
     uint8_t* d_payload;

@@ -188,7 +188,7 @@ pmt::pmt_t ax25_encoder::encode(pmt::pmt_t msg)
          * ax25_pdu contains data in MSB order and at the same order the scrambler
          * should process them
          */
-        whitening::whitening_sptr g3ruh = whitening::make_g3ruh(true);
+        whitening::sptr g3ruh = whitening::make_g3ruh(true);
         g3ruh->scramble(ax25_pdu, ax25_pdu, idx);
     }
 

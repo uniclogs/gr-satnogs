@@ -58,6 +58,9 @@ find_package(Volk REQUIRED)
 find_package(OggVorbis REQUIRED)
 find_package(hamlib REQUIRED)
 find_package(GSL)
+find_package(PNG REQUIRED)
+find_package(png++ REQUIRED)
+find_package(nlohmann_json 3.5.0 REQUIRED)
 
 # Set the version information here
 if(NOT VERSION_MAJOR

@@ -12,19 +12,57 @@
 include(GrPlatform) #define LIB_SUFFIX
 
 add_subdirectory(code)
+add_subdirectory(libfec)
 
 list(APPEND satnogs_sources
     # cmake-format: sortable
-    ber_calculator_impl.cc
-    crc_async_impl.cc
-    doppler_correction_cc_impl.cc
-    dummy_doppler_correction.cc
-    ogg_encoder_impl.cc
-    ogg_source_impl.cc
-    rigctl_doppler_correction.cc
-    utils.cc
-    waterfall_sink_impl.cc
-    whitening.cc
+        amsat_duv_decoder.cc
+        argos_ldr_decoder.cc
+        ax100_decoder.cc
+        ax100_encoder.cc
+        ax100_mode5.cc
+        ax100_mode5_encoder.cc
+        ax100_mode6.cc
+        ax100_mode6_encoder.cc
+        ax25_decoder.cc
+        ax25_encoder.cc
+        ber_calculator_impl.cc
+        conv_decoder.cc
+        conv_encoder.cc
+        crc.cc
+        crc_async_impl.cc
+        cw_decoder.cc
+        cw_decoder_priv.cc
+        cw_encoder_impl.cc
+        decoder.cc
+        doppler_correction_cc_impl.cc
+        dummy_doppler_correction.cc
+        encoder.cc
+        frame_decoder_impl.cc
+        frame_encoder_impl.cc
+        frame_file_sink_impl.cc
+        golay24.cc
+        ieee802_15_4_encoder.cc
+        ieee802_15_4_variant_decoder.cc
+        iq_sink_impl.cc
+        json_converter_impl.cc
+        metadata.cc
+        metadata_sink_impl.cc
+        morse_debug_source_impl.cc
+        morse_tree.cc
+        multi_format_msg_sink_impl.cc
+        noaa_apt_sink_impl.cc
+        ogg_encoder_impl.cc
+        ogg_source_impl.cc
+        reed_muller.cc
+        rigctl_doppler_correction.cc
+        shift_reg.cc
+        sigmf_metadata_impl.cc
+        sstv_pd120_sink_impl.cc
+        usp_encoder.cc
+        utils.cc
+        waterfall_sink_impl.cc
+        whitening.cc
 )
 
 set(satnogs_sources "${satnogs_sources}" PARENT_SCOPE)
@@ -34,18 +72,29 @@ if(NOT satnogs_sources)
 endif(NOT satnogs_sources)
 
 add_library(gnuradio-satnogs SHARED ${satnogs_sources})
-target_link_libraries(gnuradio-satnogs 
+add_dependencies(gnuradio-satnogs gnuradio-satnogs-fec)
+
+target_link_libraries(gnuradio-satnogs
+                      gnuradio-satnogs-fec
                       gnuradio::gnuradio-runtime
+                      gnuradio::gnuradio-analog
+                      gnuradio::gnuradio-blocks
                       gnuradio::gnuradio-fft
                       gnuradio::gnuradio-digital
+                      gnuradio::gnuradio-pmt
                       gnuradio-satnogs-code
                       ${ITPP_LIBRARIES}
                       ${OGGVORBIS_LIBRARIES}
+                      ${PNG_LIBRARIES}
+                      ${png++_LIBRARIES}
                       ${hamlib++_LIBRARIES}
+                      nlohmann_json::nlohmann_json
                       Volk::volk)
 target_include_directories(gnuradio-satnogs
     PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../CRCpp/inc>
+    PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../lib/>
+    PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../lib/libsigmf/external>
     PUBLIC $<INSTALL_INTERFACE:include>
   )
 set_target_properties(gnuradio-satnogs PROPERTIES DEFINE_SYMBOL "gnuradio_satnogs_EXPORTS")

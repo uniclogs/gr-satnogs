@@ -86,7 +86,7 @@ private:
     int d_nf_est_remaining;
     int d_dirty_samples;
     std::vector<cw_decoder_priv*> d_decoders;
-    gr::fft::fft_complex* d_fft;
+    gr::fft::fft_complex_fwd* d_fft;
     gr_complex* d_tmp_buf;
     float* d_nf_buf;
     float* d_psd;

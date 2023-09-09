@@ -45,7 +45,7 @@ public:
 
     static encoder::encoder_sptr mode6_make(size_t preamble_len,
                                             size_t postamble_len,
-                                            whitening::whitening_sptr scrambler,
+                                            whitening::sptr scrambler,
                                             bool scramble,
                                             bool nrzi,
                                             crc::crc_t crc);

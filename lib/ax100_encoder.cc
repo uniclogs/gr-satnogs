@@ -40,7 +40,7 @@ encoder::encoder_sptr ax100_encoder::mode5_make(const std::vector<uint8_t>& prea
 
 encoder::encoder_sptr ax100_encoder::mode6_make(size_t preamble_len,
                                                 size_t postamble_len,
-                                                whitening::whitening_sptr scrambler,
+                                                whitening::sptr scrambler,
                                                 bool scramble,
                                                 bool nrzi,
                                                 crc::crc_t crc)

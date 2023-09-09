@@ -33,6 +33,7 @@ void bind_frame_encoder(py::module& m);
 void bind_frame_file_sink(py::module& m);
 void bind_iq_sink(py::module& m);
 void bind_json_converter(py::module& m);
+void bind_metadata(py::module& m);
 void bind_metadata_sink(py::module& m);
 void bind_morse_debug_source(py::module& m);
 void bind_multi_format_msg_sink(py::module& m);

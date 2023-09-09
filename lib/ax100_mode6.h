@@ -55,11 +55,11 @@ class SATNOGS_API ax100_mode6 : public decoder
 public:
     static decoder::decoder_sptr
     make(crc::crc_t crc = crc::CRC32_C,
-         whitening::whitening_sptr descrambler = whitening::make_ccsds(),
+         whitening::sptr descrambler = whitening::make_ccsds(),
          bool ax25_descramble = true);
 
     ax100_mode6(crc::crc_t crc,
-                whitening::whitening_sptr descrambler,
+                whitening::sptr descrambler,
                 bool ax25_descramble);
 
     ~ax100_mode6();
@@ -78,7 +78,7 @@ private:
     const crc::crc_t d_crc;
     const bool d_ax25_descramble;
     const size_t d_max_frame_len;
-    whitening::whitening_sptr d_descrambler;
+    whitening::sptr d_descrambler;
     decoding_state_t d_state;
     uint32_t d_shift_reg;
     uint8_t d_dec_b;

@@ -32,7 +32,7 @@ encoder::encoder_sptr ieee802_15_4_encoder::make(uint8_t preamble,
                                                  size_t preamble_len,
                                                  const std::vector<uint8_t>& sync_word,
                                                  crc::crc_t crc,
-                                                 whitening::whitening_sptr scrambler,
+                                                 whitening::sptr scrambler,
                                                  bool var_len)
 {
     return encoder::encoder_sptr(new ieee802_15_4_encoder(
@@ -43,7 +43,7 @@ ieee802_15_4_encoder::ieee802_15_4_encoder(uint8_t preamble,
                                            size_t preamble_len,
                                            const std::vector<uint8_t>& sync_word,
                                            crc::crc_t crc,
-                                           whitening::whitening_sptr scrambler,
+                                           whitening::sptr scrambler,
                                            bool var_len)
     : d_max_frame_len(255),
       d_preamle_len(preamble_len),

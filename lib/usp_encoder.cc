@@ -34,7 +34,7 @@ namespace satnogs {
 encoder::encoder_sptr usp_encoder::make(const std::vector<uint8_t>& preamble,
                                         const std::vector<uint8_t>& sync,
                                         uint8_t pls_code,
-                                        whitening::whitening_sptr scrambler)
+                                        whitening::sptr scrambler)
 {
     return encoder::encoder_sptr(new usp_encoder(preamble, sync, pls_code, scrambler));
 }
@@ -42,7 +42,7 @@ encoder::encoder_sptr usp_encoder::make(const std::vector<uint8_t>& preamble,
 usp_encoder::usp_encoder(const std::vector<uint8_t>& preamble,
                          const std::vector<uint8_t>& sync,
                          uint8_t pls_code,
-                         whitening::whitening_sptr scrambler)
+                         whitening::sptr scrambler)
     : d_max_frame_len(1024), // FIXME: correct max frame len,
       d_payload_start(preamble.size() + sync.size() + 8),
       d_scrambler(scrambler),

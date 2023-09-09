@@ -37,12 +37,12 @@ public:
     static encoder::encoder_sptr make(const std::vector<uint8_t>& preamble,
                                       const std::vector<uint8_t>& sync,
                                       uint8_t pls_code,
-                                      whitening::whitening_sptr scrambler);
+                                      whitening::sptr scrambler);
 
     usp_encoder(const std::vector<uint8_t>& preamble,
                 const std::vector<uint8_t>& sync,
                 uint8_t pls_code,
-                whitening::whitening_sptr scrambler);
+                whitening::sptr scrambler);
     ~usp_encoder();
 
     pmt::pmt_t encode(pmt::pmt_t msg);
@@ -50,7 +50,7 @@ public:
 private:
     const size_t d_max_frame_len;
     const size_t d_payload_start;
-    whitening::whitening_sptr d_scrambler;
+    whitening::sptr d_scrambler;
     conv_encoder d_conv;
     uint8_t* d_pdu;
 

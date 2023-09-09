@@ -45,12 +45,12 @@ public:
                                             const std::vector<uint8_t>& sync,
                                             size_t sync_threshold,
                                             crc::crc_t crc,
-                                            whitening::whitening_sptr descrambler,
+                                            whitening::sptr descrambler,
                                             bool enable_rs);
 
     static decoder::decoder_sptr
     mode6_make(crc::crc_t crc = crc::CRC32_C,
-               whitening::whitening_sptr descrambler = whitening::make_ccsds(),
+               whitening::sptr descrambler = whitening::make_ccsds(),
                bool ax25_descramble = true);
 };
 

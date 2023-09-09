@@ -30,7 +30,7 @@ namespace satnogs {
 
 encoder::encoder_sptr ax100_mode6_encoder::make(size_t preamble_len,
                                                 size_t postamble_len,
-                                                whitening::whitening_sptr scrambler,
+                                                whitening::sptr scrambler,
                                                 bool scramble,
                                                 bool nrzi,
                                                 crc::crc_t crc)
@@ -41,7 +41,7 @@ encoder::encoder_sptr ax100_mode6_encoder::make(size_t preamble_len,
 
 ax100_mode6_encoder::ax100_mode6_encoder(size_t preamble_len,
                                          size_t postamble_len,
-                                         whitening::whitening_sptr scrambler,
+                                         whitening::sptr scrambler,
                                          bool scramble,
                                          bool nrzi,
                                          crc::crc_t crc)

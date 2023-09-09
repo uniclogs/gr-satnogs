@@ -39,7 +39,7 @@ decoder::decoder_sptr ax100_mode5::make(const std::vector<uint8_t>& preamble,
                                         const std::vector<uint8_t>& sync,
                                         size_t sync_threshold,
                                         crc::crc_t crc,
-                                        whitening::whitening_sptr descrambler,
+                                        whitening::sptr descrambler,
                                         bool enable_rs)
 {
     return decoder::decoder_sptr(new ax100_mode5(
@@ -51,7 +51,7 @@ ax100_mode5::ax100_mode5(const std::vector<uint8_t>& preamble,
                          const std::vector<uint8_t>& sync,
                          size_t sync_threshold,
                          crc::crc_t crc,
-                         whitening::whitening_sptr descrambler,
+                         whitening::sptr descrambler,
                          bool enable_rs)
     : decoder("ax100_mode5", "1.0", sizeof(uint8_t), enable_rs ? 255 : 1024),
       d_preamble(preamble.size() * 8),

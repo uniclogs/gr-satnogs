@@ -95,7 +95,7 @@ cw_decoder::cw_decoder(double samp_rate,
         throw std::invalid_argument("cw_decoder: Invalid confidence level");
     }
 
-    d_fft = new gr::fft::fft_complex(fft_len, true, 1);
+    d_fft = new gr::fft::fft_complex_fwd(fft_len, true);
     d_tmp_buf =
         (gr_complex*)volk_malloc(fft_len * sizeof(gr_complex), volk_get_alignment());
     if (!d_tmp_buf) {

@@ -42,7 +42,7 @@ public:
                              const std::vector<uint8_t>& sync,
                              size_t sync_threshold,
                              crc::crc_t crc,
-                             whitening::whitening_sptr descrambler,
+                             whitening::sptr descrambler,
                              bool enable_rs);
 
     ax100_mode5(const std::vector<uint8_t>& preamble,
@@ -50,7 +50,7 @@ public:
                 const std::vector<uint8_t>& sync,
                 size_t sync_threshold,
                 crc::crc_t crc,
-                whitening::whitening_sptr descrambler,
+                whitening::sptr descrambler,
                 bool enable_rs);
     ~ax100_mode5();
 
@@ -80,7 +80,7 @@ private:
     const size_t d_sync_len;
     const size_t d_sync_thrsh;
     crc::crc_t d_crc;
-    whitening::whitening_sptr d_descrambler;
+    whitening::sptr d_descrambler;
     const bool d_rs;
     decoding_state_t d_state;
     size_t d_cnt;

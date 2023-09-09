@@ -39,14 +39,14 @@ class SATNOGS_API ax100_mode6_encoder : public encoder
 public:
     static encoder::encoder_sptr make(size_t preamble_len,
                                       size_t postamble_len,
-                                      whitening::whitening_sptr scrambler,
+                                      whitening::sptr scrambler,
                                       bool scramble,
                                       bool nrzi,
                                       crc::crc_t crc);
 
     ax100_mode6_encoder(size_t preamble_len,
                         size_t postamble_len,
-                        whitening::whitening_sptr scrambler,
+                        whitening::sptr scrambler,
                         bool scramble,
                         bool nrzi,
                         crc::crc_t crc);
@@ -57,7 +57,7 @@ public:
 private:
     const size_t d_max_frame_len;
     ax25_encoder d_ax25;
-    whitening::whitening_sptr d_scrambler;
+    whitening::sptr d_scrambler;
     crc::crc_t d_crc;
     uint8_t* d_pdu;
 
