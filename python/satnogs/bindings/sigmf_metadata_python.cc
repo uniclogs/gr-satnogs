@@ -23,6 +23,7 @@
 
 namespace py = pybind11;
 
+#include <gnuradio/satnogs/metadata.h>
 #include <gnuradio/satnogs/sigmf_metadata.h>
 // pydoc.h is automatically generated in the build directory
 #include <sigmf_metadata_pydoc.h>
@@ -32,6 +33,7 @@ void bind_sigmf_metadata(py::module& m)
 
     using sigmf_metadata = ::gr::satnogs::sigmf_metadata;
 
+    py::class_<gr::satnogs::metadata, std::shared_ptr<gr::satnogs::metadata>>(m, "metadata");
 
     py::class_<sigmf_metadata, gr::satnogs::metadata, std::shared_ptr<sigmf_metadata>>(
         m, "sigmf_metadata", D(sigmf_metadata))
