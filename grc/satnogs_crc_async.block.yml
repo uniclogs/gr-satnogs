@@ -40,7 +40,7 @@ outputs:
     domain: message
 
 templates:
-  imports: from gnuradio import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.crc_async(${crc}, ${check}, ${nbo})
 
 file_format: 1

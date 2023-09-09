@@ -2,7 +2,7 @@ id: satnogs_doppler_compensation
 label: Doppler Compensation
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.doppler_compensation(${samp_rate}, ${sat_freq}, ${lo_offset}, ${out_samp_rate}, ${compensate}, ${fine_correction})
 
 

@@ -40,7 +40,7 @@ parameters:
 value: ${satnogs.ieee802_15_4_encoder_make(preamble, preamble_len, sync_word, crc, whitening, var_len)}
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   var_make: self.${id} = ${id} = satnogs.ieee802_15_4_encoder_make(${preamble}, ${preamble_len}, ${sync_word}, ${crc}, ${whitening}, ${var_len})
 
 file_format: 1

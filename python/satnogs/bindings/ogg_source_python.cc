@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Free Software Foundation, Inc.
+ * Copyright 2023 Free Software Foundation, Inc.
  *
  * This file is part of GNU Radio
  *
@@ -13,8 +13,8 @@
 /* If manual edits are made, the following tags should be modified accordingly.    */
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
-/* BINDTOOL_HEADER_FILE(ogg_source.h)                                              */
-/* BINDTOOL_HEADER_FILE_HASH(0)                                                    */
+/* BINDTOOL_HEADER_FILE(ogg_source.h)                                        */
+/* BINDTOOL_HEADER_FILE_HASH(7ba0f024e09b636edc515db5a0af40d6)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -24,6 +24,8 @@
 namespace py = pybind11;
 
 #include <gnuradio/satnogs/ogg_source.h>
+// pydoc.h is automatically generated in the build directory
+#include <ogg_source_pydoc.h>
 
 void bind_ogg_source(py::module& m)
 {
@@ -35,10 +37,14 @@ void bind_ogg_source(py::module& m)
                gr::sync_block,
                gr::block,
                gr::basic_block,
-               std::shared_ptr<ogg_source>>(m, "ogg_source")
+               std::shared_ptr<ogg_source>>(m, "ogg_source", D(ogg_source))
 
         .def(py::init(&ogg_source::make),
              py::arg("filename"),
-             py::arg("channels"),
-             py::arg("repeat"));
+             py::arg("channels") = 1,
+             py::arg("repeat") = false,
+             D(ogg_source, make))
+
+
+        ;
 }

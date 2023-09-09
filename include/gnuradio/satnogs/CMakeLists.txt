@@ -6,25 +6,23 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
-add_subdirectory(code)
-
-# ##############################################################################
+########################################################################
 # Install public header files
-# ##############################################################################
-install(
-  FILES # cmake-format: sortable
-        ${PROJECT_SOURCE_DIR}/CRCpp/inc/CRC.h
-        api.h
-        ber_calculator.h
-        crc_async.h
-        date.h
-        doppler_correction.h
-        doppler_correction_cc.h
-        dummy_doppler_correction.h
-        ogg_encoder.h
-        ogg_source.h
-        rigctl_doppler_correction.h
-        utils.h
-        waterfall_sink.h
-        whitening.h
-  DESTINATION include/gnuradio/satnogs)
+########################################################################
+install(FILES #cmake-format: sortable
+    ${PROJECT_SOURCE_DIR}/CRCpp/inc/CRC.h
+    api.h
+    ber_calculator.h
+    crc_async.h
+    date.h
+    doppler_correction.h
+    doppler_correction_cc.h
+    dummy_doppler_correction.h
+    ogg_encoder.h
+    ogg_source.h
+    rigctl_doppler_correction.h
+    utils.h
+    waterfall_sink.h
+    whitening.h
+    DESTINATION include/gnuradio/satnogs
+)

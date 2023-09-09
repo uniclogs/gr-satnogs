@@ -42,7 +42,7 @@ outputs:
     dtype: complex
 
 templates:
-  imports: from gnuradio import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.doppler_correction_cc(${doppler_src}, ${sampling_rate}, ${offset}, ${corrections_per_sec}, ${tag_name})
 
 file_format: 1

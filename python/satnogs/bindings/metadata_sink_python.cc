@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Free Software Foundation, Inc.
+ * Copyright 2023 Free Software Foundation, Inc.
  *
  * This file is part of GNU Radio
  *
@@ -13,8 +13,8 @@
 /* If manual edits are made, the following tags should be modified accordingly.    */
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
-/* BINDTOOL_HEADER_FILE(dummy_doppler_correction.h)                               */
-/* BINDTOOL_HEADER_FILE_HASH(0)                                                    */
+/* BINDTOOL_HEADER_FILE(metadata_sink.h)                                        */
+/* BINDTOOL_HEADER_FILE_HASH(6a250bdd921b3efedabd42aed97441c7)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -23,17 +23,24 @@
 
 namespace py = pybind11;
 
-#include <gnuradio/satnogs/dummy_doppler_correction.h>
+#include <gnuradio/satnogs/metadata_sink.h>
+// pydoc.h is automatically generated in the build directory
+#include <metadata_sink_pydoc.h>
 
-void bind_dummy_doppler_correction(py::module& m)
+void bind_metadata_sink(py::module& m)
 {
 
-    using dummy_doppler_correction = ::gr::satnogs::dummy_doppler_correction;
+    using metadata_sink = ::gr::satnogs::metadata_sink;
 
 
-    py::class_<dummy_doppler_correction,
-               gr::satnogs::doppler_correction,
-               std::shared_ptr<dummy_doppler_correction>>(m, "dummy_doppler_correction")
+    py::class_<metadata_sink, gr::block, gr::basic_block, std::shared_ptr<metadata_sink>>(
+        m, "metadata_sink", D(metadata_sink))
 
-        .def_static("make", &dummy_doppler_correction::make, py::arg("offset") = 0.0);
+        .def(py::init(&metadata_sink::make),
+             py::arg("meta"),
+             py::arg("file"),
+             D(metadata_sink, make))
+
+
+        ;
 }

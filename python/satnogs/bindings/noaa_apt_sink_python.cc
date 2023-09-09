@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Free Software Foundation, Inc.
+ * Copyright 2023 Free Software Foundation, Inc.
  *
  * This file is part of GNU Radio
  *
@@ -13,8 +13,8 @@
 /* If manual edits are made, the following tags should be modified accordingly.    */
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
-/* BINDTOOL_HEADER_FILE(doppler_correction_cc.h)                                   */
-/* BINDTOOL_HEADER_FILE_HASH(0)                                                    */
+/* BINDTOOL_HEADER_FILE(noaa_apt_sink.h)                                        */
+/* BINDTOOL_HEADER_FILE_HASH(444e105dcb48b49055629b79892fbdff)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -23,24 +23,30 @@
 
 namespace py = pybind11;
 
-#include <gnuradio/satnogs/doppler_correction_cc.h>
+#include <gnuradio/satnogs/noaa_apt_sink.h>
+// pydoc.h is automatically generated in the build directory
+#include <noaa_apt_sink_pydoc.h>
 
-void bind_doppler_correction_cc(py::module& m)
+void bind_noaa_apt_sink(py::module& m)
 {
 
-    using doppler_correction_cc = ::gr::satnogs::doppler_correction_cc;
+    using noaa_apt_sink = ::gr::satnogs::noaa_apt_sink;
 
 
-    py::class_<doppler_correction_cc,
+    py::class_<noaa_apt_sink,
                gr::sync_block,
                gr::block,
                gr::basic_block,
-               std::shared_ptr<doppler_correction_cc>>(m, "doppler_correction_cc")
+               std::shared_ptr<noaa_apt_sink>>(m, "noaa_apt_sink", D(noaa_apt_sink))
 
-        .def(py::init(&doppler_correction_cc::make),
-             py::arg("doppler"),
-             py::arg("samp_rate"),
-             py::arg("offset") = 0.0,
-             py::arg("corrections_per_sec") = 1000,
-             py::arg("doppler_tag_name") = "doppler");
+        .def(py::init(&noaa_apt_sink::make),
+             py::arg("filename_png"),
+             py::arg("width"),
+             py::arg("height"),
+             py::arg("sync"),
+             py::arg("flip"),
+             D(noaa_apt_sink, make))
+
+
+        ;
 }

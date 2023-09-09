@@ -15,6 +15,6 @@ inputs:
   domain: message
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.metadata_sink(${metadata}, ${filename})
 file_format: 1

@@ -30,7 +30,7 @@ outputs:
     dtype: complex
 
 templates:
-    imports: import satnogs
+    imports: import gnuradio.satnogs as satnogs
     make: |-
         satnogs.generic_mod(
             constellation=${constellation},

@@ -10,7 +10,7 @@ outputs:
   domain: message
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.lrpt_decoder()
 
 file_format: 1

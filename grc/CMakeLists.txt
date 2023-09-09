@@ -6,8 +6,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
-install(
-  FILES # cmake-format: sortable
+install(FILES
         satnogs.tree.yml
         satnogs_amsat_duv_decoder.block.yml
         satnogs_argos_ldr_decoder.block.yml
@@ -51,4 +50,6 @@ install(
         satnogs_whitening.block.yml
         satnogs_whitening_ccsds.block.yml
         satnogs_whitening_g3ruh.block.yml
-  DESTINATION share/gnuradio/grc/blocks)
+
+    DESTINATION share/gnuradio/grc/blocks
+)

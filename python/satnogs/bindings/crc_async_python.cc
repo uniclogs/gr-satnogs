@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Free Software Foundation, Inc.
+ * Copyright 2023 Free Software Foundation, Inc.
  *
  * This file is part of GNU Radio
  *
@@ -13,8 +13,8 @@
 /* If manual edits are made, the following tags should be modified accordingly.    */
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
-/* BINDTOOL_HEADER_FILE(crc_async.h)                                               */
-/* BINDTOOL_HEADER_FILE_HASH(0)                                                    */
+/* BINDTOOL_HEADER_FILE(crc_async.h)                                        */
+/* BINDTOOL_HEADER_FILE_HASH(3b197a872ba987486bbf78847b9bd8a8)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -24,17 +24,19 @@
 namespace py = pybind11;
 
 #include <gnuradio/satnogs/crc_async.h>
+// pydoc.h is automatically generated in the build directory
+#include <crc_async_pydoc.h>
 
 void bind_crc_async(py::module& m)
 {
-    using crc_async = ::gr::satnogs::crc_async;
-    py::class_<crc_async, gr::block, gr::basic_block, std::shared_ptr<crc_async>>(
-        m, "crc_async")
 
-        .def(py::init([](const CRC::Parameters<crcpp_uint16, 16>& crc,
-                         bool check,
-                         bool nbo) { return crc_async::make(crc, check, nbo); }))
-        .def(py::init([](const CRC::Parameters<crcpp_uint32, 32>& crc,
-                         bool check,
-                         bool nbo) { return crc_async::make(crc, check, nbo); }));
+    using crc_async = ::gr::satnogs::crc_async;
+
+
+    py::class_<crc_async, gr::block, gr::basic_block, std::shared_ptr<crc_async>>(
+        m, "crc_async", D(crc_async))
+
+        .def(py::init<>(), D(crc_async, crc_async, 0))
+
+        ;
 }

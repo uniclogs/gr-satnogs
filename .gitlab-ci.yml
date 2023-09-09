@@ -69,7 +69,7 @@ test:
     - make CTEST_OUTPUT_ON_FAILURE=1 test
     - make install
     - ldconfig
-    - python3 -c "from gnuradio import satnogs"
+    - python3 -c "import gnuradio.satnogs as satnogs"
     - grcc -r ../test/flowgraphs/test_crc.grc
 
 # 'build' stage

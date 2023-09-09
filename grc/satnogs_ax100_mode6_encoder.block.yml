@@ -42,7 +42,7 @@ parameters:
 value: ${satnogs.ax100_encoder_mode6_make(preamble_len, postamble_len, whitening, scrambling, nrzi, crc)}
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   var_make: self.${id} = ${id} = satnogs.ax100_encoder_mode6_make(${preamble_len}, ${postamble_len}, ${whitening}, ${scrambling}, ${nrzi}, ${crc})
 
 file_format: 1

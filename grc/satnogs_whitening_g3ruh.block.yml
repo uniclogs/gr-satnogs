@@ -13,7 +13,7 @@ parameters:
 value: ${satnogs.whitening.make_g3ruh(msb)}
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   var_make: self.${id} = ${id} = satnogs.whitening.make_g3ruh(${msb})
 
 file_format: 1

@@ -27,7 +27,7 @@ parameters:
 value: ${satnogs.ax100_decoder_mode6_make(crc, whitening, descramble)}
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   var_make: self.${id} = ${id} = satnogs.ax100_decoder_mode6_make(${crc}, ${whitening}, ${descramble})
 
 file_format: 1

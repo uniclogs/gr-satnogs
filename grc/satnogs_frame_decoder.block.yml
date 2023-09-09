@@ -46,7 +46,7 @@ asserts:
 - ${vlen > 0}
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.frame_decoder(${decoder_object}, ${itype.size} * ${vlen})
 
 file_format: 1

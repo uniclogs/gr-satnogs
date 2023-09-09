@@ -31,7 +31,7 @@ inputs:
   dtype: complex
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.iq_sink(${scale}, ${filename}, ${append}, ${activate})
 
 file_format: 1

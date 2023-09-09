@@ -22,16 +22,23 @@ namespace py = pybind11;
 /**************************************/
 // BINDING_FUNCTION_PROTOTYPES(
 void bind_ber_calculator(py::module& m);
-void bind_crc_async(py::module& m);
-void bind_crcpp(py::module& m);
-void bind_doppler_correction_cc(py::module& m);
-void bind_doppler_correction(py::module& m);
-void bind_dummy_doppler_correction(py::module& m);
+//void bind_crc_async(py::module& m);
+void bind_cw_encoder(py::module& m);
+//void bind_doppler_correction(py::module& m);
+void bind_frame_decoder(py::module& m);
+void bind_frame_encoder(py::module& m);
+void bind_frame_file_sink(py::module& m);
+void bind_iq_sink(py::module& m);
+void bind_json_converter(py::module& m);
+void bind_metadata_sink(py::module& m);
+void bind_morse_debug_source(py::module& m);
+void bind_multi_format_msg_sink(py::module& m);
+void bind_noaa_apt_sink(py::module& m);
 void bind_ogg_encoder(py::module& m);
 void bind_ogg_source(py::module& m);
-void bind_rigctl_doppler_correction(py::module& m);
+//void bind_sigmf_metadata(py::module& m);
+void bind_sstv_pd120_sink(py::module& m);
 void bind_waterfall_sink(py::module& m);
-void bind_whitening(py::module& m);
 // ) END BINDING_FUNCTION_PROTOTYPES
 
 
@@ -61,15 +68,22 @@ PYBIND11_MODULE(satnogs_python, m)
     /**************************************/
     // BINDING_FUNCTION_CALLS(
     bind_ber_calculator(m);
-    bind_crc_async(m);
-    bind_crcpp(m);
-    bind_doppler_correction_cc(m);
-    bind_doppler_correction(m);
-    bind_dummy_doppler_correction(m);
+    // bind_crc_async(m);
+    bind_cw_encoder(m);
+    // bind_doppler_correction(m);
+    bind_frame_decoder(m);
+    bind_frame_encoder(m);
+    bind_frame_file_sink(m);
+    bind_iq_sink(m);
+    bind_json_converter(m);
+    bind_metadata_sink(m);
+    bind_morse_debug_source(m);
+    bind_multi_format_msg_sink(m);
+    bind_noaa_apt_sink(m);
     bind_ogg_encoder(m);
     bind_ogg_source(m);
-    bind_rigctl_doppler_correction(m);
+    // bind_sigmf_metadata(m);
+    bind_sstv_pd120_sink(m);
     bind_waterfall_sink(m);
-    bind_whitening(m);
     // ) END BINDING_FUNCTION_CALLS
 }

@@ -12,7 +12,7 @@ inputs:
   dtype: float
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.sstv_pd120_sink(${filename_png})
 
 file_format: 1

@@ -30,7 +30,7 @@ parameters:
 value: ${satnogs.ax100_encoder_mode5_make(preamble, sync_word, crc, rs)}
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   var_make: self.${id} = ${id} = satnogs.ax100_encoder_mode5_make(${preamble}, ${sync_word}, ${crc}, ${rs})
 
 file_format: 1

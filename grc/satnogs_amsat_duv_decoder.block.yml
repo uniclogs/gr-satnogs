@@ -16,7 +16,7 @@ parameters:
 value: ${satnogs.amsat_duv_decoder_make(control_symbol, frame_len)}
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   var_make: self.${id} = ${id} = satnogs.amsat_duv_decoder_make(${control_symbol}, ${frame_len})
 
 file_format: 1

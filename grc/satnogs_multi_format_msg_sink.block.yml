@@ -31,7 +31,7 @@ inputs:
   domain: message
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.multi_format_msg_sink(${format}, ${timestamp}, ${outstream}, ${filepath})
 
 file_format: 1

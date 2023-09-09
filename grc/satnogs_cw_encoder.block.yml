@@ -28,7 +28,7 @@ outputs:
   dtype: complex
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.cw_encoder(${samp_rate}, ${cw_freq}, ${wpm})
 
 file_format: 1

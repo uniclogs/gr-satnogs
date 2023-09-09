@@ -32,7 +32,7 @@ inputs:
   dtype: float
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.noaa_apt_sink(${filename_png}, ${width}, ${height}, ${sync}, ${flip})
 
 file_format: 1

@@ -39,7 +39,7 @@ inputs:
     dtype: complex
 
 templates:
-  imports: from gnuradio import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make:
     satnogs.waterfall_sink(${samp_rate}, ${center_freq}, ${rps}, ${fft_size},
     ${filename}, ${mode})

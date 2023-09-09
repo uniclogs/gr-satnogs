@@ -17,7 +17,7 @@ outputs:
   domain: message
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.frame_encoder(${encoder_object})
 
 file_format: 1

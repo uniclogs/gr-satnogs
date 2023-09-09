@@ -22,7 +22,7 @@ inputs:
     dtype: float
 
 templates:
-  imports: from gnuradio import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.ogg_encoder(${filename}, ${samp_rate}, ${quality})
 
 file_format: 1

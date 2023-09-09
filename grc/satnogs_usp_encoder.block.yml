@@ -26,7 +26,7 @@ parameters:
 value: ${satnogs.usp_encoder_make(preamble, sync_word, pls_code, whitening)}
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   var_make: self.${id} = ${id} = satnogs.usp_encoder_make(${preamble}, ${sync_word}, ${pls_code}, ${whitening})
 
 file_format: 1

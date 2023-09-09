@@ -29,7 +29,7 @@ outputs:
   domain: message
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.udp_msg_source(${addr}, ${port}, ${mtu}, ${msg_type})
 
 file_format: 1

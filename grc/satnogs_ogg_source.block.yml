@@ -25,7 +25,7 @@ outputs:
     multiplicity: ${channels}
 
 templates:
-  imports: from gnuradio import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.ogg_source(${filename}, ${channels}, ${repeat})
 
 file_format: 1

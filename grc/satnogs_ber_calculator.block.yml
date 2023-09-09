@@ -29,7 +29,7 @@ outputs:
     domain: message
 
 templates:
-  imports: from gnuradio import satnogs
+  imports: import gnuradio.satnogs as satnogs
   make: satnogs.ber_calculator(${frame_size}, ${nframes}, ${skip})
 
 file_format: 1

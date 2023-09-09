@@ -10,7 +10,7 @@ parameters:
 value: ${satnogs.sigmf_metadata_make(global_segment_json)}
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   var_make: self.${id} = ${id} = satnogs.sigmf_metadata_make(${global_segment_json})
 
 file_format: 1

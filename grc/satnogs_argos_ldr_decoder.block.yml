@@ -19,7 +19,7 @@ parameters:
 value: ${satnogs.argos_ldr_decoder_make(crc_check, frame_len)}
 
 templates:
-  imports: import satnogs
+  imports: import gnuradio.satnogs as satnogs
   var_make: self.${id} = ${id} = satnogs.argos_ldr_decoder_make(${crc_check}, ${frame_len})
 
 file_format: 1

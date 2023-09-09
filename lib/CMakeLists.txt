@@ -6,14 +6,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
-# ##############################################################################
+########################################################################
 # Setup library
-# ##############################################################################
-include(GrPlatform) # define LIB_SUFFIX
+########################################################################
+include(GrPlatform) #define LIB_SUFFIX
 
 add_subdirectory(code)
 
-set(satnogs_sources
+list(APPEND satnogs_sources
     # cmake-format: sortable
     ber_calculator_impl.cc
     crc_async_impl.cc
@@ -24,72 +24,73 @@ set(satnogs_sources
     rigctl_doppler_correction.cc
     utils.cc
     waterfall_sink_impl.cc
-    whitening.cc)
+    whitening.cc
+)
 
-set(satnogs_sources
-    "${satnogs_sources}"
-    PARENT_SCOPE)
+set(satnogs_sources "${satnogs_sources}" PARENT_SCOPE)
 if(NOT satnogs_sources)
-  message(STATUS "No C++ sources... skipping lib/")
-  return()
+    MESSAGE(STATUS "No C++ sources... skipping lib/")
+    return()
 endif(NOT satnogs_sources)
 
 add_library(gnuradio-satnogs SHARED ${satnogs_sources})
-
-target_link_libraries(
-  gnuradio-satnogs
-  gnuradio::gnuradio-runtime
-  gnuradio::gnuradio-fft
-  gnuradio::gnuradio-digital
-  gnuradio-satnogs-code
-  ${ITPP_LIBRARIES}
-  ${OGGVORBIS_LIBRARIES}
-  ${hamlib++_LIBRARIES}
-  Volk::volk)
-
-target_include_directories(
-  gnuradio-satnogs
-  PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
-         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../CRCpp/inc>
-  PUBLIC $<INSTALL_INTERFACE:include>)
-
-set_target_properties(gnuradio-satnogs PROPERTIES DEFINE_SYMBOL
-                                                  "gnuradio_satnogs_EXPORTS")
+target_link_libraries(gnuradio-satnogs 
+                      gnuradio::gnuradio-runtime
+                      gnuradio::gnuradio-fft
+                      gnuradio::gnuradio-digital
+                      gnuradio-satnogs-code
+                      ${ITPP_LIBRARIES}
+                      ${OGGVORBIS_LIBRARIES}
+                      ${hamlib++_LIBRARIES}
+                      Volk::volk)
+target_include_directories(gnuradio-satnogs
+    PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include>
+           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../CRCpp/inc>
+    PUBLIC $<INSTALL_INTERFACE:include>
+  )
+set_target_properties(gnuradio-satnogs PROPERTIES DEFINE_SYMBOL "gnuradio_satnogs_EXPORTS")
 
 if(APPLE)
-  set_target_properties(
-    gnuradio-satnogs PROPERTIES INSTALL_NAME_DIR "${CMAKE_INSTALL_PREFIX}/lib")
+    set_target_properties(gnuradio-satnogs PROPERTIES
+        INSTALL_NAME_DIR "${CMAKE_INSTALL_PREFIX}/lib"
+    )
 endif(APPLE)
 
-# ##############################################################################
+########################################################################
 # Install built library files
-# ##############################################################################
+########################################################################
 include(GrMiscUtils)
-gr_library_foo(gnuradio-satnogs)
+GR_LIBRARY_FOO(gnuradio-satnogs)
 
-# ##############################################################################
+########################################################################
 # Print summary
-# ##############################################################################
+########################################################################
 message(STATUS "Using install prefix: ${CMAKE_INSTALL_PREFIX}")
 message(STATUS "Building for version: ${VERSION} / ${LIBVER}")
 
-# ##############################################################################
+########################################################################
 # Build and register unit test
-# ##############################################################################
+########################################################################
 include(GrTest)
 
 # If your unit tests require special include paths, add them here
-# include_directories() List all files that contain Boost.UTF unit tests here
+#include_directories()
 set(test_satnogs_sources # cmake-format: sortable
                          qa_ccsds_rs.cc qa_crc.cc qa_egolay.cc)
+
+# List all files that contain Boost.UTF unit tests here
+list(APPEND test_satnogs_sources
+)
 # Anything we need to link to for the unit tests go here
 list(APPEND GR_TEST_TARGET_DEPS gnuradio-satnogs)
 
 if(NOT test_satnogs_sources)
-  message(STATUS "No C++ unit tests... skipping")
-  return()
+    MESSAGE(STATUS "No C++ unit tests... skipping")
+    return()
 endif(NOT test_satnogs_sources)
 
 foreach(qa_file ${test_satnogs_sources})
-  gr_add_cpp_test("satnogs_${qa_file}" ${CMAKE_CURRENT_SOURCE_DIR}/${qa_file})
+    GR_ADD_CPP_TEST("satnogs_${qa_file}"
+        ${CMAKE_CURRENT_SOURCE_DIR}/${qa_file}
+    )
 endforeach(qa_file)

@@ -1,5 +1,5 @@
 /*
- * Copyright 2022 Free Software Foundation, Inc.
+ * Copyright 2023 Free Software Foundation, Inc.
  *
  * This file is part of GNU Radio
  *
@@ -13,18 +13,19 @@
 /* If manual edits are made, the following tags should be modified accordingly.    */
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
-/* BINDTOOL_HEADER_FILE(doppler_correction.h                                       */
-/* BINDTOOL_HEADER_FILE_HASH(0)                                                    */
+/* BINDTOOL_HEADER_FILE(doppler_correction.h)                                        */
+/* BINDTOOL_HEADER_FILE_HASH(00ac5b1f58864b8f6be45f97d5559cd8)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
-#include <pybind11/stl_bind.h>
 
 namespace py = pybind11;
 
 #include <gnuradio/satnogs/doppler_correction.h>
+// pydoc.h is automatically generated in the build directory
+#include <doppler_correction_pydoc.h>
 
 void bind_doppler_correction(py::module& m)
 {
@@ -33,12 +34,29 @@ void bind_doppler_correction(py::module& m)
 
 
     py::class_<doppler_correction, std::shared_ptr<doppler_correction>>(
-        m, "doppler_correction")
-        .def("name", &doppler_correction::name)
-        .def("start", &doppler_correction::start)
-        .def("stop", &doppler_correction::stop)
-        .def("offset", &doppler_correction::offset)
-        .def("reset", &doppler_correction::reset)
+        m, "doppler_correction", D(doppler_correction))
+
+        .def(py::init<std::string const&>(),
+             py::arg("name"),
+             D(doppler_correction, doppler_correction, 0))
+        .def(py::init<gr::satnogs::doppler_correction const&>(),
+             py::arg("arg0"),
+             D(doppler_correction, doppler_correction, 1))
+
+
+        .def("name", &doppler_correction::name, D(doppler_correction, name))
+
+
+        .def("start", &doppler_correction::start, D(doppler_correction, start))
+
+
+        .def("stop", &doppler_correction::stop, D(doppler_correction, stop))
+
+
+        .def("offset", &doppler_correction::offset, D(doppler_correction, offset))
+
+
+        .def("reset", &doppler_correction::reset, D(doppler_correction, reset))
 
         ;
 }
