@@ -16,6 +16,9 @@ import os
 try:
     # this might fail if the module is python-only
     from .satnogs_python import *
+    from .doppler_compensation import doppler_compensation
+    from .generic_mod import generic_mod
+    from .utils import *
 except ModuleNotFoundError:
     pass
 
