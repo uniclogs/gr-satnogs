@@ -21,6 +21,8 @@ namespace py = pybind11;
 // Please do not delete
 /**************************************/
 // BINDING_FUNCTION_PROTOTYPES(
+void bind_ax25_decoder(py::module& m);
+void bind_ax25_encoder(py::module& m);
 void bind_ber_calculator(py::module& m);
 void bind_crc(py::module& m);
 void bind_crc_async(py::module& m);
@@ -75,6 +77,8 @@ PYBIND11_MODULE(satnogs_python, m)
     // Please do not delete
     /**************************************/
     // BINDING_FUNCTION_CALLS(
+    bind_ax25_decoder(m);
+    bind_ax25_encoder(m);
     bind_ber_calculator(m);
     bind_crc(m);
     bind_crc_async(m);

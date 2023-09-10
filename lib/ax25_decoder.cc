@@ -30,7 +30,7 @@
 namespace gr {
 namespace satnogs {
 
-decoder::decoder_sptr ax25_decoder::make(const std::string& addr,
+ax25_decoder::sptr ax25_decoder::make(const std::string& addr,
                                          uint8_t ssid,
                                          bool promisc,
                                          bool descramble,
@@ -38,7 +38,7 @@ decoder::decoder_sptr ax25_decoder::make(const std::string& addr,
                                          size_t max_frame_len,
                                          bool error_correction)
 {
-    return decoder::decoder_sptr(new ax25_decoder(
+    return ax25_decoder::sptr(new ax25_decoder(
         addr, ssid, promisc, descramble, crc_check, max_frame_len, error_correction));
 }
 

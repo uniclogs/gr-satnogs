@@ -47,10 +47,10 @@ parameters:
   dtype: int
   default: 16
 
-value: ${satnogs.ax25_encoder_make(dest_addr, dest_ssid, src_addr, src_ssid, preamble_len, postamble_len, scrambling, nrzi)}
+value: ${satnogs.ax25_encoder(dest_addr, dest_ssid, src_addr, src_ssid, preamble_len, postamble_len, scrambling, nrzi)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.ax25_encoder_make(${dest_addr}, ${dest_ssid}, ${src_addr}, ${src_ssid}, ${preamble_len}, ${postamble_len}, ${scrambling}, ${nrzi})
+  var_make: self.${id} = ${id} = satnogs.ax25_encoder(${dest_addr}, ${dest_ssid}, ${src_addr}, ${src_ssid}, ${preamble_len}, ${postamble_len}, ${scrambling}, ${nrzi})
 
 file_format: 1

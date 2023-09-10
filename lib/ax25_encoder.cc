@@ -50,7 +50,7 @@ namespace satnogs {
  * @returns shared pointer to an AX.25 encoder definition
  */
 
-encoder::encoder_sptr ax25_encoder::make(const std::string& dest_addr,
+ax25_encoder::sptr ax25_encoder::make(const std::string& dest_addr,
                                          uint8_t dest_ssid,
                                          const std::string& src_addr,
                                          uint8_t src_ssid,
@@ -59,7 +59,7 @@ encoder::encoder_sptr ax25_encoder::make(const std::string& dest_addr,
                                          bool scramble,
                                          bool nrzi)
 {
-    return encoder::encoder_sptr(new ax25_encoder(dest_addr,
+    return ax25_encoder::sptr(new ax25_encoder(dest_addr,
                                                   dest_ssid,
                                                   src_addr,
                                                   src_ssid,

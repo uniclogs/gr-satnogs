@@ -76,7 +76,9 @@ public:
      *
      * @return a shared pointer of the decoder instance
      */
-    static decoder::decoder_sptr make(const std::string& addr,
+    using sptr = std::shared_ptr<ax25_decoder>;
+
+    static sptr make(const std::string& addr,
                                       uint8_t ssid,
                                       bool promisc = false,
                                       bool descramble = true,

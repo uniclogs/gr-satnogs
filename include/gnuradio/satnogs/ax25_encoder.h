@@ -34,7 +34,8 @@ namespace satnogs {
 class SATNOGS_API ax25_encoder : public encoder
 {
 public:
-    static encoder::encoder_sptr make(const std::string& dest_addr,
+    using sptr = std::unique_ptr<ax25_encoder>;
+    static sptr make(const std::string& dest_addr,
                                       uint8_t dest_ssid,
                                       const std::string& src_addr,
                                       uint8_t src_ssid,
