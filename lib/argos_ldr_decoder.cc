@@ -29,10 +29,9 @@
 
 namespace gr {
 namespace satnogs {
-
-decoder::decoder_sptr argos_ldr_decoder::make(bool crc_check, size_t max_frame_len)
+argos_ldr_decoder::sptr argos_ldr_decoder::make(bool crc_check, size_t max_frame_len)
 {
-    return decoder::decoder_sptr(new argos_ldr_decoder(crc_check, max_frame_len));
+    return argos_ldr_decoder::sptr(new argos_ldr_decoder(crc_check, max_frame_len));
 }
 
 argos_ldr_decoder::argos_ldr_decoder(bool crc_check, size_t max_frame_len)

@@ -22,7 +22,7 @@
 #include "config.h"
 #endif
 
-#include "ax100_mode5_encoder.h"
+#include "../include/gnuradio/satnogs/ax100_mode5_encoder.h"
 #include <fec.h>
 #include <netinet/in.h>
 #include <gnuradio/satnogs/golay24.h>
@@ -30,12 +30,12 @@
 namespace gr {
 namespace satnogs {
 
-encoder::encoder_sptr ax100_mode5_encoder::make(const std::vector<uint8_t>& preamble,
+ax100_mode5_encoder::sptr ax100_mode5_encoder::make(const std::vector<uint8_t>& preamble,
                                                 const std::vector<uint8_t>& sync,
                                                 crc::crc_t crc,
                                                 bool enable_rs)
 {
-    return encoder::encoder_sptr(new ax100_mode5_encoder(preamble, sync, crc, enable_rs));
+    return ax100_mode5_encoder::sptr(new ax100_mode5_encoder(preamble, sync, crc, enable_rs));
 }
 
 ax100_mode5_encoder::ax100_mode5_encoder(const std::vector<uint8_t>& preamble,

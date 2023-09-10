@@ -35,7 +35,8 @@ namespace satnogs {
 class SATNOGS_API ieee802_15_4_encoder : public encoder
 {
 public:
-    static encoder::encoder_sptr make(uint8_t preamble,
+    using sptr = std::shared_ptr<ieee802_15_4_encoder>;
+    static sptr make(uint8_t preamble,
                                       size_t preamble_len,
                                       const std::vector<uint8_t>& sync_word,
                                       crc::crc_t crc,

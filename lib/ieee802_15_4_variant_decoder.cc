@@ -33,8 +33,7 @@
 
 namespace gr {
 namespace satnogs {
-
-decoder::decoder_sptr
+ieee802_15_4_variant_decoder::sptr
 ieee802_15_4_variant_decoder::make(const std::vector<uint8_t>& preamble,
                                    size_t preamble_threshold,
                                    const std::vector<uint8_t>& sync,
@@ -46,7 +45,7 @@ ieee802_15_4_variant_decoder::make(const std::vector<uint8_t>& preamble,
                                    bool drop_invalid,
                                    bool rs)
 {
-    return decoder::decoder_sptr(new ieee802_15_4_variant_decoder(preamble,
+    return ieee802_15_4_variant_decoder::sptr(new ieee802_15_4_variant_decoder(preamble,
                                                                   preamble_threshold,
                                                                   sync,
                                                                   sync_threshold,

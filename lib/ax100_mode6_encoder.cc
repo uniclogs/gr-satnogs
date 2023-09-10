@@ -22,20 +22,20 @@
 #include "config.h"
 #endif
 
-#include "ax100_mode6_encoder.h"
+#include "../include/gnuradio/satnogs/ax100_mode6_encoder.h"
 #include <fec.h>
 
 namespace gr {
 namespace satnogs {
 
-encoder::encoder_sptr ax100_mode6_encoder::make(size_t preamble_len,
+ax100_mode6_encoder::sptr ax100_mode6_encoder::make(size_t preamble_len,
                                                 size_t postamble_len,
                                                 whitening::sptr scrambler,
                                                 bool scramble,
                                                 bool nrzi,
                                                 crc::crc_t crc)
 {
-    return encoder::encoder_sptr(new ax100_mode6_encoder(
+    return ax100_mode6_encoder::sptr(new ax100_mode6_encoder(
         preamble_len, postamble_len, scrambler, scramble, nrzi, crc));
 }
 

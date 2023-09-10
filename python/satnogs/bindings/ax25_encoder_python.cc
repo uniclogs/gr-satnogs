@@ -29,11 +29,7 @@ namespace py = pybind11;
 
 void bind_ax25_encoder(py::module& m)
 {
-
     using ax25_encoder = ::gr::satnogs::ax25_encoder;
-    using encoder = ::gr::satnogs::encoder;
-    py::class_<encoder, std::shared_ptr<gr::satnogs::encoder>>(m, "encoder");
-
     py::class_<ax25_encoder, gr::satnogs::encoder, std::shared_ptr<ax25_encoder>>(
         m, "ax25_encoder", D(ax25_encoder))
 

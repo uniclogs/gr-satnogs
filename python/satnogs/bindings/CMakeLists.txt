@@ -25,6 +25,12 @@ include(GrPybind)
 # ##############################################################################
 
 list(APPEND satnogs_python_files
+        amsat_duv_decoder_python.cc
+        argos_ldr_decoder_python.cc
+        ax100_decoder_python.cc
+        ax100_encoder_python.cc
+        ax100_mode5_encoder_python.cc
+        ax100_mode6_encoder_python.cc
         ax25_encoder_python.cc
         ax25_decoder_python.cc
         ber_calculator_python.cc
@@ -38,7 +44,8 @@ list(APPEND satnogs_python_files
         frame_decoder_python.cc
         frame_encoder_python.cc
         frame_file_sink_python.cc
-        # ieee802_15_4_variant_decoder_python.cc
+        ieee802_15_4_variant_decoder_python.cc
+        ieee802_15_4_encoder_python.cc
         iq_sink_python.cc
         json_converter_python.cc
         metadata_sink_python.cc

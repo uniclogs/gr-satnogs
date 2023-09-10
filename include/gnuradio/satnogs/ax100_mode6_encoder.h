@@ -18,50 +18,51 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef INCLUDED_SATNOGS_AX100_MODE5_ENCODER_H
-#define INCLUDED_SATNOGS_AX100_MODE5_ENCODER_H
+#ifndef INCLUDED_SATNOGS_AX100_MODE6_ENCODER_H
+#define INCLUDED_SATNOGS_AX100_MODE6_ENCODER_H
 
 #include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/ax25_encoder.h>
 #include <gnuradio/satnogs/crc.h>
 #include <gnuradio/satnogs/encoder.h>
-#include <gnuradio/satnogs/shift_reg.h>
-
-#include <vector>
+#include <gnuradio/satnogs/whitening.h>
 
 namespace gr {
 namespace satnogs {
 
 /*!
- * \brief This encoder implements the AX100 mode 5 framing and coding scheme
+ * \brief This encoder implements the AX100 mode 6 framing and coding scheme
  *
  */
-class SATNOGS_API ax100_mode5_encoder : public encoder
+class SATNOGS_API ax100_mode6_encoder : public encoder
 {
 public:
-    static encoder::encoder_sptr make(const std::vector<uint8_t>& preamble,
-                                      const std::vector<uint8_t>& sync,
-                                      crc::crc_t crc,
-                                      bool enable_rs);
+    using sptr = std::shared_ptr<ax100_mode6_encoder>;
+    static sptr make(size_t preamble_len,
+                                      size_t postamble_len,
+                                      whitening::sptr scrambler,
+                                      bool scramble,
+                                      bool nrzi,
+                                      crc::crc_t crc);
 
-    ax100_mode5_encoder(const std::vector<uint8_t>& preamble,
-                        const std::vector<uint8_t>& sync,
-                        crc::crc_t crc,
-                        bool enable_rs);
-    ~ax100_mode5_encoder();
+    ax100_mode6_encoder(size_t preamble_len,
+                        size_t postamble_len,
+                        whitening::sptr scrambler,
+                        bool scramble,
+                        bool nrzi,
+                        crc::crc_t crc);
+    ~ax100_mode6_encoder();
 
     pmt::pmt_t encode(pmt::pmt_t msg);
 
 private:
+    const size_t d_max_frame_len;
+    ax25_encoder d_ax25;
+    whitening::sptr d_scrambler;
     crc::crc_t d_crc;
-    bool d_rs;
-    size_t d_payload_start;
     uint8_t* d_pdu;
 
-    void write_16bits(uint16_t u16, size_t ind);
-
-    void write_24bits(uint32_t u32, size_t ind);
-
-    size_t add_crc(const uint8_t* pdu, size_t pdu_len, size_t ind);
+    size_t add_crc(size_t ind);
 };
 
 } // namespace satnogs

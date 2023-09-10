@@ -22,8 +22,8 @@
 #include "config.h"
 #endif
 
-#include "ax100_mode5.h"
-#include "ax100_mode6.h"
+#include "../include/gnuradio/satnogs/ax100_mode5.h"
+#include "../include/gnuradio/satnogs/ax100_mode6.h"
 
 #include <gnuradio/io_signature.h>
 #include <gnuradio/satnogs/ax100_decoder.h>

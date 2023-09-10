@@ -30,7 +30,7 @@
 namespace gr {
 namespace satnogs {
 
-decoder::decoder_sptr cw_decoder::make(double samp_rate,
+cw_decoder::sptr cw_decoder::make(double samp_rate,
                                        int fft_len,
                                        int overlapping,
                                        float wpm,
@@ -40,7 +40,7 @@ decoder::decoder_sptr cw_decoder::make(double samp_rate,
                                        size_t min_frame_size,
                                        size_t max_frame_size)
 {
-    return decoder::decoder_sptr(new cw_decoder(samp_rate,
+    return cw_decoder::sptr(new cw_decoder(samp_rate,
                                                 fft_len,
                                                 overlapping,
                                                 wpm,

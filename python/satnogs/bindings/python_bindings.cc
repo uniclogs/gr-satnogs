@@ -11,6 +11,8 @@
 
 #define NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION
 #include <numpy/arrayobject.h>
+#include <gnuradio/satnogs/decoder.h>
+#include <gnuradio/satnogs/encoder.h>
 
 namespace py = pybind11;
 
@@ -21,8 +23,15 @@ namespace py = pybind11;
 // Please do not delete
 /**************************************/
 // BINDING_FUNCTION_PROTOTYPES(
+
+void bind_amsat_duv_decoder(py::module& m);
+void bind_argos_ldr_decoder(py::module& m);
 void bind_ax25_decoder(py::module& m);
 void bind_ax25_encoder(py::module& m);
+void bind_ax100_mode5_encoder(py::module& m);
+void bind_ax100_mode6_encoder(py::module& m);
+void bind_ax100_decoder(py::module& m);
+void bind_ax100_encoder(py::module& m);
 void bind_ber_calculator(py::module& m);
 void bind_crc(py::module& m);
 void bind_crc_async(py::module& m);
@@ -34,7 +43,8 @@ void bind_dummy_doppler_correction(py::module& m);
 void bind_frame_decoder(py::module& m);
 void bind_frame_encoder(py::module& m);
 void bind_frame_file_sink(py::module& m);
-//void bind_ieee802_15_4_variant_decoder(py::module& m);
+void bind_ieee802_15_4_variant_decoder(py::module& m);
+void bind_ieee802_15_4_encoder(py::module& m);
 void bind_iq_sink(py::module& m);
 void bind_json_converter(py::module& m);
 void bind_metadata(py::module& m);
@@ -77,8 +87,17 @@ PYBIND11_MODULE(satnogs_python, m)
     // Please do not delete
     /**************************************/
     // BINDING_FUNCTION_CALLS(
+
+    py::class_<gr::satnogs::decoder, std::shared_ptr<gr::satnogs::decoder>>(m, "decoder");
+    py::class_<gr::satnogs::encoder, std::shared_ptr<gr::satnogs::encoder>>(m, "encoder");
+    bind_amsat_duv_decoder(m);
+    bind_argos_ldr_decoder(m);
     bind_ax25_decoder(m);
     bind_ax25_encoder(m);
+    bind_ax100_decoder(m);
+    bind_ax100_encoder(m);
+    bind_ax100_mode5_encoder(m);
+    bind_ax100_mode6_encoder(m);
     bind_ber_calculator(m);
     bind_crc(m);
     bind_crc_async(m);
@@ -90,7 +109,8 @@ PYBIND11_MODULE(satnogs_python, m)
     bind_frame_decoder(m);
     bind_frame_encoder(m);
     bind_frame_file_sink(m);
-    //bind_ieee802_15_4_variant_decoder(m);
+    bind_ieee802_15_4_variant_decoder(m);
+    bind_ieee802_15_4_encoder(m);
     bind_iq_sink(m);
     bind_json_converter(m);
     bind_metadata_sink(m);

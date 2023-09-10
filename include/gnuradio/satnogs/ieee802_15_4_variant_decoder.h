@@ -75,7 +75,8 @@ public:
      *
      * @return shared pointer of the decoder
      */
-    static decoder::decoder_sptr make(const std::vector<uint8_t>& preamble,
+    using sptr = std::shared_ptr<ieee802_15_4_variant_decoder>;
+    static sptr make(const std::vector<uint8_t>& preamble,
                                       size_t preamble_threshold,
                                       const std::vector<uint8_t>& sync,
                                       size_t sync_threshold,

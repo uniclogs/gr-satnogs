@@ -47,7 +47,8 @@ public:
      *
      * @return a shared pointer of the decoder instance
      */
-    static decoder::decoder_sptr make(bool crc_check = true, size_t max_frame_len = 64);
+    using sptr = std::shared_ptr<argos_ldr_decoder>;
+    static sptr make(bool crc_check = true, size_t max_frame_len = 64);
 
     /**
     /**

@@ -37,7 +37,8 @@ namespace satnogs {
 class SATNOGS_API ax100_mode5 : public decoder
 {
 public:
-    static decoder_sptr make(const std::vector<uint8_t>& preamble,
+    using sptr = std::shared_ptr<ax100_mode5>;
+    static sptr make(const std::vector<uint8_t>& preamble,
                              size_t preamble_threshold,
                              const std::vector<uint8_t>& sync,
                              size_t sync_threshold,

@@ -22,7 +22,7 @@
 #include "config.h"
 #endif
 
-#include "ax100_mode6.h"
+#include "../include/gnuradio/satnogs/ax100_mode6.h"
 
 #include <gnuradio/io_signature.h>
 #include <gnuradio/satnogs/ax25.h>
@@ -33,11 +33,11 @@
 namespace gr {
 namespace satnogs {
 
-decoder::decoder_sptr ax100_mode6::make(crc::crc_t crc,
+ax100_mode6::sptr ax100_mode6::make(crc::crc_t crc,
                                         whitening::sptr descrambler,
                                         bool ax25_descramble)
 {
-    return decoder::decoder_sptr(new ax100_mode6(crc, descrambler, ax25_descramble));
+    return ax100_mode6::sptr(new ax100_mode6(crc, descrambler, ax25_descramble));
 }
 
 ax100_mode6::ax100_mode6(crc::crc_t crc,

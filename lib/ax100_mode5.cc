@@ -22,7 +22,7 @@
 #include "config.h"
 #endif
 
-#include "ax100_mode5.h"
+#include "../include/gnuradio/satnogs/ax100_mode5.h"
 
 #include <gnuradio/io_signature.h>
 #include <gnuradio/satnogs/golay24.h>
@@ -34,7 +34,7 @@
 namespace gr {
 namespace satnogs {
 
-decoder::decoder_sptr ax100_mode5::make(const std::vector<uint8_t>& preamble,
+ax100_mode5::sptr ax100_mode5::make(const std::vector<uint8_t>& preamble,
                                         size_t preamble_threshold,
                                         const std::vector<uint8_t>& sync,
                                         size_t sync_threshold,
@@ -42,7 +42,7 @@ decoder::decoder_sptr ax100_mode5::make(const std::vector<uint8_t>& preamble,
                                         whitening::sptr descrambler,
                                         bool enable_rs)
 {
-    return decoder::decoder_sptr(new ax100_mode5(
+    return ax100_mode5::sptr(new ax100_mode5(
         preamble, preamble_threshold, sync, sync_threshold, crc, descrambler, enable_rs));
 }
 

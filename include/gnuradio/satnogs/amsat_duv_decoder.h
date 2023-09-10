@@ -39,8 +39,8 @@ public:
     static const size_t amsat_fox_duv_frame_size;
 
     static const uint8_t amsat_fox_spacecraft_id[];
-
-    static decoder::decoder_sptr make(const std::string& control_symbol,
+    using sptr = std::shared_ptr<amsat_duv_decoder>;
+    static sptr make(const std::string& control_symbol,
                                       size_t max_frame_len = 96);
 
     amsat_duv_decoder(const std::string& control_symbol, size_t max_frame_len);

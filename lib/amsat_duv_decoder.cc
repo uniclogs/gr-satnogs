@@ -51,10 +51,10 @@ const uint8_t amsat_duv_decoder::amsat_fox_spacecraft_id[]{
  * @param max_frame_len the maximum frame length
  * @return a shared pointer to a amsat_duv_decoder object
  */
-decoder::decoder_sptr amsat_duv_decoder::make(const std::string& control_symbol,
+amsat_duv_decoder::sptr amsat_duv_decoder::make(const std::string& control_symbol,
                                               size_t max_frame_len)
 {
-    return decoder::decoder_sptr(new amsat_duv_decoder(control_symbol, max_frame_len));
+    return amsat_duv_decoder::sptr(new amsat_duv_decoder(control_symbol, max_frame_len));
 }
 
 /**

@@ -41,7 +41,8 @@ namespace satnogs {
 class SATNOGS_API cw_decoder : public decoder
 {
 public:
-    static decoder::decoder_sptr make(double samp_rate,
+    using sptr = std::shared_ptr<cw_decoder>;
+    static sptr make(double samp_rate,
                                       int fft_len,
                                       int overlapping,
                                       float wpm = 22.0,

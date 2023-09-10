@@ -32,9 +32,6 @@ void bind_ax25_decoder(py::module& m)
 {
 
     using ax25_decoder = ::gr::satnogs::ax25_decoder;
-    using decoder = ::gr::satnogs::decoder;
-    py::class_<decoder, std::shared_ptr<gr::satnogs::decoder>>(m, "decoder");
-
     py::class_<ax25_decoder, gr::satnogs::decoder, std::shared_ptr<ax25_decoder>>(
         m, "ax25_decoder", D(ax25_decoder))
 
