@@ -7,8 +7,8 @@ parameters:
   label: CRC
   dtype: raw
   default: 'satnogs.crc.CRC_NONE'
-  options: ['satnogs.crc.CRC_NONE', 'satnogs.crc.CRC16_CCITT', 'satnogs.crc.CRC16_AUG_CCITT', 'satnogs.crc.CRC16_CCITT_REVERSED', 'satnogs.crc.CRC16_AX25', 'satnogs.crc.CRC16_IBM', 'satnogs.crc.CRC32_C']
-  option_labels: ['None', 'CRC16_CCITT', 'CRC16_AUG_CCITT', 'CRC16_CCITT_REVERSED', 'CRC16_AX25', 'CRC16_IBM', 'CRC32_C']
+  options: ['satnogs.crc.CRC_NONE', 'satnogs.crc.crc16_ccitt', 'satnogs.crc.crc16_aug_ccitt', 'satnogs.crc.crc16_ccitt_reversed', 'satnogs.crc.crc16_ax25', 'satnogs.crc.crc16_ibm', 'satnogs.crc.crc32_c']
+  option_labels: ['None', 'crc16_ccitt', 'crc16_aug_ccitt', 'crc16_ccitt_reversed', 'crc16_ax25', 'crc16_ibm', 'crc32_c']
 
 - id: whitening
   label: Whitening

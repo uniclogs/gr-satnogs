@@ -24,32 +24,33 @@ include(GrPybind)
 # Python Bindings
 # ##############################################################################
 
-list(
-  APPEND
-  satnogs_python_files
-  ber_calculator_python.cc
-  crc_async_python.cc
-  crcpp_python.cc
-  cw_encoder_python.cc
-  doppler_correction_cc_python.cc
-  doppler_correction_python.cc
-  dummy_doppler_correction_python.cc
-  frame_decoder_python.cc
-  frame_encoder_python.cc
-  frame_file_sink_python.cc
-  iq_sink_python.cc
-  json_converter_python.cc
-  metadata_sink_python.cc
-  morse_debug_source_python.cc
-  multi_format_msg_sink_python.cc
-  noaa_apt_sink_python.cc
-  ogg_encoder_python.cc
-  ogg_source_python.cc
+list(APPEND satnogs_python_files
+        ber_calculator_python.cc
+        crc_python.cc
+        crc_async_python.cc
+	crcpp_python.cc
+        cw_encoder_python.cc
+        doppler_correction_cc_python.cc
+	doppler_correction.cc
+	dummy_doppler_correction_python.cc
+        frame_decoder_python.cc
+        frame_encoder_python.cc
+        frame_file_sink_python.cc
+        # ieee802_15_4_variant_decoder_python.cc
+        iq_sink_python.cc
+        json_converter_python.cc
+        metadata_sink_python.cc
+        morse_debug_source_python.cc
+        multi_format_msg_sink_python.cc
+        noaa_apt_sink_python.cc
+        ogg_encoder_python.cc
+        ogg_source_python.cc
   rigctl_doppler_correction_python.cc
-  sigmf_metadata_python.cc
-  sstv_pd120_sink_python.cc
-  waterfall_sink_python.cc
-  python_bindings.cc)
+        sigmf_metadata_python.cc
+        sstv_pd120_sink_python.cc
+        waterfall_sink_python.cc
+        whitening_python.cc
+        python_bindings.cc)
 
 gr_pybind_make_oot(satnogs ../../.. gr::satnogs "${satnogs_python_files}")
 

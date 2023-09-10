@@ -22,6 +22,7 @@ namespace py = pybind11;
 /**************************************/
 // BINDING_FUNCTION_PROTOTYPES(
 void bind_ber_calculator(py::module& m);
+void bind_crc(py::module& m);
 void bind_crc_async(py::module& m);
 void bind_crcpp(py::module& m);
 void bind_cw_encoder(py::module& m);
@@ -31,6 +32,7 @@ void bind_dummy_doppler_correction(py::module& m);
 void bind_frame_decoder(py::module& m);
 void bind_frame_encoder(py::module& m);
 void bind_frame_file_sink(py::module& m);
+//void bind_ieee802_15_4_variant_decoder(py::module& m);
 void bind_iq_sink(py::module& m);
 void bind_json_converter(py::module& m);
 void bind_metadata(py::module& m);
@@ -44,6 +46,7 @@ void bind_rigctl_doppler_correction(py::module& m);
 void bind_sigmf_metadata(py::module& m);
 void bind_sstv_pd120_sink(py::module& m);
 void bind_waterfall_sink(py::module& m);
+void bind_whitening(py::module& m);
 // ) END BINDING_FUNCTION_PROTOTYPES
 
 
@@ -73,6 +76,7 @@ PYBIND11_MODULE(satnogs_python, m)
     /**************************************/
     // BINDING_FUNCTION_CALLS(
     bind_ber_calculator(m);
+    bind_crc(m);
     bind_crc_async(m);
     bind_crcpp(m);
     bind_cw_encoder(m);
@@ -82,6 +86,7 @@ PYBIND11_MODULE(satnogs_python, m)
     bind_frame_decoder(m);
     bind_frame_encoder(m);
     bind_frame_file_sink(m);
+    //bind_ieee802_15_4_variant_decoder(m);
     bind_iq_sink(m);
     bind_json_converter(m);
     bind_metadata_sink(m);
@@ -94,5 +99,6 @@ PYBIND11_MODULE(satnogs_python, m)
     bind_sigmf_metadata(m);
     bind_sstv_pd120_sink(m);
     bind_waterfall_sink(m);
+    bind_whitening(m);
     // ) END BINDING_FUNCTION_CALLS
 }
