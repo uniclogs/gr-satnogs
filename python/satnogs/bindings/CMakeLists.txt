@@ -25,6 +25,8 @@ include(GrPybind)
 # ##############################################################################
 
 list(APPEND satnogs_python_files
+        ax25_encoder_python.cc
+        ax25_decoder_python.cc
         ber_calculator_python.cc
         crc_python.cc
         crc_async_python.cc

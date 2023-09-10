@@ -195,6 +195,19 @@ blocks:
     coordinate: [1512, 312.0]
     rotation: 0
     state: enabled
+- name: import_0
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import gnuradio.satnogs as satnogs
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [416, 16.0]
+    rotation: 0
+    state: enabled
 - name: network_socket_pdu_0
   id: network_socket_pdu
   parameters:
