@@ -6,14 +6,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
-########################################################################
+# ##############################################################################
 # Install public header files
-########################################################################
+# ##############################################################################
 add_subdirectory(libfec)
 add_subdirectory(code)
 
-install(FILES #cmake-format: sortable
-    ${PROJECT_SOURCE_DIR}/CRCpp/inc/CRC.h
+install(
+  FILES # cmake-format: sortable
+        ${PROJECT_SOURCE_DIR}/CRCpp/inc/CRC.h
         amsat_duv_decoder.h
         api.h
         argos_ldr_decoder.h
@@ -70,5 +71,4 @@ install(FILES #cmake-format: sortable
         utils.h
         waterfall_sink.h
         whitening.h
-   DESTINATION include/gnuradio/satnogs
-)
+  DESTINATION include/gnuradio/satnogs)
