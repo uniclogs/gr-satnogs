@@ -33,9 +33,8 @@
 namespace gr {
 namespace satnogs {
 
-ax100_mode6::sptr ax100_mode6::make(crc::crc_t crc,
-                                        whitening::sptr descrambler,
-                                        bool ax25_descramble)
+ax100_mode6::sptr
+ax100_mode6::make(crc::crc_t crc, whitening::sptr descrambler, bool ax25_descramble)
 {
     return ax100_mode6::sptr(new ax100_mode6(crc, descrambler, ax25_descramble));
 }

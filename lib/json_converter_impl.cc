@@ -24,8 +24,8 @@
 
 #include "json_converter_impl.h"
 #include <gnuradio/io_signature.h>
-#include <nlohmann/json.hpp>
 #include <gnuradio/satnogs/metadata.h>
+#include <nlohmann/json.hpp>
 
 
 namespace gr {

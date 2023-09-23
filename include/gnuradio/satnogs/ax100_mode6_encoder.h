@@ -39,11 +39,11 @@ class SATNOGS_API ax100_mode6_encoder : public encoder
 public:
     using sptr = std::shared_ptr<ax100_mode6_encoder>;
     static sptr make(size_t preamble_len,
-                                      size_t postamble_len,
-                                      whitening::sptr scrambler,
-                                      bool scramble,
-                                      bool nrzi,
-                                      crc::crc_t crc);
+                     size_t postamble_len,
+                     whitening::sptr scrambler,
+                     bool scramble,
+                     bool nrzi,
+                     crc::crc_t crc);
 
     ax100_mode6_encoder(size_t preamble_len,
                         size_t postamble_len,

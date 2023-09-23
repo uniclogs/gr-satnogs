@@ -22,10 +22,10 @@
 #include "config.h"
 #endif
 
-#include <fec.h>
 #include <gnuradio/satnogs/reed_muller.h>
 #include <gnuradio/satnogs/usp_encoder.h>
 #include <gnuradio/satnogs/utils.h>
+#include <fec.h>
 #include <bitset>
 
 namespace gr {

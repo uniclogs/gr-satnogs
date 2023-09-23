@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(crc.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(c7cba6ababc1b299c14f0dc6fdc58c6d)                     */
+/* BINDTOOL_HEADER_FILE_HASH(0169fb2efaa1d84ef3ce2b81a62ede9a)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>

@@ -77,15 +77,15 @@ public:
      */
     using sptr = std::shared_ptr<ieee802_15_4_variant_decoder>;
     static sptr make(const std::vector<uint8_t>& preamble,
-                                      size_t preamble_threshold,
-                                      const std::vector<uint8_t>& sync,
-                                      size_t sync_threshold,
-                                      crc::crc_t crc,
-                                      whitening::sptr descrambler,
-                                      bool var_len = true,
-                                      size_t max_len = 1024,
-                                      bool drop_invalid = true,
-                                      bool rs = false);
+                     size_t preamble_threshold,
+                     const std::vector<uint8_t>& sync,
+                     size_t sync_threshold,
+                     crc::crc_t crc,
+                     whitening::sptr descrambler,
+                     bool var_len = true,
+                     size_t max_len = 1024,
+                     bool drop_invalid = true,
+                     bool rs = false);
 
     ieee802_15_4_variant_decoder(const std::vector<uint8_t>& preamble,
                                  size_t preamble_threshold,

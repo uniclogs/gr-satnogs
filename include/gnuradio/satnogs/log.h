@@ -22,30 +22,28 @@
 #define LOG_H_
 
 
-#include <stdio.h>
-#include <errno.h>
-#include <string.h>
 #include <gnuradio/satnogs/config.h>
+#include <errno.h>
+#include <stdio.h>
+#include <string.h>
 #include <sys/syscall.h>
 
 
 #if ENABLE_DEBUG_MSG
-#define LOG_INFO(M, ...)              \
-    fprintf(stderr, "[INFO]: " M " \n", ##__VA_ARGS__)
+#define LOG_INFO(M, ...) fprintf(stderr, "[INFO]: " M " \n", ##__VA_ARGS__)
 
 #else
 #define LOG_INFO(M, ...)
 #endif
 
-#define LOG_ERROR(M, ...)               \
-  fprintf(stderr, "[ERROR] %s:%d: " M "\n", __FILE__, __LINE__, ##__VA_ARGS__)
+#define LOG_ERROR(M, ...) \
+    fprintf(stderr, "[ERROR] %s:%d: " M "\n", __FILE__, __LINE__, ##__VA_ARGS__)
 
-#define LOG_WARN(M, ...)                \
-  fprintf(stderr, "[WARNING] %s:%d: " M "\n", __FILE__, __LINE__, ##__VA_ARGS__)
+#define LOG_WARN(M, ...) \
+    fprintf(stderr, "[WARNING] %s:%d: " M "\n", __FILE__, __LINE__, ##__VA_ARGS__)
 
 #if ENABLE_DEBUG_MSG
-#define LOG_DEBUG(M, ...)               \
-  fprintf(stderr, "[DEBUG]: " M "\n", ##__VA_ARGS__)
+#define LOG_DEBUG(M, ...) fprintf(stderr, "[DEBUG]: " M "\n", ##__VA_ARGS__)
 #else
 #define LOG_DEBUG(M, ...)
 #endif

@@ -73,7 +73,8 @@ bool ccsds_rs_encoder::set_frame_size(unsigned int frame_size)
     if (frame_size > m_max_in_frame_len) {
         GR_LOG_INFO(d_logger,
                     fmt::format("tried to set frame to {}; max possible is {}",
-                        frame_size,m_max_in_frame_len));
+                                frame_size,
+                                m_max_in_frame_len));
         return false;
     }
     m_frame_len = frame_size;

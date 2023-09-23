@@ -24,11 +24,11 @@
 namespace py = pybind11;
 #include <gnuradio/satnogs/ax100_mode5.h>
 // pydoc.h is automatically generated in the build directory
-#include <ax100_mode5_pydoc.h>
 #include <gnuradio/satnogs/ax100_decoder.h>
+#include <ax100_mode5_pydoc.h>
 // pydoc.h is automatically generated in the build directory
-#include <ax100_decoder_pydoc.h>
 #include <gnuradio/satnogs/ax100_mode6.h>
+#include <ax100_decoder_pydoc.h>
 // pydoc.h is automatically generated in the build directory
 #include <ax100_mode6_pydoc.h>
 
@@ -41,55 +41,55 @@ void bind_ax100_decoder(py::module& m)
 
 
     py::class_<ax100_mode6, gr::satnogs::decoder, std::shared_ptr<ax100_mode6>>(
-            m, "ax100_mode6", D(ax100_mode6))
+        m, "ax100_mode6", D(ax100_mode6))
 
-            .def(py::init(&ax100_mode6::make),
-                 py::arg("crc"),
-                 py::arg("descrambler"),
-                 py::arg("ax25_descramble"),
-                 D(ax100_mode6, make))
-
-
-            .def("decode",
-                 &ax100_mode6::decode,
-                 py::arg("in"),
-                 py::arg("len"),
-                 D(ax100_mode6, decode))
+        .def(py::init(&ax100_mode6::make),
+             py::arg("crc"),
+             py::arg("descrambler"),
+             py::arg("ax25_descramble"),
+             D(ax100_mode6, make))
 
 
-            .def("reset", &ax100_mode6::reset, D(ax100_mode6, reset))
+        .def("decode",
+             &ax100_mode6::decode,
+             py::arg("in"),
+             py::arg("len"),
+             D(ax100_mode6, decode))
 
-            ;
+
+        .def("reset", &ax100_mode6::reset, D(ax100_mode6, reset))
+
+        ;
 
     py::class_<ax100_mode5, gr::satnogs::decoder, std::shared_ptr<ax100_mode5>>(
-            m, "ax100_mode5", D(ax100_mode5))
+        m, "ax100_mode5", D(ax100_mode5))
 
-            .def(py::init(&ax100_mode5::make),
-                 py::arg("preamble"),
-                 py::arg("preamble_threshold"),
-                 py::arg("sync"),
-                 py::arg("sync_threshold"),
-                 py::arg("crc"),
-                 py::arg("descrambler"),
-                 py::arg("enable_rs"),
-                 D(ax100_mode5, make))
-
-
-            .def("decode",
-                 &ax100_mode5::decode,
-                 py::arg("in"),
-                 py::arg("len"),
-                 D(ax100_mode5, decode))
+        .def(py::init(&ax100_mode5::make),
+             py::arg("preamble"),
+             py::arg("preamble_threshold"),
+             py::arg("sync"),
+             py::arg("sync_threshold"),
+             py::arg("crc"),
+             py::arg("descrambler"),
+             py::arg("enable_rs"),
+             D(ax100_mode5, make))
 
 
-            .def("reset", &ax100_mode5::reset, D(ax100_mode5, reset))
+        .def("decode",
+             &ax100_mode5::decode,
+             py::arg("in"),
+             py::arg("len"),
+             D(ax100_mode5, decode))
 
 
-            .def("input_multiple",
-                 &ax100_mode5::input_multiple,
-                 D(ax100_mode5, input_multiple))
+        .def("reset", &ax100_mode5::reset, D(ax100_mode5, reset))
 
-            ;
+
+        .def("input_multiple",
+             &ax100_mode5::input_multiple,
+             D(ax100_mode5, input_multiple))
+
+        ;
 
     py::class_<ax100_decoder, std::shared_ptr<ax100_decoder>>(
         m, "ax100_decoder", D(ax100_decoder))
@@ -117,6 +117,5 @@ void bind_ax100_decoder(py::module& m)
                     py::arg("crc"),
                     py::arg("descrambler"),
                     py::arg("ax25_descramble"),
-                    D(ax100_decoder, mode6_make))
-        ;
+                    D(ax100_decoder, mode6_make));
 }

@@ -43,14 +43,14 @@ class SATNOGS_API cw_decoder : public decoder
 public:
     using sptr = std::shared_ptr<cw_decoder>;
     static sptr make(double samp_rate,
-                                      int fft_len,
-                                      int overlapping,
-                                      float wpm = 22.0,
-                                      float snr = 10.0,
-                                      float confidence = 0.9,
-                                      size_t channels = 16,
-                                      size_t min_frame_size = 5,
-                                      size_t max_frame_size = 256);
+                     int fft_len,
+                     int overlapping,
+                     float wpm = 22.0,
+                     float snr = 10.0,
+                     float confidence = 0.9,
+                     size_t channels = 16,
+                     size_t min_frame_size = 5,
+                     size_t max_frame_size = 256);
 
     cw_decoder(double samp_rate,
                int fft_len,

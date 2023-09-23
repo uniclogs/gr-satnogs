@@ -40,24 +40,21 @@ namespace satnogs {
  * John Wiley & Sons, 2006.
  *
  */
-class SATNOGS_API golay24 {
+class SATNOGS_API golay24
+{
 public:
-  golay24();
-  ~golay24();
+    golay24();
+    ~golay24();
 
-  static const std::vector<uint32_t>          G_P;
-  static const std::vector<uint32_t>          G_I;
+    static const std::vector<uint32_t> G_P;
+    static const std::vector<uint32_t> G_I;
 
-  uint32_t
-  encode12(uint16_t in, bool lsb_parity = true);
+    uint32_t encode12(uint16_t in, bool lsb_parity = true);
 
-  bool
-  decode24(uint32_t *out, uint32_t in);
-
+    bool decode24(uint32_t* out, uint32_t in);
 };
 
 } // namespace satnogs
 } // namespace gr
 
 #endif /* INCLUDED_SATNOGS_GOLAY24_H */
-

@@ -29,11 +29,11 @@ namespace gr {
 namespace satnogs {
 
 ax100_mode6_encoder::sptr ax100_mode6_encoder::make(size_t preamble_len,
-                                                size_t postamble_len,
-                                                whitening::sptr scrambler,
-                                                bool scramble,
-                                                bool nrzi,
-                                                crc::crc_t crc)
+                                                    size_t postamble_len,
+                                                    whitening::sptr scrambler,
+                                                    bool scramble,
+                                                    bool nrzi,
+                                                    crc::crc_t crc)
 {
     return ax100_mode6_encoder::sptr(new ax100_mode6_encoder(
         preamble_len, postamble_len, scrambler, scramble, nrzi, crc));

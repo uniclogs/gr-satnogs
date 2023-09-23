@@ -28,27 +28,26 @@
 #include <gnuradio/satnogs/ax100_mode6_encoder.h>
 
 namespace gr {
-    namespace satnogs {
+namespace satnogs {
 
-        encoder::encoder_sptr
-        ax100_encoder::mode5_make(const std::vector<uint8_t> &preamble,
-                                  const std::vector<uint8_t> &sync,
-                                  crc::crc_t crc,
-                                  bool enable_rs)
-        {
-            return ax100_mode5_encoder::make(preamble, sync, crc, enable_rs);
-        }
+encoder::encoder_sptr ax100_encoder::mode5_make(const std::vector<uint8_t>& preamble,
+                                                const std::vector<uint8_t>& sync,
+                                                crc::crc_t crc,
+                                                bool enable_rs)
+{
+    return ax100_mode5_encoder::make(preamble, sync, crc, enable_rs);
+}
 
-        encoder::encoder_sptr
-        ax100_encoder::mode6_make(size_t preamble_len, size_t postamble_len,
-                                  whitening::sptr scrambler, bool scramble,
-                                  bool nrzi, crc::crc_t crc)
-        {
-            return ax100_mode6_encoder::make(preamble_len, postamble_len,
-                                             scrambler, scramble, nrzi, crc);
-        }
+encoder::encoder_sptr ax100_encoder::mode6_make(size_t preamble_len,
+                                                size_t postamble_len,
+                                                whitening::sptr scrambler,
+                                                bool scramble,
+                                                bool nrzi,
+                                                crc::crc_t crc)
+{
+    return ax100_mode6_encoder::make(
+        preamble_len, postamble_len, scrambler, scramble, nrzi, crc);
+}
 
-    } /* namespace satnogs */
+} /* namespace satnogs */
 } /* namespace gr */
-
-

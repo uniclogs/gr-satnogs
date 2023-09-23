@@ -54,8 +54,8 @@ bool egolay_encoder::set_frame_size(unsigned int frame_size)
             GR_LOG_WARN(
                 d_logger,
                 fmt::format("tried to set a packed frame length of {}. The encoder "
-                              "supports lengths that are multiple of 12 bits",
-                    frame_size));
+                            "supports lengths that are multiple of 12 bits",
+                            frame_size));
             return false;
         }
     } else {
@@ -63,8 +63,8 @@ bool egolay_encoder::set_frame_size(unsigned int frame_size)
             GR_LOG_WARN(
                 d_logger,
                 fmt::format("tried to set an upacked frame length of {}. The encoder "
-                              "supports lengths that are multiple of 12 bits",
-                    frame_size));
+                            "supports lengths that are multiple of 12 bits",
+                            frame_size));
             return false;
         }
     }

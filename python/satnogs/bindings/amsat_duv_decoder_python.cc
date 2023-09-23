@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(amsat_duv_decoder.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(d20b542a14e66bb680864d9bed6da79c)                     */
+/* BINDTOOL_HEADER_FILE_HASH(45b269b0b32a447edcac34a5091da311)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>

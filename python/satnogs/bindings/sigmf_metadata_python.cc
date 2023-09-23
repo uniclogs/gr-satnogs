@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(sigmf_metadata.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(480233009baf1e3f7f673ef52ee33595)                     */
+/* BINDTOOL_HEADER_FILE_HASH(5f413228e372855882bbba918ae96083)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -33,7 +33,8 @@ void bind_sigmf_metadata(py::module& m)
 
     using sigmf_metadata = ::gr::satnogs::sigmf_metadata;
 
-    py::class_<gr::satnogs::metadata, std::shared_ptr<gr::satnogs::metadata>>(m, "metadata");
+    py::class_<gr::satnogs::metadata, std::shared_ptr<gr::satnogs::metadata>>(m,
+                                                                              "metadata");
 
     py::class_<sigmf_metadata, gr::satnogs::metadata, std::shared_ptr<sigmf_metadata>>(
         m, "sigmf_metadata", D(sigmf_metadata))

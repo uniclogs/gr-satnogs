@@ -35,12 +35,12 @@ namespace gr {
 namespace satnogs {
 
 ax100_mode5::sptr ax100_mode5::make(const std::vector<uint8_t>& preamble,
-                                        size_t preamble_threshold,
-                                        const std::vector<uint8_t>& sync,
-                                        size_t sync_threshold,
-                                        crc::crc_t crc,
-                                        whitening::sptr descrambler,
-                                        bool enable_rs)
+                                    size_t preamble_threshold,
+                                    const std::vector<uint8_t>& sync,
+                                    size_t sync_threshold,
+                                    crc::crc_t crc,
+                                    whitening::sptr descrambler,
+                                    bool enable_rs)
 {
     return ax100_mode5::sptr(new ax100_mode5(
         preamble, preamble_threshold, sync, sync_threshold, crc, descrambler, enable_rs));

@@ -22,35 +22,36 @@
 #define INCLUDED_SATNOGS_AX100_ENCODER_H
 
 #include <gnuradio/satnogs/api.h>
-#include <gnuradio/satnogs/encoder.h>
 #include <gnuradio/satnogs/crc.h>
+#include <gnuradio/satnogs/encoder.h>
 #include <gnuradio/satnogs/whitening.h>
 
 #include <vector>
 
 namespace gr {
-    namespace satnogs {
+namespace satnogs {
 /*!
  * \brief AX.100 frame encoder definition
  * \ingroup satnogs
  *
  */
-        class SATNOGS_API ax100_encoder {
-                public:
-                static encoder::encoder_sptr
-                mode5_make(const std::vector<uint8_t> &preamble,
-                const std::vector<uint8_t> &sync,
-                crc::crc_t crc,
-                bool enable_rs);
+class SATNOGS_API ax100_encoder
+{
+public:
+    static encoder::encoder_sptr mode5_make(const std::vector<uint8_t>& preamble,
+                                            const std::vector<uint8_t>& sync,
+                                            crc::crc_t crc,
+                                            bool enable_rs);
 
-                static encoder::encoder_sptr
-                mode6_make(size_t preamble_len, size_t postamble_len,
-                whitening::sptr scrambler, bool scramble,
-                bool nrzi, crc::crc_t crc);
+    static encoder::encoder_sptr mode6_make(size_t preamble_len,
+                                            size_t postamble_len,
+                                            whitening::sptr scrambler,
+                                            bool scramble,
+                                            bool nrzi,
+                                            crc::crc_t crc);
+};
 
-        };
-
-    } // namespace satnogs
+} // namespace satnogs
 } // namespace gr
 
 #endif /* INCLUDED_SATNOGS_AX100_ENCODER_H */

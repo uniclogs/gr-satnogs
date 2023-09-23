@@ -27,12 +27,13 @@
 
 namespace gr {
 namespace satnogs {
-ieee802_15_4_encoder::sptr ieee802_15_4_encoder::make(uint8_t preamble,
-                                                 size_t preamble_len,
-                                                 const std::vector<uint8_t>& sync_word,
-                                                 crc::crc_t crc,
-                                                 whitening::sptr scrambler,
-                                                 bool var_len)
+ieee802_15_4_encoder::sptr
+ieee802_15_4_encoder::make(uint8_t preamble,
+                           size_t preamble_len,
+                           const std::vector<uint8_t>& sync_word,
+                           crc::crc_t crc,
+                           whitening::sptr scrambler,
+                           bool var_len)
 {
     return ieee802_15_4_encoder::sptr(new ieee802_15_4_encoder(
         preamble, preamble_len, sync_word, crc, scrambler, var_len));

@@ -20,9 +20,9 @@
 
 #ifndef INCLUDED_SATNOGS_CRC_H
 #define INCLUDED_SATNOGS_CRC_H
-#include <cstdint>
-#include <cstddef>
 #include <gnuradio/satnogs/api.h>
+#include <cstddef>
+#include <cstdint>
 
 namespace gr {
 namespace satnogs {
@@ -31,50 +31,43 @@ namespace satnogs {
  * CRC class providing a range of different CRC calculation static methods
  *
  */
-class SATNOGS_API crc {
+class SATNOGS_API crc
+{
 public:
-  typedef enum crc_type {
-    CRC_NONE = 0,
-    CRC16_CCITT,
-    CRC16_AUG_CCITT,
-    CRC16_CCITT_REVERSED,
-    CRC16_AX25,
-    CRC16_IBM,
-    CRC32_C,
-    CRC_METHODS_NUM
-  } crc_t;
+    typedef enum crc_type {
+        CRC_NONE = 0,
+        CRC16_CCITT,
+        CRC16_AUG_CCITT,
+        CRC16_CCITT_REVERSED,
+        CRC16_AX25,
+        CRC16_IBM,
+        CRC32_C,
+        CRC_METHODS_NUM
+    } crc_t;
 
-  static uint16_t
-  crc16_ccitt_reversed(const uint8_t *data, size_t len);
+    static uint16_t crc16_ccitt_reversed(const uint8_t* data, size_t len);
 
-  static uint16_t
-  crc16_ccitt(const uint8_t *data, size_t len);
+    static uint16_t crc16_ccitt(const uint8_t* data, size_t len);
 
-  static uint16_t
-  crc16_aug_ccitt(const uint8_t *data, size_t len);
+    static uint16_t crc16_aug_ccitt(const uint8_t* data, size_t len);
 
-  static uint16_t
-  crc16_ax25(const uint8_t *data, size_t len);
+    static uint16_t crc16_ax25(const uint8_t* data, size_t len);
 
-  static uint16_t
-  crc16_ibm(const uint8_t *data, size_t len);
+    static uint16_t crc16_ibm(const uint8_t* data, size_t len);
 
-  static uint32_t
-  crc32_c(const uint8_t *data, size_t len);
+    static uint32_t crc32_c(const uint8_t* data, size_t len);
 
-  static size_t
-  crc_size(crc_t t);
+    static size_t crc_size(crc_t t);
 
-  static size_t
-  append(crc_t t, uint8_t *out, const uint8_t *data, size_t len, bool nbo = true);
+    static size_t
+    append(crc_t t, uint8_t* out, const uint8_t* data, size_t len, bool nbo = true);
 
-  static bool
-  check(crc_t t, const uint8_t *data, size_t len, bool nbo = true);
+    static bool check(crc_t t, const uint8_t* data, size_t len, bool nbo = true);
 
 private:
-  static const uint16_t crc16_ccitt_table_reverse[256];
-  static const uint16_t crc16_ccitt_table[256];
-  static const uint32_t crc32_c_table[256];
+    static const uint16_t crc16_ccitt_table_reverse[256];
+    static const uint16_t crc16_ccitt_table[256];
+    static const uint32_t crc32_c_table[256];
 };
 
 } // namespace satnogs

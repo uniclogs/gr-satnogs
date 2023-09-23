@@ -54,14 +54,11 @@ class SATNOGS_API ax100_mode6 : public decoder
 {
 public:
     using sptr = std::shared_ptr<ax100_mode6>;
-    static sptr
-    make(crc::crc_t crc = crc::CRC32_C,
-         whitening::sptr descrambler = whitening::make_ccsds(),
-         bool ax25_descramble = true);
+    static sptr make(crc::crc_t crc = crc::CRC32_C,
+                     whitening::sptr descrambler = whitening::make_ccsds(),
+                     bool ax25_descramble = true);
 
-    ax100_mode6(crc::crc_t crc,
-                whitening::sptr descrambler,
-                bool ax25_descramble);
+    ax100_mode6(crc::crc_t crc, whitening::sptr descrambler, bool ax25_descramble);
 
     ~ax100_mode6();
 

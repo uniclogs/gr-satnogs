@@ -22,8 +22,8 @@
 #ifndef INCLUDED_SATNOGS_CW_ENCODER_H
 #define INCLUDED_SATNOGS_CW_ENCODER_H
 
-#include <gnuradio/sync_block.h>
 #include <gnuradio/satnogs/api.h>
+#include <gnuradio/sync_block.h>
 
 namespace gr {
 namespace satnogs {

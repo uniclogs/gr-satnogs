@@ -10,9 +10,9 @@
 #include <pybind11/pybind11.h>
 
 #define NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION
-#include <numpy/arrayobject.h>
 #include <gnuradio/satnogs/decoder.h>
 #include <gnuradio/satnogs/encoder.h>
+#include <numpy/arrayobject.h>
 
 namespace py = pybind11;
 

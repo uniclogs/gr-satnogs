@@ -45,16 +45,17 @@ ieee802_15_4_variant_decoder::make(const std::vector<uint8_t>& preamble,
                                    bool drop_invalid,
                                    bool rs)
 {
-    return ieee802_15_4_variant_decoder::sptr(new ieee802_15_4_variant_decoder(preamble,
-                                                                  preamble_threshold,
-                                                                  sync,
-                                                                  sync_threshold,
-                                                                  crc,
-                                                                  descrambler,
-                                                                  var_len,
-                                                                  max_len,
-                                                                  drop_invalid,
-                                                                  rs));
+    return ieee802_15_4_variant_decoder::sptr(
+        new ieee802_15_4_variant_decoder(preamble,
+                                         preamble_threshold,
+                                         sync,
+                                         sync_threshold,
+                                         crc,
+                                         descrambler,
+                                         var_len,
+                                         max_len,
+                                         drop_invalid,
+                                         rs));
 }
 
 ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(

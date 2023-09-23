@@ -21,8 +21,8 @@
 #ifndef INCLUDED_SATNOGS_ENCODER_H
 #define INCLUDED_SATNOGS_ENCODER_H
 
-#include <pmt/pmt.h>
 #include <gnuradio/satnogs/api.h>
+#include <pmt/pmt.h>
 #include <deque>
 
 namespace gr {

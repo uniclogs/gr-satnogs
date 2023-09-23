@@ -40,9 +40,9 @@ class SATNOGS_API ax100_mode5_encoder : public encoder
 public:
     using sptr = std::shared_ptr<ax100_mode5_encoder>;
     static sptr make(const std::vector<uint8_t>& preamble,
-                                      const std::vector<uint8_t>& sync,
-                                      crc::crc_t crc,
-                                      bool enable_rs);
+                     const std::vector<uint8_t>& sync,
+                     crc::crc_t crc,
+                     bool enable_rs);
 
     ax100_mode5_encoder(const std::vector<uint8_t>& preamble,
                         const std::vector<uint8_t>& sync,

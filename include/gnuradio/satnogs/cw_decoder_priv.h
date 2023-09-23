@@ -21,12 +21,12 @@
 #ifndef CW_DECODER_PRIV_H_
 #define CW_DECODER_PRIV_H_
 
-#include <pmt/pmt.h>
 #include <gnuradio/satnogs/api.h>
 #include <gnuradio/satnogs/decoder.h>
 #include <gnuradio/satnogs/morse.h>
 #include <gnuradio/satnogs/morse_tree.h>
 #include <gnuradio/satnogs/moving_sum.h>
+#include <pmt/pmt.h>
 #include <string>
 
 namespace gr {

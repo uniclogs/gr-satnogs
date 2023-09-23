@@ -21,10 +21,10 @@
 #ifndef INCLUDED_SATNOGS_CONV_ENCODER_H
 #define INCLUDED_SATNOGS_CONV_ENCODER_H
 
+#include <gnuradio/satnogs/api.h>
 #include <itpp/base/array.h>
 #include <itpp/comm/convcode.h>
 #include <itpp/comm/reedsolomon.h>
-#include <gnuradio/satnogs/api.h>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>

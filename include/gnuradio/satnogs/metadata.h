@@ -21,10 +21,10 @@
 #ifndef INCLUDE_SATNOGS_METADATA_H_
 #define INCLUDE_SATNOGS_METADATA_H_
 
-#include <nlohmann/json.hpp>
-#include <pmt/pmt.h>
 #include <gnuradio/satnogs/api.h>
 #include <gnuradio/satnogs/decoder.h>
+#include <nlohmann/json.hpp>
+#include <pmt/pmt.h>
 #include <cstdint>
 #include <string>
 

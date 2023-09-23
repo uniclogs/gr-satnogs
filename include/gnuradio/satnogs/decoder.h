@@ -21,8 +21,8 @@
 #ifndef INCLUDED_SATNOGS_DECODER_H
 #define INCLUDED_SATNOGS_DECODER_H
 
-#include <pmt/pmt.h>
 #include <gnuradio/satnogs/api.h>
+#include <pmt/pmt.h>
 #include <cstdint>
 #include <cstdlib>
 

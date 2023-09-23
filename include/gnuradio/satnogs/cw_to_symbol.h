@@ -21,8 +21,8 @@
 #ifndef INCLUDED_SATNOGS_CW_TO_SYMBOL_H
 #define INCLUDED_SATNOGS_CW_TO_SYMBOL_H
 
-#include <gnuradio/sync_block.h>
 #include <gnuradio/satnogs/api.h>
+#include <gnuradio/sync_block.h>
 
 #define MIN_WPM 5
 #define MAX_WPM 50

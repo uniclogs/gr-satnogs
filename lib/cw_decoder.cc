@@ -31,24 +31,24 @@ namespace gr {
 namespace satnogs {
 
 cw_decoder::sptr cw_decoder::make(double samp_rate,
-                                       int fft_len,
-                                       int overlapping,
-                                       float wpm,
-                                       float snr,
-                                       float confidence,
-                                       size_t channels,
-                                       size_t min_frame_size,
-                                       size_t max_frame_size)
+                                  int fft_len,
+                                  int overlapping,
+                                  float wpm,
+                                  float snr,
+                                  float confidence,
+                                  size_t channels,
+                                  size_t min_frame_size,
+                                  size_t max_frame_size)
 {
     return cw_decoder::sptr(new cw_decoder(samp_rate,
-                                                fft_len,
-                                                overlapping,
-                                                wpm,
-                                                snr,
-                                                confidence,
-                                                channels,
-                                                min_frame_size,
-                                                max_frame_size));
+                                           fft_len,
+                                           overlapping,
+                                           wpm,
+                                           snr,
+                                           confidence,
+                                           channels,
+                                           min_frame_size,
+                                           max_frame_size));
 }
 
 cw_decoder::cw_decoder(double samp_rate,
