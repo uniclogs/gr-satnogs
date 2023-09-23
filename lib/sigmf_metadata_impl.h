@@ -21,10 +21,10 @@
 #ifndef INCLUDE_SATNOGS_SIGMF_METADATA_IMPL_H
 #define INCLUDE_SATNOGS_SIGMF_METADATA_IMPL_H
 
+#include <gnuradio/satnogs/sigmf_metadata.h>
 #include <libsigmf/sigmf.h>
 #include <libsigmf/sigmf_antenna_generated.h>
 #include <libsigmf/sigmf_satnogs_generated.h>
-#include <gnuradio/satnogs/sigmf_metadata.h>
 
 
 namespace gr {
