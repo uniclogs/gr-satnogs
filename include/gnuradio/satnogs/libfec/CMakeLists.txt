@@ -22,5 +22,5 @@
 # Install public header files
 ########################################################################
 install(FILES
-    fec.h DESTINATION include/satnogs/libfec
+    fec.h DESTINATION include/gnuradio/satnogs/libfec
 )

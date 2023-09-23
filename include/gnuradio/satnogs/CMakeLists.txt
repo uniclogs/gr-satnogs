@@ -10,6 +10,7 @@
 # Install public header files
 ########################################################################
 add_subdirectory(libfec)
+add_subdirectory(code)
 
 install(FILES #cmake-format: sortable
     ${PROJECT_SOURCE_DIR}/CRCpp/inc/CRC.h
