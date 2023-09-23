@@ -16,3 +16,5 @@
 * Patrick Dohmen (dl4pd@darc.de)
 * Kostis Triantayllakis (ctriant@csd.uoc.gr)
 * Alexander Jenke
+* Bjoern Kerler (info@revskills.de)
+* Daniel Ekman (knegge@libre.space)
