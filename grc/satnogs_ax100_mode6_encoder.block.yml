@@ -13,7 +13,7 @@ parameters:
 - id: whitening
   label: Whitening
   dtype: raw
-  default: 'satnogs.whitening_make_ccsds()'
+  default: 'satnogs.whitening.make_ccsds()'
 
 - id: scrambling
   label: G3RUH Descrambling
@@ -39,10 +39,10 @@ parameters:
   dtype: int
   default: 16
 
-value: ${satnogs.ax100_encoder_mode6_make(preamble_len, postamble_len, whitening, scrambling, nrzi, crc)}
+value: ${satnogs.ax100_encoder.mode6_make(preamble_len, postamble_len, whitening, scrambling, nrzi, crc)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.ax100_encoder_mode6_make(${preamble_len}, ${postamble_len}, ${whitening}, ${scrambling}, ${nrzi}, ${crc})
+  var_make: self.${id} = ${id} = satnogs.ax100_encoder.mode6_make(${preamble_len}, ${postamble_len}, ${whitening}, ${scrambling}, ${nrzi}, ${crc})
 
 file_format: 1

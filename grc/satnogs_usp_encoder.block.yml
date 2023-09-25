@@ -21,12 +21,12 @@ parameters:
 - id: whitening
   label: Whitening
   dtype: raw
-  default: 'satnogs.whitening_make_ccsds()'
+  default: 'satnogs.whitening.make_ccsds()'
 
-value: ${satnogs.usp_encoder_make(preamble, sync_word, pls_code, whitening)}
+value: ${satnogs.usp_encoder(preamble, sync_word, pls_code, whitening)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.usp_encoder_make(${preamble}, ${sync_word}, ${pls_code}, ${whitening})
+  var_make: self.${id} = ${id} = satnogs.usp_encoder(${preamble}, ${sync_word}, ${pls_code}, ${whitening})
 
 file_format: 1

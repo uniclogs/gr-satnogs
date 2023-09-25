@@ -15,11 +15,11 @@ parameters:
   label: Maximum Frame Length
   dtype: int
   default: 64
-  
-value: ${satnogs.argos_ldr_decoder_make(crc_check, frame_len)}
+
+value: ${satnogs.argos_ldr_decoder(crc_check, frame_len)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.argos_ldr_decoder_make(${crc_check}, ${frame_len})
+  var_make: self.${id} = ${id} = satnogs.argos_ldr_decoder(${crc_check}, ${frame_len})
 
 file_format: 1

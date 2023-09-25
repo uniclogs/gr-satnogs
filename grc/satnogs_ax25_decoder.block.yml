@@ -50,6 +50,6 @@ value: ${satnogs.ax25_decoder(addr, ssid, promisc, descrambling, crc_check, fram
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.ax25_decoder(${addr}, ${ssid}, ${promisc}, ${descrambling}, ${crc_check}, ${frame_len}, ${error_correction})
+  make: satnogs.ax25_decoder(${addr}, ${ssid}, ${promisc}, ${descrambling}, ${crc_check}, ${frame_len}, ${error_correction})
 
 file_format: 1

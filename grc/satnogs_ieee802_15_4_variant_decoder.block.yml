@@ -29,7 +29,7 @@ parameters:
   label: Synchronization Word Threshold
   dtype: int
   default: 3
-  
+
 - id: frame_len
   label: (Maximum) Frame Length
   dtype: int
@@ -53,7 +53,7 @@ parameters:
   default: 'True'
   options: ['True', 'False']
   option_labels: ['True', 'False']
- 
+
 - id: rs
   label: Use RS(255,223)
   dtype: bool
@@ -62,10 +62,10 @@ parameters:
   option_labels: ['True', 'False']
 
 
-value: ${satnogs.ieee802_15_4_variant_decoder_make(preamble, preamble_thrsh, sync_word, sync_thrsh, crc, whitening, var_len, frame_len, drop_invalid, rs)}
+value: ${satnogs.ieee802_15_4_variant_decoder(preamble, preamble_thrsh, sync_word, sync_thrsh, crc, whitening, var_len, frame_len, drop_invalid, rs)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.ieee802_15_4_variant_decoder_make(${preamble}, ${preamble_thrsh}, ${sync_word}, ${sync_thrsh}, ${crc}, ${whitening}, ${var_len}, ${frame_len}, ${drop_invalid}, ${rs})
+  var_make: self.${id} = ${id} = satnogs.ieee802_15_4_variant_decoder(${preamble}, ${preamble_thrsh}, ${sync_word}, ${sync_thrsh}, ${crc}, ${whitening}, ${var_len}, ${frame_len}, ${drop_invalid}, ${rs})
 
 file_format: 1

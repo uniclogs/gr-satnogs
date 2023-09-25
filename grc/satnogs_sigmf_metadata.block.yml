@@ -7,10 +7,10 @@ parameters:
   label: Global Segment JSON
   dtype: raw
 
-value: ${satnogs.sigmf_metadata_make(global_segment_json)}
+value: ${satnogs.sigmf_metadata(global_segment_json)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.sigmf_metadata_make(${global_segment_json})
+  make: satnogs.sigmf_metadata(${global_segment_json})
 
 file_format: 1

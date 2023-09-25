@@ -13,10 +13,10 @@ parameters:
   dtype: int
   default: 96
 
-value: ${satnogs.amsat_duv_decoder_make(control_symbol, frame_len)}
+value: ${satnogs.amsat_duv_decoder(control_symbol, frame_len)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.amsat_duv_decoder_make(${control_symbol}, ${frame_len})
+  var_make: self.${id} = ${id} = satnogs.amsat_duv_decoder(${control_symbol}, ${frame_len})
 
 file_format: 1

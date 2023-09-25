@@ -29,10 +29,10 @@ parameters:
   option_labels: ['False', 'True']
   default: 'False'
 
-value: ${satnogs.whitening_make(mask, seed, order, msb, self_sync)}
+value: ${satnogs.whitening(mask, seed, order, msb, self_sync)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.whitening_make(${mask}, ${seed}, ${order}, ${msb}, ${self_sync})
+  var_make: self.${id} = ${id} = satnogs.whitening(${mask}, ${seed}, ${order}, ${msb}, ${self_sync})
 
 file_format: 1

@@ -12,7 +12,7 @@ parameters:
   label: Synchronization Word
   dtype: raw
   default: [0x31, 0xe5]
-  
+
 - id: crc
   label: CRC
   dtype: raw
@@ -27,10 +27,10 @@ parameters:
   options: ['True', 'False']
   option_labels: ['Enable', 'Disable']
 
-value: ${satnogs.ax100_encoder_mode5_make(preamble, sync_word, crc, rs)}
+value: ${satnogs.ax100_encoder.mode5_make(preamble, sync_word, crc, rs)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.ax100_encoder_mode5_make(${preamble}, ${sync_word}, ${crc}, ${rs})
+  var_make: self.${id} = ${id} = satnogs.ax100_encoder.mode5_make(${preamble}, ${sync_word}, ${crc}, ${rs})
 
 file_format: 1

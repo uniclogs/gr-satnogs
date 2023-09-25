@@ -52,6 +52,6 @@ value: ${satnogs.cw_decoder(samp_rate, fft_size, overlapping, wpm, snr, confiden
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  make: self.${id} = ${id} = satnogs.cw_decoder(${samp_rate}, ${fft_size}, ${overlapping}, ${wpm}, ${snr}, ${confidence}, ${channels}, ${min_frame_size}, ${max_frame_size})
+  make: satnogs.cw_decoder(${samp_rate}, ${fft_size}, ${overlapping}, ${wpm}, ${snr}, ${confidence}, ${channels}, ${min_frame_size}, ${max_frame_size})
 
 file_format: 1
