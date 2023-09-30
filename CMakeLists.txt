@@ -51,8 +51,8 @@ endif()
 # Make sure our local CMake Modules path comes first
 list(INSERT CMAKE_MODULE_PATH 0 ${PROJECT_SOURCE_DIR}/cmake/Modules)
 # Find gnuradio to get access to the cmake modules
-find_package(
-  Gnuradio "3.10" REQUIRED
+# cmake-format: off
+find_package(Gnuradio "3.10" REQUIRED
   COMPONENTS blocks
              fft
              analog
@@ -60,6 +60,7 @@ find_package(
              digital
              pmt
              fec)
+# cmake-format: on
 
 find_package(itpp REQUIRED)
 find_package(Volk REQUIRED)

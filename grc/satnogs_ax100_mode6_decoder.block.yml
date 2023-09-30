@@ -24,10 +24,10 @@ parameters:
   options: ['True', 'False']
   option_labels: ['Enable', 'Disable']
 
-value: ${satnogs.ax100_decoder.mode6_make(crc, whitening, descramble)}
+value: ${satnogs.ax100_decoder.mode6(crc, whitening, descramble)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.ax100_decoder.mode6_make(${crc}, ${whitening}, ${descramble})
+  var_make: self.${id} = ${id} = satnogs.ax100_decoder.mode6(${crc}, ${whitening}, ${descramble})
 
 file_format: 1

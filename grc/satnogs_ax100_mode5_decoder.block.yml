@@ -42,10 +42,10 @@ parameters:
   options: ['True', 'False']
   option_labels: ['Enable', 'Disable']
 
-value: ${satnogs.ax100_decoder.mode5_make(preamble, preamble_thrsh, sync_word, sync_thrsh, crc, whitening, rs)}
+value: ${satnogs.ax100_decoder.mode5(preamble, preamble_thrsh, sync_word, sync_thrsh, crc, whitening, rs)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.ax100_decoder.mode5_make(${preamble}, ${preamble_thrsh}, ${sync_word}, ${sync_thrsh}, ${crc}, ${whitening}, ${rs})
+  var_make: self.${id} = ${id} = satnogs.ax100_decoder.mode5(${preamble}, ${preamble_thrsh}, ${sync_word}, ${sync_thrsh}, ${crc}, ${whitening}, ${rs})
 
 file_format: 1
