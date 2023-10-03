@@ -3,7 +3,7 @@ Section: science
 Priority: optional
 Maintainer: SatNOGS project <dev@satnogs.org>
 Build-Depends: cmake,
-               debhelper (>= 9.0.0~),
+               debhelper-compat (= 13),
                dh-python,
                doxygen,
                git,
