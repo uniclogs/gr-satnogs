@@ -12,8 +12,9 @@ stages:
   - security
 
 include:
-  - template: Security/SAST.gitlab-ci.yml
-  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: 'Workflows/MergeRequest-Pipelines.gitlab-ci.yml'
+  - template: 'Security/SAST.gitlab-ci.yml'
+  - template: 'Security/Secret-Detection.gitlab-ci.yml'
   - project: 'librespacefoundation/templates/gitlab-ci'
     ref: 'main'
     file: '.gitlab-ci-obs-debian.yml'
