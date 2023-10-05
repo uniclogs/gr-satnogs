@@ -4,6 +4,7 @@ variables:
   GITLAB_CI_APT_REPOSITORY: 'deb http://download.opensuse.org/repositories/home:/librespace:/satnogs/Debian_11/ /'
   GITLAB_CI_APT_KEY_URL: 'https://download.opensuse.org/repositories/home:librespace:satnogs/Debian_11/Release.key'
   GITLAB_CI_OBS_PROJECT: 'home:librespace:satnogs'
+  GITLAB_CI_SIGN_OFF_EXCLUDE: '2981f0c59affb0277c0aa7a364cc5817f0071400'
 stages:
   - static
   - test
@@ -17,9 +18,16 @@ include:
   - template: 'Security/Secret-Detection.gitlab-ci.yml'
   - project: 'librespacefoundation/templates/gitlab-ci'
     ref: 'main'
+    file: '.gitlab-ci-sign-off.yml'
+  - project: 'librespacefoundation/templates/gitlab-ci'
+    ref: 'main'
     file: '.gitlab-ci-obs-debian.yml'
 
 # 'static' stage
+sign_off:
+  stage: static
+  needs: []
+
 style:
   image: ${GITLAB_CI_IMAGE_DEBIAN}
   stage: static
