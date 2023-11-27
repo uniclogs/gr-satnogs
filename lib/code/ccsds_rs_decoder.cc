@@ -74,10 +74,10 @@ void ccsds_rs_decoder::generic_work(void* inbuffer, void* outbuffer)
         s = (s + 1) % interleaving;
     }
 
-    for (auto i : buffers) {
+    for (auto& i : buffers) {
         int ret = decode_rs_8(i.data(), nullptr, 0);
         if (ret < 0) {
-            GR_LOG_DEBUG(d_logger, "droping RS block due to error symbols");
+            GR_LOG_DEBUG(d_logger, "dropping RS block due to error symbols");
             return;
         } else {
             GR_LOG_DEBUG(d_logger,

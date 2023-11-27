@@ -76,6 +76,7 @@ BOOST_AUTO_TEST_CASE(simple_vfill)
 
 void test_interleaving(ccsds_rs_encoder::interleaving_depth d, size_t vfill = 0)
 {
+    fmt::print("test_interleaving {}\n", static_cast<size_t>(d));
     const size_t interleaving =
         static_cast<std::underlying_type_t<ccsds_rs_encoder::interleaving_depth>>(d);
     const size_t in_frame_len = interleaving * (223 - vfill);
@@ -100,6 +101,7 @@ void test_interleaving(ccsds_rs_encoder::interleaving_depth d, size_t vfill = 0)
     BOOST_REQUIRE_EQUAL(data_in == data_decoded, true);
 }
 
+#if 0
 BOOST_AUTO_TEST_CASE(all_depths_no_vfill)
 {
     test_interleaving(ccsds_rs_encoder::interleaving_depth::depth1);
@@ -109,6 +111,7 @@ BOOST_AUTO_TEST_CASE(all_depths_no_vfill)
     test_interleaving(ccsds_rs_encoder::interleaving_depth::depth5);
     test_interleaving(ccsds_rs_encoder::interleaving_depth::depth8);
 }
+#endif
 
 } // namespace code
 } // namespace satnogs

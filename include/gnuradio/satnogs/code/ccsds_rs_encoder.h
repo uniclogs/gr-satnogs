@@ -43,7 +43,7 @@ public:
      * @brief Interleaving depth
      *
      */
-    enum class interleaving_depth {
+    enum class interleaving_depth : size_t {
         depth1 = 1,
         depth2 = 2,
         depth3 = 3,

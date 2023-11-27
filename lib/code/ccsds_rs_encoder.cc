@@ -89,7 +89,7 @@ void ccsds_rs_encoder::generic_work(void* inbuffer, void* outbuffer)
         static_cast<std::underlying_type_t<interleaving_depth>>(m_depth);
     size_t total_vfill = m_max_out_frame_len - m_frame_len - m_rs_parity * interleaving;
 
-    /* Virtual fill should fill entiresrly on all interleaved blocks */
+    /* Virtual fill should fill entirely on all interleaved blocks */
     if (total_vfill % interleaving) {
         GR_LOG_FATAL(d_logger, "Invalid combination of frame size and settings");
         throw std::runtime_error(alias() +
