@@ -29,6 +29,7 @@ list(
   satnogs_python_files
   ber_calculator_python.cc
   crc_async_python.cc
+  crcpp_python.cc
   cw_encoder_python.cc
   doppler_correction_cc_python.cc
   doppler_correction_python.cc
