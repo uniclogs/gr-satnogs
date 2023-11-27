@@ -26,6 +26,7 @@
 #include <gnuradio/io_signature.h>
 #include <gnuradio/satnogs/base64.h>
 #include <gnuradio/satnogs/metadata.h>
+#include <bitset>
 #include <ctime>
 #include <iomanip>
 #include <iostream>

@@ -27,6 +27,7 @@
 
 #include <gnuradio/satnogs/base64.h>
 #include <gnuradio/satnogs/metadata.h>
+#include <bitset>
 
 namespace gr {
 namespace satnogs {
