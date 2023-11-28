@@ -48,7 +48,7 @@ style:
     - find include/gnuradio/satnogs/ -iname *.h | xargs clang-format-13 --dry-run --style file --verbose --Werror -i
     - find lib/ -iname "*.h" -o -iname "*.cpp" -o -iname "*.cc" -o -path 'lib/libsigmf' -prune -type f -o -path 'lib/libfec' -prune -type f | xargs clang-format-13 --dry-run --style file --verbose --Werror -i
     - find python/satnogs/bindings/ -iname *.h -o -iname *.cpp -o -iname *.cc | xargs clang-format-13 --dry-run --style file --verbose --Werror -i
-    - find ./ -iname CMakeLists.txt | xargs cmake-format --check --enable-sort=true --autosort=true
+    - find ./ -iname CMakeLists.txt -o -path './CRCpp' -prune -type f | xargs cmake-format --check --enable-sort=true --autosort=true
 
 
 # 'test' stage
