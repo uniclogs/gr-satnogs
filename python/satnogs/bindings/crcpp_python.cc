@@ -29,32 +29,108 @@ namespace py = pybind11;
 
 #include <CRC.h>
 
+
+void bind_crc8(py::module& m)
+{
+    using crc = CRC::Parameters<crcpp_uint8, 8>;
+
+    py::class_<crc>(m, "crc8").def_static(
+        "custom",
+        [](crcpp_uint8 polynomial,
+           crcpp_uint8 init,
+           crcpp_uint8 final_XOR,
+           bool reflect_input,
+           bool reflect_output) {
+            crc params = { polynomial, init, final_XOR, reflect_input, reflect_output };
+            return params;
+        });
+}
+
+
 void bind_crc16(py::module& m)
 {
-
     using crc = CRC::Parameters<crcpp_uint16, 16>;
 
-
-    py::class_<crc>(m, "crc_params_16");
+    py::class_<crc>(m, "crc16")
+        .def_static("custom",
+                    [](crcpp_uint16 polynomial,
+                       crcpp_uint16 init,
+                       crcpp_uint16 final_XOR,
+                       bool reflect_input,
+                       bool reflect_output) {
+                        crc params = {
+                            polynomial, init, final_XOR, reflect_input, reflect_output
+                        };
+                        return params;
+                    });
 }
 
 void bind_crc32(py::module& m)
 {
-
     using crc = CRC::Parameters<crcpp_uint32, 32>;
 
-
-    py::class_<crc>(m, "crc_params_32");
+    py::class_<crc>(m, "crc32")
+        .def_static("custom",
+                    [](crcpp_uint32 polynomial,
+                       crcpp_uint32 init,
+                       crcpp_uint32 final_XOR,
+                       bool reflect_input,
+                       bool reflect_output) {
+                        crc params = {
+                            polynomial, init, final_XOR, reflect_input, reflect_output
+                        };
+                        return params;
+                    });
 }
 
 void bind_crcpp(py::module& m)
 {
-    bind_crc16(m);
-    bind_crc32(m);
-    py::class_<CRC>(m, "CRC")
+    using crc8 = CRC::Parameters<crcpp_uint8, 8>;
+    using crc16 = CRC::Parameters<crcpp_uint16, 16>;
+    using crc32 = CRC::Parameters<crcpp_uint32, 32>;
+
+    py::class_<crc8>(m, "crc8_t");
+    py::class_<crc16>(m, "crc16_t");
+    py::class_<crc32>(m, "crc32_t");
+
+    py::class_<CRC>(m, "crc")
         .def_static("CRC_16_CCITTFALSE", &CRC::CRC_16_CCITTFALSE)
         .def_static("CRC_16_X25", &CRC::CRC_16_X25)
+        .def_static("CRC_16_AX25", &CRC::CRC_16_X25)
         .def_static("CRC_16_XMODEM", &CRC::CRC_16_XMODEM)
         .def_static("CRC_16_CMS", &CRC::CRC_16_CMS)
-        .def_static("CRC_32_C", &CRC::CRC_32_C);
+        .def_static("CRC_32_C", &CRC::CRC_32_C)
+        .def_static("crc8",
+                    [](crcpp_uint8 polynomial,
+                       crcpp_uint8 init,
+                       crcpp_uint8 final_XOR,
+                       bool reflect_input,
+                       bool reflect_output) -> crc8 {
+                        crc8 params = {
+                            polynomial, init, final_XOR, reflect_input, reflect_output
+                        };
+                        return params;
+                    })
+        .def_static("crc16",
+                    [](crcpp_uint16 polynomial,
+                       crcpp_uint16 init,
+                       crcpp_uint16 final_XOR,
+                       bool reflect_input,
+                       bool reflect_output) -> crc16 {
+                        crc16 params = {
+                            polynomial, init, final_XOR, reflect_input, reflect_output
+                        };
+                        return params;
+                    })
+        .def_static("crc32",
+                    [](crcpp_uint32 polynomial,
+                       crcpp_uint32 init,
+                       crcpp_uint32 final_XOR,
+                       bool reflect_input,
+                       bool reflect_output) -> crc32 {
+                        crc32 params = {
+                            polynomial, init, final_XOR, reflect_input, reflect_output
+                        };
+                        return params;
+                    });
 }

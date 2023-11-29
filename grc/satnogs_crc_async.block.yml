@@ -2,33 +2,47 @@ id: satnogs_crc_async
 label: CRC Async
 
 parameters:
-  - id: crc
+  - id: type
     label: CRC
-    dtype: raw
-    default: satnogs.CRC.CRC_32_C()
+    dtype: enum
+    default: satnogs.crc.CRC_32_C()
     options:
       [
-        satnogs.CRC.CRC_16_CCITTFALSE(),
-        satnogs.CRC.CRC_16_X25(),
-        satnogs.CRC.CRC_16_XMODEM(),
-        satnogs.CRC.CRC_16_CMS(),
-        satnogs.CRC.CRC_32_C(),
+        CRC_16_CCITTFALSE,
+        CRC_16_X25,
+        CRC_16_AX25,
+        CRC_16_XMODEM,
+        CRC_16_CMS,
+        CRC_32_C,
+        custom,
       ]
     option_labels:
-      [CRC_16_CCITTFALSE, CRC_16_X25, CRC_16_XMODEM, CRC_16_CMS, CRC_32_C]
+      [
+        CRC_16_CCITTFALSE,
+        CRC_16_X25,
+        CRC_16_AX25,
+        CRC_16_XMODEM,
+        CRC_16_CMS,
+        CRC_32_C,
+        Custom,
+      ]
+
+  - id: custom_crc
+    label: Custom CRC definition
+    dtype: raw
+    default: 'satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)'
+    hide: ${ ( 'none' if str(type) == "custom" else 'all') }
 
   - id: check
     label: Operation
-    dtype: bool
-    default: False
-    options: [False, True]
+    dtype: enum
+    options: ['False', 'True']
     option_labels: [Append, Check]
 
   - id: nbo
     label: Endianess
-    dtype: bool
-    default: True
-    options: [False, True]
+    dtype: enum
+    options: ['False', 'True']
     option_labels: [Little, Big]
 
 inputs:
@@ -41,6 +55,11 @@ outputs:
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  make: satnogs.crc_async(${crc}, ${check}, ${nbo})
+  make: |-
+      % if str(type) == "custom":
+      satnogs.crc_async(${custom_crc}, ${check}, ${nbo})
+      % else:
+      satnogs.crc_async(satnogs.crc.${type}(), ${check}, ${nbo})
+      % endif
 
 file_format: 1

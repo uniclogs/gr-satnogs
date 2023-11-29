@@ -36,6 +36,13 @@ crc_async::make(const CRC::Parameters<CRCType, CRCWidth>& crc, bool check, bool 
 }
 
 /* Specialization is needed for the pybind11 and should be done for every type of CRC  */
+template <>
+crc_async::sptr
+crc_async::make(const CRC::Parameters<crcpp_uint8, 8>& crc, bool check, bool nbo)
+{
+    return gnuradio::make_block_sptr<crc_async_impl>(crc, check, nbo);
+}
+
 
 template <>
 crc_async::sptr
