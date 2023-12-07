@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2020-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,19 +16,21 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
 
-#include "../include/gnuradio/satnogs/ax100_mode6.h"
-
-#include <gnuradio/io_signature.h>
+#include <gnuradio/satnogs/ax100_mode6.h>
 #include <gnuradio/satnogs/ax25.h>
 #include <gnuradio/satnogs/libfec/fec.h>
+#include <gnuradio/satnogs/log.h>
 #include <gnuradio/satnogs/metadata.h>
 #include <gnuradio/satnogs/utils.h>
+
 
 namespace gr {
 namespace satnogs {

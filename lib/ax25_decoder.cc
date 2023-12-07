@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2019, 2020 Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2019-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,7 +16,10 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
+
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -25,6 +28,7 @@
 #include <gnuradio/io_signature.h>
 #include <gnuradio/satnogs/ax25.h>
 #include <gnuradio/satnogs/ax25_decoder.h>
+#include <gnuradio/satnogs/log.h>
 #include <gnuradio/satnogs/metadata.h>
 
 namespace gr {
@@ -49,7 +53,7 @@ ax25_decoder::ax25_decoder(const std::string& addr,
                            bool crc_check,
                            size_t max_frame_len,
                            bool error_correction)
-    : decoder("ax25", "1.2", sizeof(uint8_t), 2 * max_frame_len * 8),
+    : decoder("ax25", "1.3", sizeof(uint8_t), 2 * max_frame_len * 8),
       d_promisc(promisc),
       d_descramble(descramble),
       d_crc_check(crc_check),
@@ -359,19 +363,7 @@ inline void ax25_decoder::decode_1b(uint8_t in)
 
 bool ax25_decoder::is_frame_valid()
 {
-    uint16_t fcs;
-    uint16_t recv_fcs = 0x0;
-
-    /* Check if the frame is correct using the FCS field */
-    fcs = ax25::crc(d_frame_buffer, d_received_bytes - sizeof(uint16_t));
-    recv_fcs = (((uint16_t)d_frame_buffer[d_received_bytes - 1]) << 8) |
-               d_frame_buffer[d_received_bytes - 2];
-    LOG_DEBUG("CRC Received: 0x%02x", recv_fcs);
-    LOG_DEBUG("CRC Calculated: 0x%02x", fcs);
-    if (fcs == recv_fcs) {
-        return true;
-    }
-    return false;
+    return ax25::crc_valid(d_frame_buffer, d_received_bytes);
 }
 
 bool ax25_decoder::error_correction()

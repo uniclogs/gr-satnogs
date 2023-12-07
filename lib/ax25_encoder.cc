@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2020-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,6 +16,8 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
 
 #include <gnuradio/satnogs/ax25.h>
@@ -255,10 +257,13 @@ size_t ax25_encoder::insert_address(uint8_t* out)
     for (; i < ax25::callsign_max_len; i++) {
         *out++ = ' ' << 1;
     }
-    /* Apply SSID, reserved and C bit. As this is the last address field
+
+    /*
+     * Apply SSID, reserved and C bit. As this is the last address field
      * the trailing bit is set to 1.
-     * /
-     /* FIXME: C bit is set to 0 implicitly */
+     *
+     * FIXME: C bit is set to 0 implicitly
+     */
     *out++ = ((0b1111 & d_src_ssid) << 1) | 0b01100001;
     return ax25::min_addr_len;
 }

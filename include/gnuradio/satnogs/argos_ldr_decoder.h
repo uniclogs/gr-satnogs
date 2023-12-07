@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2020-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,7 +16,10 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
+
 
 #ifndef INCLUDED_SATNOGS_ARGOS_LDR_DECODER_H
 #define INCLUDED_SATNOGS_ARGOS_LDR_DECODER_H
@@ -50,7 +53,6 @@ public:
     using sptr = std::shared_ptr<argos_ldr_decoder>;
     static sptr make(bool crc_check = true, size_t max_frame_len = 64);
 
-    /**
     /**
      * The decoder take as input a quadrature demodulated bit stream.
      * Each byte should contains only one bit of information at the LSB.

@@ -19,6 +19,7 @@
  */
 
 #include "ber_calculator_impl.h"
+#include <gnuradio/satnogs/metadata.h>
 #include <CRC.h>
 #include <cstring>
 #include <random>
@@ -114,8 +115,13 @@ void ber_calculator_impl::create_pdu(pmt::pmt_t msg)
  */
 void ber_calculator_impl::received_pdu(pmt::pmt_t msg)
 {
-    pmt::pmt_t meta(pmt::car(msg));
-    pmt::pmt_t bytes(pmt::cdr(msg));
+    /* Check if the message contains the legacy or the gr-satnogs format */
+    pmt::pmt_t bytes;
+    if (pmt::is_dict(msg)) {
+        bytes = pmt::dict_ref(msg, pmt::mp(metadata::value(metadata::PDU)), pmt::PMT_NIL);
+    } else {
+        bytes = pmt::cdr(msg);
+    }
 
     size_t pkt_len(0);
     const uint8_t* bytes_in = pmt::u8vector_elements(bytes, pkt_len);

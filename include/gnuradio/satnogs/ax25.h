@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2016,2018 Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2016-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,16 +16,18 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
+
 
 #ifndef INCLUDE_SATNOGS_AX25_H_
 #define INCLUDE_SATNOGS_AX25_H_
 
 #include <gnuradio/satnogs/crc.h>
-#include <gnuradio/satnogs/log.h>
-#include <limits.h>
-#include <stdint.h>
-#include <string>
+#include <CRC.h>
+#include <cstddef>
+#include <cstdint>
 
 namespace gr {
 
@@ -34,27 +36,36 @@ namespace satnogs {
 class ax25
 {
 public:
-    static const size_t min_addr_len = 14;
-    static const size_t max_addr_len = (2 * 7 + 8 * 7);
-    static const size_t max_ctrl_len = 2;
-    static const size_t pid_len = 1;
-    static const size_t max_header_len = (max_addr_len + max_ctrl_len + pid_len);
-    static const uint8_t sync_flag = 0x7e;
-    static const size_t callsign_max_len = 6;
+    static constexpr size_t min_addr_len = 14;
+    static constexpr size_t max_addr_len = (2 * 7 + 8 * 7);
+    static constexpr size_t max_ctrl_len = 2;
+    static constexpr size_t pid_len = 1;
+    static constexpr size_t max_header_len = (max_addr_len + max_ctrl_len + pid_len);
+    static constexpr uint8_t sync_flag = 0x7e;
+    static constexpr size_t callsign_max_len = 6;
 
     /**
      * AX.25 Frame types
      */
-    typedef enum {
+    enum class frame_type {
         I_FRAME, //!< Information frame
         S_FRAME, //!< Supervisory frame
         U_FRAME, //!< Unnumbered frame
         UI_FRAME //!< Unnumbered information frame
-    } frame_type_t;
+    };
 
     static uint16_t crc(const uint8_t* buffer, size_t len)
     {
-        return crc::crc16_ax25(buffer, len);
+        const auto& crc = CRC::CRC_16_X25();
+        return CRC::Calculate(buffer, len, crc);
+    }
+
+    static bool crc_valid(const uint8_t* buffer, size_t len)
+    {
+        const auto& crc = CRC::CRC_16_X25();
+        auto fcs = CRC::Calculate(buffer, len - sizeof(uint16_t), crc);
+        uint16_t recv_fcs = (((uint16_t)buffer[len - 1]) << 8) | buffer[len - 2];
+        return recv_fcs == fcs;
     }
 };
 
