@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2020-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,7 +16,10 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
+
 
 #ifndef INCLUDED_SATNOGS_IEEE802_15_4_ENCODER_H
 #define INCLUDED_SATNOGS_IEEE802_15_4_ENCODER_H
@@ -39,14 +42,14 @@ public:
     static sptr make(uint8_t preamble,
                      size_t preamble_len,
                      const std::vector<uint8_t>& sync_word,
-                     crc::crc_t crc,
+                     crc::type crc,
                      whitening::sptr scrambler,
                      bool var_len = true);
 
     ieee802_15_4_encoder(uint8_t preamble,
                          size_t preamble_len,
                          const std::vector<uint8_t>& sync_word,
-                         crc::crc_t crc,
+                         crc::type crc,
                          whitening::sptr scrambler,
                          bool var_len);
     ~ieee802_15_4_encoder();
@@ -56,7 +59,7 @@ public:
 private:
     const size_t d_max_frame_len;
     const size_t d_preamle_len;
-    const crc::crc_t d_crc;
+    const crc::type d_crc;
     whitening::sptr d_scrambler;
     const bool d_var_len;
     uint8_t* d_buffer;

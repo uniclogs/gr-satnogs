@@ -3,44 +3,76 @@ label: IEEE 802.15.4 Encoder Definition
 flags: [show_id]
 
 parameters:
-- id: var_len
-  label: Variable Length
-  dtype: bool
-  default: 'True'
-  options: ['True', 'False']
-  option_labels: ['Enable', 'Disable']
+  - id: var_len
+    label: Variable Length
+    dtype: bool
+    default: "True"
+    options: ["True", "False"]
+    option_labels: ["Enable", "Disable"]
 
-- id: preamble
-  label: Preamble
-  dtype: int
-  default: '0x55'
+  - id: preamble
+    label: Preamble
+    dtype: int
+    default: "0x55"
 
-- id: preamble_len
-  label: Preamble Length
-  dtype: int
-  default: 4
+  - id: preamble_len
+    label: Preamble Length
+    dtype: int
+    default: 4
 
-- id: sync_word
-  label: Synchronization Word
-  dtype: raw
-  default: [0x31, 0xe5]
+  - id: sync_word
+    label: Synchronization Word
+    dtype: raw
+    default: [0x31, 0xe5]
 
-- id: crc
-  label: CRC
-  dtype: raw
-  default: 'satnogs.crc.CRC_NONE'
-  options: ['satnogs.crc.CRC_NONE', 'satnogs.crc.crc16_ccitt', 'satnogs.crc.crc16_aug_ccitt', 'satnogs.crc.crc16_ccitt_reversed', 'satnogs.crc.crc16_ax25', 'satnogs.crc.crc16_ibm', 'satnogs.crc.crc32_c']
-  option_labels: ['None', 'crc16_ccitt', 'crc16_aug_ccitt', 'crc16_ccitt_reversed', 'crc16_ax25', 'crc16_ibm', 'crc32_c']
+  - id: type
+    label: CRC
+    dtype: enum
+    default: CRC32_C
+    options:
+      [
+        CRC16_AUG_CCITT,
+        CRC16_AUG_CCITT_XOR,
+        CRC16_CMS,
+        CRC16_HDLC,
+        CRC16_KERMIT,
+        CRC16_XMODEM,
+        CRC32_C,
+        custom,
+      ]
+    option_labels:
+      [
+        CRC16_AUG_CCITT,
+        CRC16_AUG_CCITT_XOR,
+        CRC16_CMS,
+        CRC16_HDLC,
+        CRC16_KERMIT,
+        CRC16_XMODEM,
+        CRC32_C,
+        Custom,
+      ]
 
-- id: whitening
-  label: Whitening
-  dtype: raw
-  default: 'satnogs.whitening_sptr(None)'
+  - id: custom_crc
+    label: Custom CRC definition
+    dtype: raw
+    default: "satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)"
+    hide: ${ ( 'none' if str(type) == "custom" else 'all') }
 
-value: ${satnogs.ieee802_15_4_encoder(preamble, preamble_len, sync_word, crc, whitening, var_len)}
+  - id: whitening
+    label: Whitening
+    dtype: raw
+    default: "satnogs.whitening_sptr(None)"
+
+# Happy hacky times again...
+value: ${ str(id) }
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, ${crc}, ${whitening}, ${var_len})
+  var_make: |-
+    % if str(type) == "custom":
+    self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, ${custom_crc}, ${whitening}, ${var_len})
+    % else:
+    self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, satnogs.crc.${type}, ${whitening}, ${var_len})
+    % endif
 
 file_format: 1

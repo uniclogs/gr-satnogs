@@ -28,6 +28,12 @@
 namespace gr {
 namespace satnogs {
 
+
+crc_async::sptr crc_async::make(crc::type crc, bool check, bool nbo)
+{
+    return gnuradio::make_block_sptr<crc_async_impl>(crc, check, nbo);
+}
+
 template <typename CRCType, crcpp_uint16 CRCWidth>
 crc_async::sptr
 crc_async::make(const CRC::Parameters<CRCType, CRCWidth>& crc, bool check, bool nbo)
@@ -72,7 +78,25 @@ crc_async_impl::crc_async_impl(const CRC::Parameters<CRCType, CRCWidth>& crc,
     this->message_port_register_in(pmt::mp("in"));
     this->message_port_register_out(pmt::mp("out"));
 
-    static_assert(CRCWidth % 8 == 0);
+    if (check) {
+        this->set_msg_handler(pmt::mp("in"),
+                              [this, crc](pmt::pmt_t msg) { this->check(crc, msg); });
+    } else {
+        this->set_msg_handler(pmt::mp("in"),
+                              [this, crc](pmt::pmt_t msg) { this->append(crc, msg); });
+    }
+}
+
+/*
+ * The private constructor
+ */
+crc_async_impl::crc_async_impl(crc::type crc, bool check, bool nbo)
+    : gr::block(
+          "crc_async", gr::io_signature::make(0, 0, 0), gr::io_signature::make(0, 0, 0)),
+      m_nbo(nbo)
+{
+    this->message_port_register_in(pmt::mp("in"));
+    this->message_port_register_out(pmt::mp("out"));
 
     if (check) {
         this->set_msg_handler(pmt::mp("in"),
@@ -105,23 +129,13 @@ void crc_async_impl::append(const CRC::Parameters<CRCType, CRCWidth>& crc, pmt::
 
     size_t pkt_len(0);
     const uint8_t* bytes_in = pmt::u8vector_elements(bytes, pkt_len);
-    std::vector<uint8_t> bytes_out(CRCWidth / 8 + pkt_len);
-
+    std::vector<uint8_t> bytes_out(crc::size(crc) + pkt_len);
 
     std::copy(bytes_in, bytes_in + pkt_len, bytes_out.begin());
-
-    CRCType c = CRC::Calculate(bytes_in, pkt_len, crc);
-    for (size_t i = 0; i < CRCWidth / 8; i++) {
-        if (m_nbo) {
-            bytes_out[pkt_len + i] = c >> ((CRCWidth - 8) - (i * 8));
-        } else {
-            bytes_out[pkt_len + i] = c;
-            c = c >> 8;
-        }
-    }
+    pkt_len += crc::append(crc, bytes_out.data() + pkt_len, bytes_in, pkt_len, m_nbo);
 
     pmt::pmt_t output = pmt::init_u8vector(
-        pkt_len + CRCWidth / 8,
+        pkt_len,
         bytes_out.data()); // this copies the values from bytes_out into the u8vector
     pmt::pmt_t msg_pair = pmt::cons(meta, output);
 
@@ -137,26 +151,53 @@ void crc_async_impl::check(const CRC::Parameters<CRCType, CRCWidth>& crc, pmt::p
 
     size_t pkt_len(0);
     const uint8_t* bytes_in = pmt::u8vector_elements(bytes, pkt_len);
-
-    CRCType c_calc = CRC::Calculate(bytes_in, pkt_len - CRCWidth / 8, crc);
-    CRCType c_recv = 0;
-
-    for (size_t i = 0; i < CRCWidth / 8; i++) {
-        if (m_nbo) {
-            c_recv |= bytes_in[pkt_len - CRCWidth / 8 + i] << ((CRCWidth - 8) - (i * 8));
-            ;
-        } else {
-            c_recv |= bytes_in[pkt_len - CRCWidth / 8 + i] << (i * 8);
-        }
-    }
-
-    if (c_calc != c_recv) {
-        GR_LOG_DEBUG(this->d_logger,
-                     fmt::format("expected CRC {}, got {}", c_recv, c_calc));
+    bool ok = crc::check(crc, bytes_in, pkt_len, m_nbo);
+    if (!ok) {
+        GR_LOG_DEBUG(this->d_logger, fmt::format("Wrong CRC"));
         return;
     }
 
-    pmt::pmt_t output = pmt::init_u8vector(pkt_len - CRCWidth / 8, bytes_in);
+    pmt::pmt_t output = pmt::init_u8vector(pkt_len - crc::size(crc), bytes_in);
+    pmt::pmt_t msg_pair = pmt::cons(meta, output);
+    this->message_port_pub(pmt::mp("out"), msg_pair);
+}
+
+void crc_async_impl::append(crc::type crc, pmt::pmt_t msg)
+{
+    // extract input pdu
+    pmt::pmt_t meta(pmt::car(msg));
+    pmt::pmt_t bytes(pmt::cdr(msg));
+
+    size_t pkt_len(0);
+    const uint8_t* bytes_in = pmt::u8vector_elements(bytes, pkt_len);
+    std::vector<uint8_t> bytes_out(crc::size(crc) + pkt_len);
+
+    std::copy(bytes_in, bytes_in + pkt_len, bytes_out.begin());
+    pkt_len += crc::append(crc, bytes_out.data() + pkt_len, bytes_in, pkt_len, m_nbo);
+
+    pmt::pmt_t output = pmt::init_u8vector(
+        pkt_len,
+        bytes_out.data()); // this copies the values from bytes_out into the u8vector
+    pmt::pmt_t msg_pair = pmt::cons(meta, output);
+
+    this->message_port_pub(pmt::mp("out"), msg_pair);
+}
+
+void crc_async_impl::check(crc::type crc, pmt::pmt_t msg)
+{
+    // extract input pdu
+    pmt::pmt_t meta(pmt::car(msg));
+    pmt::pmt_t bytes(pmt::cdr(msg));
+
+    size_t pkt_len(0);
+    const uint8_t* bytes_in = pmt::u8vector_elements(bytes, pkt_len);
+    bool ok = crc::check(crc, bytes_in, pkt_len, m_nbo);
+    if (!ok) {
+        GR_LOG_DEBUG(this->d_logger, fmt::format("Wrong CRC"));
+        return;
+    }
+
+    pmt::pmt_t output = pmt::init_u8vector(pkt_len - crc::size(crc), bytes_in);
     pmt::pmt_t msg_pair = pmt::cons(meta, output);
     this->message_port_pub(pmt::mp("out"), msg_pair);
 }

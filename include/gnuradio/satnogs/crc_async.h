@@ -24,11 +24,7 @@
 
 #include <gnuradio/block.h>
 #include <gnuradio/satnogs/api.h>
-
-#define CRCPP_INCLUDE_ESOTERIC_CRC_DEFINITIONS 1
-#define CRCPP_USE_CPP11 1
-
-#include <CRC.h>
+#include <gnuradio/satnogs/crc.h>
 
 namespace gr {
 namespace satnogs {
@@ -62,6 +58,18 @@ public:
     static sptr make(const CRC::Parameters<CRCType, CRCWidth>& crc,
                      bool check = false,
                      bool nbo = true);
+
+    /**
+     * @brief Creates a CRC check/append block
+     *
+     * @param crc the CRC type
+     * @param check true if the block should check for the CRC, false if the block should
+     * append the CRC
+     * @param nbo true if the CRC should be appended in Network Byte Order (big endian),
+     * false for little endian
+     * @return sptr a shared pointer to the block instance
+     */
+    static sptr make(crc::type crc, bool check = false, bool nbo = true);
 };
 
 

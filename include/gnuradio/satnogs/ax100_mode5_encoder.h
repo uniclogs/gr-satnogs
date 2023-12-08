@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2021, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2021-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,6 +16,8 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
 
 #ifndef INCLUDED_SATNOGS_AX100_MODE5_ENCODER_H
@@ -25,7 +27,6 @@
 #include <gnuradio/satnogs/crc.h>
 #include <gnuradio/satnogs/encoder.h>
 #include <gnuradio/satnogs/shift_reg.h>
-
 #include <vector>
 
 namespace gr {
@@ -41,28 +42,22 @@ public:
     using sptr = std::shared_ptr<ax100_mode5_encoder>;
     static sptr make(const std::vector<uint8_t>& preamble,
                      const std::vector<uint8_t>& sync,
-                     crc::crc_t crc,
+                     crc::type crc,
                      bool enable_rs);
 
     ax100_mode5_encoder(const std::vector<uint8_t>& preamble,
                         const std::vector<uint8_t>& sync,
-                        crc::crc_t crc,
+                        crc::type crc,
                         bool enable_rs);
     ~ax100_mode5_encoder();
 
     pmt::pmt_t encode(pmt::pmt_t msg);
 
 private:
-    crc::crc_t d_crc;
+    crc::type d_crc;
     bool d_rs;
     size_t d_payload_start;
     uint8_t* d_pdu;
-
-    void write_16bits(uint16_t u16, size_t ind);
-
-    void write_24bits(uint32_t u32, size_t ind);
-
-    size_t add_crc(const uint8_t* pdu, size_t pdu_len, size_t ind);
 };
 
 } // namespace satnogs

@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2021, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2021-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,23 +16,24 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
 
-#include "../include/gnuradio/satnogs/ax100_mode5_encoder.h"
+#include <gnuradio/satnogs/ax100_mode5_encoder.h>
 #include <gnuradio/satnogs/golay24.h>
-#include <fec.h>
-#include <netinet/in.h>
+#include <gnuradio/satnogs/libfec/fec.h>
 
 namespace gr {
 namespace satnogs {
 
 ax100_mode5_encoder::sptr ax100_mode5_encoder::make(const std::vector<uint8_t>& preamble,
                                                     const std::vector<uint8_t>& sync,
-                                                    crc::crc_t crc,
+                                                    crc::type crc,
                                                     bool enable_rs)
 {
     return ax100_mode5_encoder::sptr(
@@ -41,7 +42,7 @@ ax100_mode5_encoder::sptr ax100_mode5_encoder::make(const std::vector<uint8_t>& 
 
 ax100_mode5_encoder::ax100_mode5_encoder(const std::vector<uint8_t>& preamble,
                                          const std::vector<uint8_t>& sync,
-                                         crc::crc_t crc,
+                                         crc::type crc,
                                          bool enable_rs)
     : d_crc(crc), d_rs(enable_rs)
 {
@@ -79,13 +80,16 @@ pmt::pmt_t ax100_mode5_encoder::encode(pmt::pmt_t msg)
 
     size_t step = d_rs ? 32 : 0;
     golay24 g = golay24();
-    uint32_t enc_len =
-        g.encode12((uint16_t)(pdu_len + step + crc::crc_size(d_crc)), false);
-    write_24bits(enc_len, d_payload_start);
+    uint32_t enc_len = g.encode12((uint16_t)(pdu_len + step + crc::size(d_crc)), false);
+
+    /* Append the encoded length field */
+    d_pdu[d_payload_start] = enc_len >> 16;
+    d_pdu[d_payload_start + 1] = enc_len >> 8;
+    d_pdu[d_payload_start + 2] = enc_len;
 
     if (d_rs) {
         // RS encoding
-        uint8_t* payload = new uint8_t[pdu_len];
+        uint8_t payload[pdu_len];
         uint8_t parity[32] = { 0x00 };
 
         std::copy(pdu, pdu + pdu_len, payload);
@@ -93,82 +97,15 @@ pmt::pmt_t ax100_mode5_encoder::encode(pmt::pmt_t msg)
         encode_rs_8(payload, parity, 223 - pdu_len);
         std::copy(payload, payload + pdu_len, d_pdu + d_payload_start + 3);
         std::copy(parity, parity + 32, d_pdu + d_payload_start + 3 + pdu_len);
-
-        delete[] payload;
     } else {
         std::copy(pdu, pdu + pdu_len, d_pdu + d_payload_start + 3);
     }
-    step += add_crc(pdu, pdu_len, d_payload_start + 3 + pdu_len + step);
+    step +=
+        crc::append(d_crc, d_pdu + d_payload_start + 3 + pdu_len + step, pdu, pdu_len);
 
     pmt::pmt_t vecpmt(pmt::make_blob(d_pdu, d_payload_start + 3 + pdu_len + step));
     pmt::pmt_t res(pmt::cons(pmt::PMT_NIL, vecpmt));
     return res;
-}
-
-void ax100_mode5_encoder::write_16bits(uint16_t u16, size_t ind)
-{
-    uint8_t b = 0x00;
-    b = ((u16 >> 15) & 0x1) << 7;
-    b |= ((u16 >> 14) & 0x1) << 6;
-    b |= ((u16 >> 13) & 0x1) << 5;
-    b |= ((u16 >> 12) & 0x1) << 4;
-    b |= ((u16 >> 11) & 0x1) << 3;
-    b |= ((u16 >> 10) & 0x1) << 2;
-    b |= ((u16 >> 9) & 0x1) << 1;
-    b |= (u16 >> 8) & 0x1;
-    d_pdu[ind] = b;
-
-    b = ((u16 >> 7) & 0x1) << 7;
-    b |= ((u16 >> 6) & 0x1) << 6;
-    b |= ((u16 >> 5) & 0x1) << 5;
-    b |= ((u16 >> 4) & 0x1) << 4;
-    b |= ((u16 >> 3) & 0x1) << 3;
-    b |= ((u16 >> 2) & 0x1) << 2;
-    b |= ((u16 >> 1) & 0x1) << 1;
-    b |= u16 & 0x1;
-    d_pdu[ind + 1] = b;
-}
-
-void ax100_mode5_encoder::write_24bits(uint32_t u32, size_t ind)
-{
-    uint8_t b = 0x00;
-    b = ((u32 >> 23) & 0x01) << 7;
-    b |= ((u32 >> 22) & 0x01) << 6;
-    b |= ((u32 >> 21) & 0x01) << 5;
-    b |= ((u32 >> 20) & 0x01) << 4;
-    b |= ((u32 >> 19) & 0x01) << 3;
-    b |= ((u32 >> 18) & 0x01) << 2;
-    b |= ((u32 >> 17) & 0x01) << 1;
-    b |= (u32 >> 16) & 0x01;
-    d_pdu[ind] = b;
-
-    write_16bits((uint16_t)u32, ind + 1);
-}
-
-size_t ax100_mode5_encoder::add_crc(const uint8_t* pdu, size_t pdu_len, size_t ind)
-{
-    switch (d_crc) {
-    case crc::CRC_NONE:
-        return 0;
-    case crc::CRC32_C: {
-        uint32_t crc32_c = crc::crc32_c(pdu, pdu_len);
-        crc32_c = htonl(crc32_c);
-        uint8_t b = 0x00;
-        b = ((crc32_c >> 31) & 0x01) << 7;
-        b |= ((crc32_c >> 30) & 0x01) << 6;
-        b |= ((crc32_c >> 29) & 0x01) << 5;
-        b |= ((crc32_c >> 28) & 0x01) << 4;
-        b |= ((crc32_c >> 27) & 0x01) << 3;
-        b |= ((crc32_c >> 26) & 0x01) << 2;
-        b |= ((crc32_c >> 25) & 0x01) << 1;
-        b |= (crc32_c >> 24) & 0x01;
-        d_pdu[ind] = b;
-        write_24bits(crc32_c, ind + 1);
-    }
-        return 4;
-    default:
-        return 0;
-    }
 }
 
 } /* namespace satnogs */

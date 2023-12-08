@@ -13,8 +13,8 @@
 /* If manual edits are made, the following tags should be modified accordingly.    */
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
-/* BINDTOOL_HEADER_FILE(argos_ldr_decoder.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(c812de04714a664293e662395012c643)                     */
+/* BINDTOOL_HEADER_FILE(argos_ldr_decoder.h)                                       */
+/* BINDTOOL_HEADER_FILE_HASH(0)                                                    */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>

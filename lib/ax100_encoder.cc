@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2021, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2021-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,6 +16,8 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
 
 #ifdef HAVE_CONFIG_H
@@ -23,7 +25,6 @@
 #endif
 
 #include <gnuradio/satnogs/ax100_encoder.h>
-
 #include <gnuradio/satnogs/ax100_mode5_encoder.h>
 #include <gnuradio/satnogs/ax100_mode6_encoder.h>
 
@@ -32,7 +33,7 @@ namespace satnogs {
 
 encoder::encoder_sptr ax100_encoder::mode5_make(const std::vector<uint8_t>& preamble,
                                                 const std::vector<uint8_t>& sync,
-                                                crc::crc_t crc,
+                                                crc::type crc,
                                                 bool enable_rs)
 {
     return ax100_mode5_encoder::make(preamble, sync, crc, enable_rs);
@@ -43,7 +44,7 @@ encoder::encoder_sptr ax100_encoder::mode6_make(size_t preamble_len,
                                                 whitening::sptr scrambler,
                                                 bool scramble,
                                                 bool nrzi,
-                                                crc::crc_t crc)
+                                                crc::type crc)
 {
     return ax100_mode6_encoder::make(
         preamble_len, postamble_len, scrambler, scramble, nrzi, crc);

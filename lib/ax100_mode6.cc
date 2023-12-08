@@ -36,15 +36,13 @@ namespace gr {
 namespace satnogs {
 
 ax100_mode6::sptr
-ax100_mode6::make(crc::crc_t crc, whitening::sptr descrambler, bool ax25_descramble)
+ax100_mode6::make(crc::type crc, whitening::sptr descrambler, bool ax25_descramble)
 {
     return ax100_mode6::sptr(new ax100_mode6(crc, descrambler, ax25_descramble));
 }
 
-ax100_mode6::ax100_mode6(crc::crc_t crc,
-                         whitening::sptr descrambler,
-                         bool ax25_descramble)
-    : decoder("ax100_mode6", "1.0", sizeof(uint8_t), 255 * 8),
+ax100_mode6::ax100_mode6(crc::type crc, whitening::sptr descrambler, bool ax25_descramble)
+    : decoder("ax100_mode6", "1.1", sizeof(uint8_t), 255 * 8),
       d_crc(crc),
       d_ax25_descramble(ax25_descramble),
       d_max_frame_len(255),
@@ -259,14 +257,15 @@ bool ax100_mode6::enter_frame_end(decoder_status_t& status)
      * The minimum frame is the sizeof the AX.25 header (14 bytes),
      * the AX.25 CRC and a minimum 32 byte long field for the RS
      */
-    if (d_received_bytes < ax25::min_addr_len + 2 + crc::crc_size(crc::CRC16_AX25) + 32) {
+    if (d_received_bytes <
+        ax25::min_addr_len + 2 + crc::size(crc::type::CRC16_HDLC) + 32) {
         reset_state();
         return false;
     }
 
     /* If RS is enabled and the frame is larger than the RS block mark as faulty*/
     if (d_received_bytes >
-        255 + 2 + ax25::min_addr_len + crc::crc_size(crc::CRC16_AX25)) {
+        255 + 2 + ax25::min_addr_len + crc::size(crc::type::CRC16_HDLC)) {
         reset_state();
         return false;
     }
@@ -276,7 +275,7 @@ bool ax100_mode6::enter_frame_end(decoder_status_t& status)
      * and the 2 byte CRC
      */
     size_t payload_len =
-        d_received_bytes - (2 + ax25::min_addr_len + crc::crc_size(crc::CRC16_AX25));
+        d_received_bytes - (2 + ax25::min_addr_len + crc::size(crc::type::CRC16_HDLC));
     /* Skip the AX.25 header, not part of the RS block */
     uint8_t* payload = d_frame_buffer + 2 + ax25::min_addr_len;
     LOG_DEBUG("LEN: %u", payload_len);
@@ -293,54 +292,24 @@ bool ax100_mode6::enter_frame_end(decoder_status_t& status)
         return false;
     }
 
-
-    switch (d_crc) {
-    case crc::CRC_NONE:
+    if (crc::check(d_crc, payload, payload_len)) {
         metadata::add_decoder(status.data, this);
         /*
          * Add both the AX.25 header and the RS decoded block
          * NOTE: The integrity of the AX.25 header is NOT guaranteed.
          * We do not want to loose frames due to the no-FEC part of the header.
          */
-        metadata::add_pdu(
-            status.data, d_frame_buffer, 2 + ax25::min_addr_len + payload_len);
+        metadata::add_pdu(status.data,
+                          d_frame_buffer,
+                          2 + ax25::min_addr_len + payload_len - crc::size(d_crc));
         metadata::add_time_iso8601(status.data);
-        metadata::add_crc_valid(status.data, false);
+        metadata::add_crc_valid(status.data, true);
         metadata::add_sample_start(status.data, d_frame_start);
         metadata::add_sample_cnt(status.data, d_sample_cnt);
         metadata::add_corrected_bits(status.data, ret);
         status.decode_success = true;
         reset_state();
         return true;
-    case crc::CRC32_C: {
-        uint32_t crc32_c;
-        uint32_t crc32_received;
-        crc32_c = crc::crc32_c(payload, payload_len - 4);
-        memcpy(&crc32_received, payload + payload_len - 4, 4);
-        crc32_received = ntohl(crc32_received);
-        LOG_DEBUG("Received: 0x%04x Computed: 0x%04x", crc32_received, crc32_c);
-        if (crc32_c == crc32_received) {
-            metadata::add_decoder(status.data, this);
-            /*
-             * Add both the AX.25 header and the RS decoded block
-             * NOTE: The integrity of the AX.25 header is NOT guaranteed.
-             * We do not want to loose frames due to the no-FEC part of the header.
-             */
-            metadata::add_pdu(
-                status.data, d_frame_buffer, 2 + ax25::min_addr_len + payload_len - 4);
-            metadata::add_time_iso8601(status.data);
-            metadata::add_crc_valid(status.data, true);
-            metadata::add_sample_start(status.data, d_frame_start);
-            metadata::add_sample_cnt(status.data, d_sample_cnt);
-            metadata::add_corrected_bits(status.data, ret);
-            status.decode_success = true;
-            reset_state();
-            return true;
-        }
-        return false;
-    }
-    default:
-        throw std::runtime_error("ax100_decoder: Invalid CRC");
     }
     return false;
 }

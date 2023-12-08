@@ -19,13 +19,9 @@
  */
 
 #include <gnuradio/attributes.h>
+#include <gnuradio/satnogs/crc.h>
 #include <boost/test/unit_test.hpp>
 #include <random>
-
-#define CRCPP_INCLUDE_ESOTERIC_CRC_DEFINITIONS 1
-#define CRCPP_USE_CPP11 1
-
-#include <CRC.h>
 
 namespace gr::satnogs {
 
@@ -60,6 +56,129 @@ BOOST_AUTO_TEST_CASE(crcpp_compat)
     BOOST_REQUIRE_EQUAL(crc16_xmodem, old_crc16_ccitt);
     BOOST_REQUIRE_EQUAL(crc16_cms, old_crc16_ibm);
     BOOST_REQUIRE_EQUAL(crc16_aug_xored, old_crc16_aug);
+}
+
+BOOST_AUTO_TEST_CASE(crc_size)
+{
+    BOOST_REQUIRE_EQUAL(crc::size(crc::type::CRC16_AUG_CCITT), 2);
+    BOOST_REQUIRE_EQUAL(crc::size(crc::type::CRC16_AUG_CCITT_XOR), 2);
+    BOOST_REQUIRE_EQUAL(crc::size(crc::type::CRC16_KERMIT), 2);
+    BOOST_REQUIRE_EQUAL(crc::size(crc::type::CRC16_HDLC), 2);
+    BOOST_REQUIRE_EQUAL(crc::size(crc::type::CRC16_CMS), 2);
+    BOOST_REQUIRE_EQUAL(crc::size(crc::type::CRC16_XMODEM), 2);
+    BOOST_REQUIRE_EQUAL(crc::size(crc::type::CRC32_C), 4);
+
+    /* Test also with the custom CRC interface */
+    auto crc8 = CRC::CRC_8_WCDMA();
+    BOOST_REQUIRE_EQUAL(crc::size(crc8), 1);
+    auto crc16 = CRC::CRC_16_ARC();
+    BOOST_REQUIRE_EQUAL(crc::size(crc16), 2);
+    auto crc32 = CRC::CRC_32_BZIP2();
+    BOOST_REQUIRE_EQUAL(crc::size(crc32), 4);
+}
+
+BOOST_AUTO_TEST_CASE(crc_check_simple)
+{
+    const size_t frame_len = 1024;
+    std::random_device rd;
+    std::mt19937 mt(rd());
+    std::uniform_int_distribution<uint8_t> uni(0, 255);
+    auto gen = std::bind(uni, mt);
+
+    /* Allocate enough space for the overhead */
+    std::vector<uint8_t> data_in(frame_len + crc::size(crc::type::CRC16_AUG_CCITT), 0);
+    std::generate_n(data_in.begin(), frame_len, gen);
+
+    crc::append(crc::type::CRC16_AUG_CCITT,
+                data_in.data() + frame_len,
+                data_in.data(),
+                frame_len);
+    BOOST_REQUIRE_EQUAL(crc::check(crc::type::CRC16_AUG_CCITT,
+                                   data_in.data(),
+                                   frame_len + crc::size(crc::type::CRC16_AUG_CCITT)),
+                        true);
+}
+
+BOOST_AUTO_TEST_CASE(custom_crc_check_simple)
+{
+    const size_t frame_len = 1024;
+    std::random_device rd;
+    std::mt19937 mt(rd());
+    std::uniform_int_distribution<uint8_t> uni(0, 255);
+    auto gen = std::bind(uni, mt);
+
+    /* Allocate enough space for the overhead */
+    std::vector<uint8_t> data_in(frame_len + crc::size(CRC::CRC_16_XMODEM()), 0);
+    std::generate_n(data_in.begin(), frame_len, gen);
+
+    crc::append(
+        CRC::CRC_16_XMODEM(), data_in.data() + frame_len, data_in.data(), frame_len);
+    BOOST_REQUIRE_EQUAL(crc::check(crc::type::CRC16_XMODEM,
+                                   data_in.data(),
+                                   frame_len + crc::size(crc::type::CRC16_XMODEM)),
+                        true);
+}
+
+BOOST_AUTO_TEST_CASE(crc_check_full)
+{
+    const size_t frame_len = 1024;
+    size_t overhead = 0;
+    std::random_device rd;
+    std::mt19937 mt(rd());
+    std::uniform_int_distribution<uint8_t> uni(0, 255);
+    auto gen = std::bind(uni, mt);
+
+    /* Allocate enough space for the overhead */
+    std::vector<uint8_t> data_in(frame_len + 512, 0);
+    std::generate_n(data_in.begin(), frame_len, gen);
+
+    overhead += crc::append(crc::type::CRC16_AUG_CCITT,
+                            data_in.data() + frame_len + overhead,
+                            data_in.data(),
+                            frame_len + overhead);
+    overhead += crc::append(crc::type::CRC16_AUG_CCITT_XOR,
+                            data_in.data() + frame_len + overhead,
+                            data_in.data(),
+                            frame_len + overhead);
+    overhead += crc::append(crc::type::CRC16_CMS,
+                            data_in.data() + frame_len + overhead,
+                            data_in.data(),
+                            frame_len + overhead);
+    overhead += crc::append(crc::type::CRC16_HDLC,
+                            data_in.data() + frame_len + overhead,
+                            data_in.data(),
+                            frame_len + overhead);
+    overhead += crc::append(crc::type::CRC16_KERMIT,
+                            data_in.data() + frame_len + overhead,
+                            data_in.data(),
+                            frame_len + overhead);
+    overhead += crc::append(crc::type::CRC16_XMODEM,
+                            data_in.data() + frame_len + overhead,
+                            data_in.data(),
+                            frame_len + overhead);
+    overhead += crc::append(crc::type::CRC32_C,
+                            data_in.data() + frame_len + overhead,
+                            data_in.data(),
+                            frame_len + overhead);
+
+    /* Test also custom CRC types */
+    overhead += crc::append(CRC::CRC_8_WCDMA(),
+                            data_in.data() + frame_len + overhead,
+                            data_in.data(),
+                            frame_len + overhead);
+    overhead += crc::append(CRC::CRC_16_ARC(),
+                            data_in.data() + frame_len + overhead,
+                            data_in.data(),
+                            frame_len + overhead);
+    overhead += crc::append(CRC::CRC_32_BZIP2(),
+                            data_in.data() + frame_len + overhead,
+                            data_in.data(),
+                            frame_len + overhead);
+
+
+    BOOST_REQUIRE_EQUAL(
+        crc::check(CRC::CRC_32_BZIP2(), data_in.data(), frame_len + overhead), true);
+    overhead -= crc::size(CRC::CRC_32_BZIP2());
 }
 
 } // namespace gr::satnogs

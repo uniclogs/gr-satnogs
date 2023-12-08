@@ -32,6 +32,9 @@ class crc_async_impl : public crc_async
 public:
     template <typename CRCType, crcpp_uint16 CRCWidth>
     crc_async_impl(const CRC::Parameters<CRCType, CRCWidth>& crc, bool check, bool nbo);
+
+    crc_async_impl(crc::type crc, bool check, bool nbo);
+
     ~crc_async_impl();
 
     int general_work(int noutput_items,
@@ -47,6 +50,10 @@ private:
 
     template <typename CRCType, crcpp_uint16 CRCWidth>
     void check(const CRC::Parameters<CRCType, CRCWidth>& crc, pmt::pmt_t msg);
+
+    void append(crc::type crc, pmt::pmt_t msg);
+
+    void check(crc::type crc, pmt::pmt_t msg);
 };
 
 } // namespace satnogs

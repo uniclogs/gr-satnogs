@@ -129,9 +129,9 @@ pmt::pmt_t ax25_encoder::encode(pmt::pmt_t msg)
     std::copy(pdu, pdu + pdu_len, tmp + idx);
     idx += pdu_len;
     uint16_t crc = ax25::crc(tmp, idx);
-    tmp[idx++] = crc;
-    tmp[idx++] = crc >> 8;
 
+    /* HDLC specifies the CRC to be transmitted LS byte first */
+    idx += crc::append(crc::type::CRC16_HDLC, tmp + idx, tmp, idx, false);
     const size_t len = idx;
 
     /*

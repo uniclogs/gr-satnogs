@@ -49,3 +49,6 @@ static const char* __doc_gr_satnogs_crc_append = R"doc()doc";
 
 
 static const char* __doc_gr_satnogs_crc_check = R"doc()doc";
+
+
+static const char* __doc_gr_satnogs_crc_size = R"doc()doc";

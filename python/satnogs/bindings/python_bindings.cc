@@ -34,7 +34,7 @@ void bind_ax100_decoder(py::module& m);
 void bind_ax100_encoder(py::module& m);
 void bind_ber_calculator(py::module& m);
 void bind_crc_async(py::module& m);
-void bind_crcpp(py::module& m);
+void bind_crc(py::module& m);
 void bind_cw_decoder(py::module& m);
 void bind_cw_encoder(py::module& m);
 void bind_doppler_correction_cc(py::module& m);
@@ -100,7 +100,7 @@ PYBIND11_MODULE(satnogs_python, m)
     bind_ax100_mode6_encoder(m);
     bind_ber_calculator(m);
     bind_crc_async(m);
-    bind_crcpp(m);
+    bind_crc(m);
     bind_cw_decoder(m);
     bind_cw_encoder(m);
     bind_doppler_correction_cc(m);

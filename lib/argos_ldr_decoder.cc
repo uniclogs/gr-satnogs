@@ -29,7 +29,6 @@
 #include <gnuradio/satnogs/ax25.h>
 #include <gnuradio/satnogs/log.h>
 #include <gnuradio/satnogs/metadata.h>
-#include <CRC.h>
 
 namespace gr {
 namespace satnogs {
@@ -273,7 +272,7 @@ inline void argos_ldr_decoder::decode_1b(uint8_t in)
 
 bool argos_ldr_decoder::frame_check()
 {
-    /* CRC16-CCITT fails miserably if all bytes are zero */
+    /* CRC fails miserably if all bytes are zero */
     bool all_zeros = true;
     for (size_t i = 0; i < d_received_bytes; i++) {
         if (d_frame_buffer[i] != 0x0) {
@@ -285,15 +284,7 @@ bool argos_ldr_decoder::frame_check()
         return false;
     }
 
-    /* Check if the frame is correct using the FCS field */
-    uint16_t fcs = CRC::Calculate(
-        d_frame_buffer, d_received_bytes - sizeof(uint16_t), CRC::CRC_16_XMODEM());
-    uint16_t recv_fcs = (((uint16_t)d_frame_buffer[d_received_bytes - 2]) << 8) |
-                        d_frame_buffer[d_received_bytes - 1];
-    if (fcs == recv_fcs) {
-        return true;
-    }
-    return false;
+    return crc::check(crc::type::CRC16_XMODEM, d_frame_buffer, d_received_bytes);
 }
 
 } /* namespace satnogs */

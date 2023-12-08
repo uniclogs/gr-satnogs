@@ -40,7 +40,7 @@ class SATNOGS_API ax100_encoder
 public:
     static encoder::encoder_sptr mode5_make(const std::vector<uint8_t>& preamble,
                                             const std::vector<uint8_t>& sync,
-                                            crc::crc_t crc,
+                                            crc::type crc,
                                             bool enable_rs);
 
     static encoder::encoder_sptr mode6_make(size_t preamble_len,
@@ -48,7 +48,7 @@ public:
                                             whitening::sptr scrambler,
                                             bool scramble,
                                             bool nrzi,
-                                            crc::crc_t crc);
+                                            crc::type crc);
 };
 
 } // namespace satnogs

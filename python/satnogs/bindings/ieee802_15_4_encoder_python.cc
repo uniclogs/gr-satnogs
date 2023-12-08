@@ -13,8 +13,8 @@
 /* If manual edits are made, the following tags should be modified accordingly.    */
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
-/* BINDTOOL_HEADER_FILE(ieee802_15_4_encoder.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(302d16616f25ae749e632f1f160b0c73)                     */
+/* BINDTOOL_HEADER_FILE(ieee802_15_4_encoder.h)                                    */
+/* BINDTOOL_HEADER_FILE_HASH(0)                                                    */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>

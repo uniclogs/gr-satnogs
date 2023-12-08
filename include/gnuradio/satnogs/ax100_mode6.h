@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2020, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2020-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,6 +16,8 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
 
 #ifndef INCLUDED_SATNOGS_AX100_MODE6_H
@@ -54,11 +56,11 @@ class SATNOGS_API ax100_mode6 : public decoder
 {
 public:
     using sptr = std::shared_ptr<ax100_mode6>;
-    static sptr make(crc::crc_t crc = crc::CRC32_C,
+    static sptr make(crc::type crc = crc::type::CRC32_C,
                      whitening::sptr descrambler = whitening::make_ccsds(),
                      bool ax25_descramble = true);
 
-    ax100_mode6(crc::crc_t crc, whitening::sptr descrambler, bool ax25_descramble);
+    ax100_mode6(crc::type crc, whitening::sptr descrambler, bool ax25_descramble);
 
     ~ax100_mode6();
 
@@ -69,11 +71,7 @@ public:
 private:
     typedef enum { NO_SYNC, IN_SYNC, DECODING } decoding_state_t;
 
-    /**
-     * If this flag is set, the decoder operates in promiscuous mode and
-     * forwards all successfully decoded frames
-     */
-    const crc::crc_t d_crc;
+    const crc::type d_crc;
     const bool d_ax25_descramble;
     const size_t d_max_frame_len;
     whitening::sptr d_descrambler;

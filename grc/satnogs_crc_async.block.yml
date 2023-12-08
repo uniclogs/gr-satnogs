@@ -5,25 +5,27 @@ parameters:
   - id: type
     label: CRC
     dtype: enum
-    default: satnogs.crc.CRC_32_C()
+    default: CRC32_C
     options:
       [
-        CRC_16_CCITTFALSE,
-        CRC_16_X25,
-        CRC_16_AX25,
-        CRC_16_XMODEM,
-        CRC_16_CMS,
-        CRC_32_C,
+        CRC16_AUG_CCITT,
+        CRC16_AUG_CCITT_XOR,
+        CRC16_CMS,
+        CRC16_HDLC,
+        CRC16_KERMIT,
+        CRC16_XMODEM,
+        CRC32_C,
         custom,
       ]
     option_labels:
       [
-        CRC_16_CCITTFALSE,
-        CRC_16_X25,
-        CRC_16_AX25,
-        CRC_16_XMODEM,
-        CRC_16_CMS,
-        CRC_32_C,
+        CRC16_AUG_CCITT,
+        CRC16_AUG_CCITT_XOR,
+        CRC16_CMS,
+        CRC16_HDLC,
+        CRC16_KERMIT,
+        CRC16_XMODEM,
+        CRC32_C,
         Custom,
       ]
 
@@ -40,10 +42,10 @@ parameters:
     option_labels: [Append, Check]
 
   - id: nbo
-    label: Endianess
+    label: Byte order
     dtype: enum
     options: ['False', 'True']
-    option_labels: [Little, Big]
+    option_labels: [LSB, MSB]
 
 inputs:
   - id: in
@@ -59,7 +61,7 @@ templates:
       % if str(type) == "custom":
       satnogs.crc_async(${custom_crc}, ${check}, ${nbo})
       % else:
-      satnogs.crc_async(satnogs.crc.${type}(), ${check}, ${nbo})
+      satnogs.crc_async(satnogs.crc.${type}, ${check}, ${nbo})
       % endif
 
 file_format: 1

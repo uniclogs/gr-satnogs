@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2021, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2021-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,6 +16,8 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
 
 #ifndef INCLUDED_SATNOGS_AX100_MODE6_ENCODER_H
@@ -43,14 +45,14 @@ public:
                      whitening::sptr scrambler,
                      bool scramble,
                      bool nrzi,
-                     crc::crc_t crc);
+                     crc::type crc);
 
     ax100_mode6_encoder(size_t preamble_len,
                         size_t postamble_len,
                         whitening::sptr scrambler,
                         bool scramble,
                         bool nrzi,
-                        crc::crc_t crc);
+                        crc::type crc);
     ~ax100_mode6_encoder();
 
     pmt::pmt_t encode(pmt::pmt_t msg);
@@ -59,10 +61,8 @@ private:
     const size_t d_max_frame_len;
     ax25_encoder d_ax25;
     whitening::sptr d_scrambler;
-    crc::crc_t d_crc;
+    crc::type d_crc;
     uint8_t* d_pdu;
-
-    size_t add_crc(size_t ind);
 };
 
 } // namespace satnogs

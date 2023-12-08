@@ -72,6 +72,7 @@ test:
     - python3 -c "import gnuradio.satnogs as satnogs"
     - grcc -r ../test/flowgraphs/test_crc.grc
     - grcc -r ../test/flowgraphs/test_ax25.grc
+    - grcc -r ../test/flowgraphs/test_ieee802154.grc
 
 # 'build' stage
 debian:

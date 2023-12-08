@@ -23,13 +23,19 @@
 
 namespace py = pybind11;
 
+#include <gnuradio/satnogs/crc.h>
 #include <gnuradio/satnogs/crc_async.h>
+
+using crc = ::gr::satnogs::crc;
 
 void bind_crc_async(py::module& m)
 {
     using crc_async = ::gr::satnogs::crc_async;
     py::class_<crc_async, gr::block, gr::basic_block, std::shared_ptr<crc_async>>(
         m, "crc_async")
+        .def(py::init([](crc::type crc, bool check, bool nbo) {
+            return crc_async::make(crc, check, nbo);
+        }))
         .def(py::init([](const CRC::Parameters<crcpp_uint8, 8>& crc,
                          bool check,
                          bool nbo) { return crc_async::make(crc, check, nbo); }))

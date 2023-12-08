@@ -13,8 +13,8 @@
 /* If manual edits are made, the following tags should be modified accordingly.    */
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
-/* BINDTOOL_HEADER_FILE(crc.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(0169fb2efaa1d84ef3ce2b81a62ede9a)                     */
+/* BINDTOOL_HEADER_FILE(crc.h)                                                     */
+/* BINDTOOL_HEADER_FILE_HASH(0)                                                    */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -32,72 +32,122 @@ void bind_crc(py::module& m)
 
     using crc = ::gr::satnogs::crc;
 
+    using crc8 = CRC::Parameters<crcpp_uint8, 8>;
+    using crc16 = CRC::Parameters<crcpp_uint16, 16>;
+    using crc32 = CRC::Parameters<crcpp_uint32, 32>;
 
-    py::class_<crc, std::shared_ptr<crc>>(m, "crc", D(crc))
+    py::class_<crc8>(m, "crc8_t");
+    py::class_<crc16>(m, "crc16_t");
+    py::class_<crc32>(m, "crc32_t");
 
-        .def(py::init<>(), D(crc, crc, 0))
-        .def(py::init<gr::satnogs::crc const&>(), py::arg("arg0"), D(crc, crc, 1))
+    py::class_<crc> pycrc(m, "crc", D(crc));
 
+    py::enum_<crc::type>(pycrc, "type")
+        .value("CRC16_AUG_CCITT", crc::type::CRC16_AUG_CCITT)
+        .value("CRC16_AUG_CCITT_XOR", crc::type::CRC16_AUG_CCITT_XOR)
+        .value("CRC16_CMS", crc::type::CRC16_CMS)
+        .value("CRC16_HDLC", crc::type::CRC16_HDLC)
+        .value("CRC16_KERMIT", crc::type::CRC16_KERMIT)
+        .value("CRC16_XMODEM", crc::type::CRC16_XMODEM)
+        .value("CRC32_C", crc::type::CRC32_C)
+        .export_values();
 
-        .def_static("crc16_ccitt_reversed",
-                    &crc::crc16_ccitt_reversed,
-                    py::arg("data"),
-                    py::arg("len"),
-                    D(crc, crc16_ccitt_reversed))
-
-
-        .def_static("crc16_ccitt",
-                    &crc::crc16_ccitt,
-                    py::arg("data"),
-                    py::arg("len"),
-                    D(crc, crc16_ccitt))
-
-
-        .def_static("crc16_aug_ccitt",
-                    &crc::crc16_aug_ccitt,
-                    py::arg("data"),
-                    py::arg("len"),
-                    D(crc, crc16_aug_ccitt))
-
-
-        .def_static("crc16_ax25",
-                    &crc::crc16_ax25,
-                    py::arg("data"),
-                    py::arg("len"),
-                    D(crc, crc16_ax25))
-
-
-        .def_static("crc16_ibm",
-                    &crc::crc16_ibm,
-                    py::arg("data"),
-                    py::arg("len"),
-                    D(crc, crc16_ibm))
-
-
+    pycrc
         .def_static(
-            "crc32_c", &crc::crc32_c, py::arg("data"), py::arg("len"), D(crc, crc32_c))
-
-
-        .def_static("crc_size", &crc::crc_size, py::arg("t"), D(crc, crc_size))
-
-
+            "append",
+            (size_t(*)(crc::type, uint8_t*, const uint8_t*, size_t, bool))(&crc::append),
+            py::arg("t"),
+            py::arg("out"),
+            py::arg("data"),
+            py::arg("len"),
+            py::arg("msb") = true,
+            D(crc, append))
         .def_static("append",
-                    &crc::append,
+                    (size_t(*)(const crc8&, uint8_t*, const uint8_t*, size_t, bool))(
+                        &crc::append),
                     py::arg("t"),
                     py::arg("out"),
                     py::arg("data"),
                     py::arg("len"),
-                    py::arg("nbo") = true,
+                    py::arg("msb") = true,
                     D(crc, append))
-
-
+        .def_static("append",
+                    (size_t(*)(const crc16&, uint8_t*, const uint8_t*, size_t, bool))(
+                        &crc::append),
+                    py::arg("t"),
+                    py::arg("out"),
+                    py::arg("data"),
+                    py::arg("len"),
+                    py::arg("msb") = true,
+                    D(crc, append))
+        .def_static("append",
+                    (size_t(*)(const crc32&, uint8_t*, const uint8_t*, size_t, bool))(
+                        &crc::append),
+                    py::arg("t"),
+                    py::arg("out"),
+                    py::arg("data"),
+                    py::arg("len"),
+                    py::arg("msb") = true,
+                    D(crc, append))
         .def_static("check",
-                    &crc::check,
+                    (bool (*)(crc::type, const uint8_t*, size_t, bool))(&crc::check),
                     py::arg("t"),
                     py::arg("data"),
                     py::arg("len"),
-                    py::arg("nbo") = true,
+                    py::arg("msb") = true,
                     D(crc, check))
-
-        ;
+        .def_static("check",
+                    (bool (*)(const crc8&, const uint8_t*, size_t, bool))(&crc::check),
+                    py::arg("t"),
+                    py::arg("data"),
+                    py::arg("len"),
+                    py::arg("msb") = true,
+                    D(crc, check))
+        .def_static("check",
+                    (bool (*)(const crc16&, const uint8_t*, size_t, bool))(&crc::check),
+                    py::arg("t"),
+                    py::arg("data"),
+                    py::arg("len"),
+                    py::arg("msb") = true,
+                    D(crc, check))
+        .def_static("check",
+                    (bool (*)(const crc32&, const uint8_t*, size_t, bool))(&crc::check),
+                    py::arg("t"),
+                    py::arg("data"),
+                    py::arg("len"),
+                    py::arg("msb") = true,
+                    D(crc, check))
+        .def_static("crc8",
+                    [](crcpp_uint8 polynomial,
+                       crcpp_uint8 init,
+                       crcpp_uint8 final_XOR,
+                       bool reflect_input,
+                       bool reflect_output) -> crc8 {
+                        crc8 params = {
+                            polynomial, init, final_XOR, reflect_input, reflect_output
+                        };
+                        return params;
+                    })
+        .def_static("crc16",
+                    [](crcpp_uint16 polynomial,
+                       crcpp_uint16 init,
+                       crcpp_uint16 final_XOR,
+                       bool reflect_input,
+                       bool reflect_output) -> crc16 {
+                        crc16 params = {
+                            polynomial, init, final_XOR, reflect_input, reflect_output
+                        };
+                        return params;
+                    })
+        .def_static("crc32",
+                    [](crcpp_uint32 polynomial,
+                       crcpp_uint32 init,
+                       crcpp_uint32 final_XOR,
+                       bool reflect_input,
+                       bool reflect_output) -> crc32 {
+                        crc32 params = {
+                            polynomial, init, final_XOR, reflect_input, reflect_output
+                        };
+                        return params;
+                    });
 }
