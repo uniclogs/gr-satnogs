@@ -62,6 +62,14 @@ whitening::sptr whitening::make_ccsds(bool msb) { return make(0xA9, 0xFF, 7, msb
  */
 whitening::sptr whitening::make_g3ruh(bool msb) { return make(0x21, 0x0, 16, msb, true); }
 
+/**
+ * A convenient wrapper to support no-scrambling. This maybe beneficial for
+ * encoders/decoders that do not want to complicate their logic based on the presence or
+ * absence of a scrambler
+ * @return shared pointer to a dummy scrambler/descrambler
+ */
+whitening::sptr whitening::make_none() { return make(0x0, 0x0, 16, true, true); }
+
 
 /**
  * Data whitening and de-whitening class

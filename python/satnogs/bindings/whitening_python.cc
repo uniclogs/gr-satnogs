@@ -13,8 +13,8 @@
 /* If manual edits are made, the following tags should be modified accordingly.    */
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
-/* BINDTOOL_HEADER_FILE(whitening.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(86a145f0adb202cbfd11beaceb4f9a13)                     */
+/* BINDTOOL_HEADER_FILE(whitening.h)                                               */
+/* BINDTOOL_HEADER_FILE_HASH(0)                                                    */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -34,7 +34,6 @@ void bind_whitening(py::module& m)
 
 
     py::class_<whitening, std::shared_ptr<whitening>>(m, "whitening", D(whitening))
-
         .def(py::init(&whitening::make),
              py::arg("mask"),
              py::arg("seed"),
@@ -42,56 +41,39 @@ void bind_whitening(py::module& m)
              py::arg("msb") = false,
              py::arg("self_sync") = false,
              D(whitening, make))
-
-
         .def("unique_id", &whitening::unique_id, D(whitening, unique_id))
-
-
         .def_static("make_ccsds",
                     &whitening::make_ccsds,
                     py::arg("msb") = false,
                     D(whitening, make_ccsds))
-
-
         .def_static("make_g3ruh",
                     &whitening::make_g3ruh,
                     py::arg("msb") = false,
                     D(whitening, make_g3ruh))
-
-
+        .def_static("make_none", &whitening::make_none, D(whitening, make_none))
         .def("reset", &whitening::reset, D(whitening, reset))
-
-
         .def("scramble",
              &whitening::scramble,
              py::arg("out"),
              py::arg("in"),
              py::arg("len"),
              D(whitening, scramble))
-
-
         .def("descramble",
              &whitening::descramble,
              py::arg("out"),
              py::arg("in"),
              py::arg("len"),
              D(whitening, descramble))
-
-
         .def("scramble_one_bit_per_byte",
              &whitening::scramble_one_bit_per_byte,
              py::arg("out"),
              py::arg("in"),
              py::arg("bits_num"),
              D(whitening, scramble_one_bit_per_byte))
-
-
         .def("descramble_one_bit_per_byte",
              &whitening::descramble_one_bit_per_byte,
              py::arg("out"),
              py::arg("in"),
              py::arg("bits_num"),
-             D(whitening, descramble_one_bit_per_byte))
-
-        ;
+             D(whitening, descramble_one_bit_per_byte));
 }

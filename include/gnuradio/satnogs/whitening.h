@@ -51,6 +51,8 @@ public:
 
     static sptr make_g3ruh(bool msb = false);
 
+    static sptr make_none();
+
     whitening(uint32_t mask,
               uint32_t seed,
               uint32_t order,
