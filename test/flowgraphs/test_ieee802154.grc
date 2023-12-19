@@ -49,11 +49,11 @@ blocks:
   id: variable_ieee802_15_4_encoder
   parameters:
     comment: ''
+    crc_type: CRC32_C
     custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
     preamble: '0x55'
     preamble_len: '4'
     sync_word: '[49, 229]'
-    type: CRC32_C
     var_len: 'True'
     whitening: satnogs.whitening.make_ccsds()
   states:
@@ -67,6 +67,7 @@ blocks:
   id: variable_ieee802_15_4_variant_decoder
   parameters:
     comment: ''
+    crc_type: CRC32_C
     custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
     drop_invalid: 'True'
     frame_len: '240'
@@ -75,7 +76,6 @@ blocks:
     rs: 'False'
     sync_thrsh: '3'
     sync_word: '[49, 229]'
-    type: CRC32_C
     var_len: 'True'
     whitening: satnogs.whitening.make_ccsds()
   states:

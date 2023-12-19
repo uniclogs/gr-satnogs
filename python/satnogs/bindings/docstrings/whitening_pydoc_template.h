@@ -36,6 +36,9 @@ static const char* __doc_gr_satnogs_whitening_make_ccsds = R"doc()doc";
 static const char* __doc_gr_satnogs_whitening_make_g3ruh = R"doc()doc";
 
 
+static const char* __doc_gr_satnogs_whitening_make_none = R"doc()doc";
+
+
 static const char* __doc_gr_satnogs_whitening_reset = R"doc()doc";
 
 

@@ -14,7 +14,6 @@
   and will be overwritten during the build process
  */
 
-
 static const char* __doc_gr_satnogs_ax100_encoder = R"doc()doc";
 
 
@@ -24,7 +23,35 @@ static const char* __doc_gr_satnogs_ax100_encoder_ax100_encoder_0 = R"doc()doc";
 static const char* __doc_gr_satnogs_ax100_encoder_ax100_encoder_1 = R"doc()doc";
 
 
-static const char* __doc_gr_satnogs_ax100_encoder_mode5_make = R"doc()doc";
+static const char* __doc_gr_satnogs_ax100_mode5_encoder = R"doc()doc";
 
 
-static const char* __doc_gr_satnogs_ax100_encoder_mode6_make = R"doc()doc";
+static const char* __doc_gr_satnogs_ax100_mode5_encoder_ax100_mode5_encoder_0 =
+    R"doc()doc";
+
+
+static const char* __doc_gr_satnogs_ax100_mode5_encoder_ax100_mode5_encoder_1 =
+    R"doc()doc";
+
+
+static const char* __doc_gr_satnogs_ax100_mode5_encoder_make = R"doc()doc";
+
+
+static const char* __doc_gr_satnogs_ax100_mode5_encoder_encode = R"doc()doc";
+
+
+static const char* __doc_gr_satnogs_ax100_mode6_encoder = R"doc()doc";
+
+
+static const char* __doc_gr_satnogs_ax100_mode6_encoder_ax100_mode6_encoder_0 =
+    R"doc()doc";
+
+
+static const char* __doc_gr_satnogs_ax100_mode6_encoder_ax100_mode6_encoder_1 =
+    R"doc()doc";
+
+
+static const char* __doc_gr_satnogs_ax100_mode6_encoder_make = R"doc()doc";
+
+
+static const char* __doc_gr_satnogs_ax100_mode6_encoder_encode = R"doc()doc";

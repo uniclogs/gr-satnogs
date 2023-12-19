@@ -3,49 +3,83 @@ label: AX.100 Mode 5 Decoder Definition
 flags: [show_id]
 
 parameters:
-- id: preamble
-  label: Preamble
-  dtype: raw
-  default: [0x55, 0x55, 0x55, 0x55, 0x55]
+  - id: preamble
+    label: Preamble
+    dtype: raw
+    default: [0x55, 0x55, 0x55, 0x55, 0x55]
 
-- id: preamble_thrsh
-  label: Preamble Threshold
-  dtype: int
-  default: 5
+  - id: preamble_thrsh
+    label: Preamble Threshold
+    dtype: int
+    default: 5
 
-- id: sync_word
-  label: Synchronization Word
-  dtype: raw
-  default: [0x31, 0xe5]
+  - id: sync_word
+    label: Synchronization Word
+    dtype: raw
+    default: [0x31, 0xe5]
 
-- id: sync_thrsh
-  label: Synchronization Word Threshold
-  dtype: int
-  default: 3
+  - id: sync_thrsh
+    label: Synchronization Word Threshold
+    dtype: int
+    default: 3
 
-- id: crc
-  label: CRC
-  dtype: raw
-  default: 'satnogs.crc.CRC_NONE'
-  options: ['satnogs.crc.CRC_NONE', 'satnogs.crc.crc16_ccitt', 'satnogs.crc.crc16_aug_ccitt', 'satnogs.crc.crc16_ccitt_reversed', 'satnogs.crc.crc16_ax25', 'satnogs.crc.crc16_ibm', 'satnogs.crc.crc32_c']
-  option_labels: ['None', 'crc16_ccitt', 'crc16_aug_ccitt', 'crc16_ccitt_reversed', 'crc16_ax25', 'crc16_ibm', 'crc32_c']
+  - id: crc_type
+    label: CRC
+    dtype: enum
+    default: CRC32_C
+    options:
+      [
+        NONE,
+        CRC16_AUG_CCITT,
+        CRC16_AUG_CCITT_XOR,
+        CRC16_CMS,
+        CRC16_HDLC,
+        CRC16_KERMIT,
+        CRC16_XMODEM,
+        CRC32_C,
+        custom,
+      ]
+    option_labels:
+      [
+        NONE,
+        CRC16_AUG_CCITT,
+        CRC16_AUG_CCITT_XOR,
+        CRC16_CMS,
+        CRC16_HDLC,
+        CRC16_KERMIT,
+        CRC16_XMODEM,
+        CRC32_C,
+        Custom,
+      ]
 
-- id: whitening
-  label: Whitening
-  dtype: raw
-  default: 'satnogs.whitening_sptr(None)'
+  - id: custom_crc
+    label: Custom CRC definition
+    dtype: raw
+    default: "satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)"
+    hide: ${ ( 'none' if str(crc_type) == "custom" else 'all') }
 
-- id: rs
-  label: Reed Solomon
-  dtype: bool
-  default: 'True'
-  options: ['True', 'False']
-  option_labels: ['Enable', 'Disable']
+  - id: whitening
+    label: Whitening
+    dtype: raw
+    default: "satnogs.whitening_sptr(None)"
 
-value: ${satnogs.ax100_decoder.mode5(preamble, preamble_thrsh, sync_word, sync_thrsh, crc, whitening, rs)}
+  - id: rs
+    label: Reed Solomon
+    dtype: bool
+    default: "True"
+    options: ["True", "False"]
+    option_labels: ["Enable", "Disable"]
+
+value: ${ str(id) }
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.ax100_decoder.mode5(${preamble}, ${preamble_thrsh}, ${sync_word}, ${sync_thrsh}, ${crc}, ${whitening}, ${rs})
-
+  var_make: |-
+    % if str(crc_type) == "custom":
+    self.${id} = ${id} = satnogs.ax100_decoder.mode5(${preamble}, ${preamble_thrsh},\
+     ${sync_word}, ${sync_thrsh}, ${custom_crc}, ${whitening}, ${rs})
+    % else:
+    self.${id} = ${id} = satnogs.ax100_decoder.mode5(${preamble}, ${preamble_thrsh},\
+     ${sync_word}, ${sync_thrsh}, satnogs.crc.${crc_type}, ${whitening}, ${rs})
+    % endif
 file_format: 1

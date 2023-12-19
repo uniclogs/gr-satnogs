@@ -42,18 +42,18 @@ namespace satnogs {
 class SATNOGS_API ax100_decoder
 {
 public:
-    static decoder::decoder_sptr mode5_make(const std::vector<uint8_t>& preamble,
-                                            size_t preamble_threshold,
-                                            const std::vector<uint8_t>& sync,
-                                            size_t sync_threshold,
-                                            crc::type crc,
-                                            whitening::sptr descrambler,
-                                            bool enable_rs);
+    static decoder::decoder_sptr mode5(const std::vector<uint8_t>& preamble,
+                                       size_t preamble_threshold,
+                                       const std::vector<uint8_t>& sync,
+                                       size_t sync_threshold,
+                                       crc::type crc,
+                                       whitening::sptr descrambler,
+                                       bool enable_rs);
 
     static decoder::decoder_sptr
-    mode6_make(crc::type crc = crc::type::CRC32_C,
-               whitening::sptr descrambler = whitening::make_ccsds(),
-               bool ax25_descramble = true);
+    mode6(crc::type crc = crc::type::CRC32_C,
+          whitening::sptr descrambler = whitening::make_ccsds(),
+          bool ax25_descramble = true);
 };
 
 } // namespace satnogs

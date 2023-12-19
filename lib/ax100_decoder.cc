@@ -22,30 +22,28 @@
 #include "config.h"
 #endif
 
-#include "../include/gnuradio/satnogs/ax100_mode5.h"
-#include "../include/gnuradio/satnogs/ax100_mode6.h"
-
 #include <gnuradio/io_signature.h>
 #include <gnuradio/satnogs/ax100_decoder.h>
+#include <gnuradio/satnogs/ax100_mode5.h>
+#include <gnuradio/satnogs/ax100_mode6.h>
 
 namespace gr {
 namespace satnogs {
 
-decoder::decoder_sptr ax100_decoder::mode5_make(const std::vector<uint8_t>& preamble,
-                                                size_t preamble_threshold,
-                                                const std::vector<uint8_t>& sync,
-                                                size_t sync_threshold,
-                                                crc::type crc,
-                                                whitening::sptr descrambler,
-                                                bool enable_rs)
+decoder::decoder_sptr ax100_decoder::mode5(const std::vector<uint8_t>& preamble,
+                                           size_t preamble_threshold,
+                                           const std::vector<uint8_t>& sync,
+                                           size_t sync_threshold,
+                                           crc::type crc,
+                                           whitening::sptr descrambler,
+                                           bool enable_rs)
 {
     return ax100_mode5::make(
         preamble, preamble_threshold, sync, sync_threshold, crc, descrambler, enable_rs);
 }
 
-decoder::decoder_sptr ax100_decoder::mode6_make(crc::type crc,
-                                                whitening::sptr descrambler,
-                                                bool ax25_descramble)
+decoder::decoder_sptr
+ax100_decoder::mode6(crc::type crc, whitening::sptr descrambler, bool ax25_descramble)
 {
     return ax100_mode6::make(crc, descrambler, ax25_descramble);
 }

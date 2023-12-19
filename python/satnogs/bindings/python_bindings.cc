@@ -28,8 +28,6 @@ void bind_amsat_duv_decoder(py::module& m);
 void bind_argos_ldr_decoder(py::module& m);
 void bind_ax25_decoder(py::module& m);
 void bind_ax25_encoder(py::module& m);
-void bind_ax100_mode5_encoder(py::module& m);
-void bind_ax100_mode6_encoder(py::module& m);
 void bind_ax100_decoder(py::module& m);
 void bind_ax100_encoder(py::module& m);
 void bind_ber_calculator(py::module& m);
@@ -96,8 +94,6 @@ PYBIND11_MODULE(satnogs_python, m)
     bind_ax25_encoder(m);
     bind_ax100_decoder(m);
     bind_ax100_encoder(m);
-    bind_ax100_mode5_encoder(m);
-    bind_ax100_mode6_encoder(m);
     bind_ber_calculator(m);
     bind_crc_async(m);
     bind_crc(m);

@@ -31,8 +31,6 @@ list(
   argos_ldr_decoder_python.cc
   ax100_decoder_python.cc
   ax100_encoder_python.cc
-  ax100_mode5_encoder_python.cc
-  ax100_mode6_encoder_python.cc
   ax25_encoder_python.cc
   ax25_decoder_python.cc
   ber_calculator_python.cc

@@ -43,6 +43,7 @@ void bind_crc(py::module& m)
     py::class_<crc> pycrc(m, "crc", D(crc));
 
     py::enum_<crc::type>(pycrc, "type")
+        .value("NONE", crc::type::NONE)
         .value("CRC16_AUG_CCITT", crc::type::CRC16_AUG_CCITT)
         .value("CRC16_AUG_CCITT_XOR", crc::type::CRC16_AUG_CCITT_XOR)
         .value("CRC16_CMS", crc::type::CRC16_CMS)

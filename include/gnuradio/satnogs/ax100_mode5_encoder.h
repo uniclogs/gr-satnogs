@@ -40,6 +40,13 @@ class SATNOGS_API ax100_mode5_encoder : public encoder
 {
 public:
     using sptr = std::shared_ptr<ax100_mode5_encoder>;
+
+    /**
+     * @brief Coded Length field length in bytes
+     *
+     */
+    static constexpr size_t length_size = 3;
+
     static sptr make(const std::vector<uint8_t>& preamble,
                      const std::vector<uint8_t>& sync,
                      crc::type crc,
@@ -54,9 +61,9 @@ public:
     pmt::pmt_t encode(pmt::pmt_t msg);
 
 private:
-    crc::type d_crc;
-    bool d_rs;
-    size_t d_payload_start;
+    const crc::type d_crc;
+    const bool d_rs;
+    const size_t d_payload_start;
     uint8_t* d_pdu;
 };
 

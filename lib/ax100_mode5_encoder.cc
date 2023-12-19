@@ -27,6 +27,7 @@
 #include <gnuradio/satnogs/ax100_mode5_encoder.h>
 #include <gnuradio/satnogs/golay24.h>
 #include <gnuradio/satnogs/libfec/fec.h>
+#include <algorithm>
 
 namespace gr {
 namespace satnogs {
@@ -44,18 +45,17 @@ ax100_mode5_encoder::ax100_mode5_encoder(const std::vector<uint8_t>& preamble,
                                          const std::vector<uint8_t>& sync,
                                          crc::type crc,
                                          bool enable_rs)
-    : d_crc(crc), d_rs(enable_rs)
+    : d_crc(crc), d_rs(enable_rs), d_payload_start(preamble.size() + sync.size())
 {
     if (sync.size() * 8 < 8) {
         throw std::invalid_argument("SYNC word should be at least 8 bits");
     }
 
-    d_pdu = new uint8_t[preamble.size() + sync.size() + 3 + 1024 + 4];
+    d_pdu =
+        new uint8_t[preamble.size() + sync.size() + length_size + 255 + crc::size(d_crc)];
 
     std::copy(preamble.begin(), preamble.end(), d_pdu);
     std::copy(sync.begin(), sync.end(), d_pdu + preamble.size());
-
-    d_payload_start = preamble.size() + sync.size();
 }
 
 ax100_mode5_encoder::~ax100_mode5_encoder() { delete[] d_pdu; }
@@ -73,37 +73,36 @@ pmt::pmt_t ax100_mode5_encoder::encode(pmt::pmt_t msg)
 
     size_t pdu_len(0);
     const uint8_t* pdu = (const uint8_t*)pmt::uniform_vector_elements(b, pdu_len);
-    if (pdu_len > 1024) {
+    if (pdu_len > 223 - crc::size(d_crc)) {
         throw std::runtime_error("ax100_mode5_encoder: PDU received has a size larger "
                                  "than the maximum allowed");
     }
 
-    size_t step = d_rs ? 32 : 0;
+    size_t overhead = d_rs ? 32 : 0;
     golay24 g = golay24();
-    uint32_t enc_len = g.encode12((uint16_t)(pdu_len + step + crc::size(d_crc)), false);
+    uint32_t enc_len =
+        g.encode12((uint16_t)(pdu_len + overhead + crc::size(d_crc)), false);
 
     /* Append the encoded length field */
-    d_pdu[d_payload_start] = enc_len >> 16;
-    d_pdu[d_payload_start + 1] = enc_len >> 8;
-    d_pdu[d_payload_start + 2] = enc_len;
+    size_t idx = d_payload_start;
+    d_pdu[idx++] = enc_len >> 16;
+    d_pdu[idx++] = enc_len >> 8;
+    d_pdu[idx++] = enc_len;
 
+    std::copy_n(pdu, pdu_len, d_pdu + idx);
+    idx += pdu_len;
+
+    overhead +=
+        crc::append(d_crc, d_pdu + idx, d_pdu + d_payload_start + length_size, pdu_len);
+    idx += crc::size(d_crc);
     if (d_rs) {
-        // RS encoding
-        uint8_t payload[pdu_len];
-        uint8_t parity[32] = { 0x00 };
-
-        std::copy(pdu, pdu + pdu_len, payload);
-
-        encode_rs_8(payload, parity, 223 - pdu_len);
-        std::copy(payload, payload + pdu_len, d_pdu + d_payload_start + 3);
-        std::copy(parity, parity + 32, d_pdu + d_payload_start + 3 + pdu_len);
-    } else {
-        std::copy(pdu, pdu + pdu_len, d_pdu + d_payload_start + 3);
+        encode_rs_8(d_pdu + d_payload_start + length_size,
+                    d_pdu + idx,
+                    223 - pdu_len - crc::size(d_crc));
     }
-    step +=
-        crc::append(d_crc, d_pdu + d_payload_start + 3 + pdu_len + step, pdu, pdu_len);
 
-    pmt::pmt_t vecpmt(pmt::make_blob(d_pdu, d_payload_start + 3 + pdu_len + step));
+    pmt::pmt_t vecpmt(
+        pmt::make_blob(d_pdu, d_payload_start + length_size + pdu_len + overhead));
     pmt::pmt_t res(pmt::cons(pmt::PMT_NIL, vecpmt));
     return res;
 }

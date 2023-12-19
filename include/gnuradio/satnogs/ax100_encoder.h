@@ -1,8 +1,8 @@
 /* -*- c++ -*- */
 /*
- * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
+ *  gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2021, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2021-2023, Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,6 +16,8 @@
  *
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
 
 #ifndef INCLUDED_SATNOGS_AX100_ENCODER_H
@@ -38,17 +40,17 @@ namespace satnogs {
 class SATNOGS_API ax100_encoder
 {
 public:
-    static encoder::encoder_sptr mode5_make(const std::vector<uint8_t>& preamble,
-                                            const std::vector<uint8_t>& sync,
-                                            crc::type crc,
-                                            bool enable_rs);
+    static encoder::encoder_sptr mode5(const std::vector<uint8_t>& preamble,
+                                       const std::vector<uint8_t>& sync,
+                                       crc::type crc,
+                                       bool enable_rs);
 
-    static encoder::encoder_sptr mode6_make(size_t preamble_len,
-                                            size_t postamble_len,
-                                            whitening::sptr scrambler,
-                                            bool scramble,
-                                            bool nrzi,
-                                            crc::type crc);
+    static encoder::encoder_sptr mode6(size_t preamble_len,
+                                       size_t postamble_len,
+                                       whitening::sptr scrambler,
+                                       bool scramble,
+                                       bool nrzi,
+                                       crc::type crc);
 };
 
 } // namespace satnogs

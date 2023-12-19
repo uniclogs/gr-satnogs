@@ -25,12 +25,13 @@ parameters:
     dtype: raw
     default: [0x31, 0xe5]
 
-  - id: type
+  - id: crc_type
     label: CRC
     dtype: enum
     default: CRC32_C
     options:
       [
+        NONE,
         CRC16_AUG_CCITT,
         CRC16_AUG_CCITT_XOR,
         CRC16_CMS,
@@ -42,6 +43,7 @@ parameters:
       ]
     option_labels:
       [
+        NONE,
         CRC16_AUG_CCITT,
         CRC16_AUG_CCITT_XOR,
         CRC16_CMS,
@@ -56,7 +58,7 @@ parameters:
     label: Custom CRC definition
     dtype: raw
     default: "satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)"
-    hide: ${ ( 'none' if str(type) == "custom" else 'all') }
+    hide: ${ ( 'none' if str(crc_type) == "custom" else 'all') }
 
   - id: whitening
     label: Whitening
@@ -69,10 +71,10 @@ value: ${ str(id) }
 templates:
   imports: import gnuradio.satnogs as satnogs
   var_make: |-
-    % if str(type) == "custom":
+    % if str(crc_type) == "custom":
     self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, ${custom_crc}, ${whitening}, ${var_len})
     % else:
-    self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, satnogs.crc.${type}, ${whitening}, ${var_len})
+    self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, satnogs.crc.${crc_type}, ${whitening}, ${var_len})
     % endif
 
 file_format: 1

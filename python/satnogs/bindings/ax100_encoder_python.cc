@@ -24,42 +24,67 @@
 namespace py = pybind11;
 
 #include <gnuradio/satnogs/ax100_encoder.h>
+#include <gnuradio/satnogs/ax100_mode5_encoder.h>
+#include <gnuradio/satnogs/ax100_mode6_encoder.h>
 // pydoc.h is automatically generated in the build directory
 #include <ax100_encoder_pydoc.h>
 
 void bind_ax100_encoder(py::module& m)
 {
-
     using ax100_encoder = ::gr::satnogs::ax100_encoder;
-
+    using ax100_mode5_encoder = ::gr::satnogs::ax100_mode5_encoder;
+    using ax100_mode6_encoder = ::gr::satnogs::ax100_mode6_encoder;
 
     py::class_<ax100_encoder, std::shared_ptr<ax100_encoder>>(
         m, "ax100_encoder", D(ax100_encoder))
-
         .def(py::init<>(), D(ax100_encoder, ax100_encoder, 0))
-        .def(py::init<gr::satnogs::ax100_encoder const&>(),
-             py::arg("arg0"),
-             D(ax100_encoder, ax100_encoder, 1))
-
-
-        .def_static("mode5_make",
-                    &ax100_encoder::mode5_make,
+        .def(py::init<gr::satnogs::ax100_encoder const&>())
+        .def_static("mode5",
+                    &ax100_encoder::mode5,
                     py::arg("preamble"),
                     py::arg("sync"),
                     py::arg("crc"),
                     py::arg("enable_rs"),
-                    D(ax100_encoder, mode5_make))
-
-
-        .def_static("mode6_make",
-                    &ax100_encoder::mode6_make,
+                    D(ax100_mode5_encoder, make))
+        .def_static("mode6",
+                    &ax100_encoder::mode6,
                     py::arg("preamble_len"),
                     py::arg("postamble_len"),
                     py::arg("scrambler"),
                     py::arg("scramble"),
                     py::arg("nrzi"),
                     py::arg("crc"),
-                    D(ax100_encoder, mode6_make))
+                    D(ax100_mode6_encoder, make));
 
-        ;
+    py::class_<ax100_mode5_encoder,
+               gr::satnogs::encoder,
+               std::shared_ptr<ax100_mode5_encoder>>(
+        m, "ax100_mode5_encoder", D(ax100_mode5_encoder))
+        .def(py::init(&ax100_mode5_encoder::make),
+             py::arg("preamble"),
+             py::arg("sync"),
+             py::arg("crc"),
+             py::arg("enable_rs"),
+             D(ax100_mode5_encoder, make))
+        .def("encode",
+             &ax100_mode5_encoder::encode,
+             py::arg("msg"),
+             D(ax100_mode5_encoder, encode));
+
+    py::class_<ax100_mode6_encoder,
+               gr::satnogs::encoder,
+               std::shared_ptr<ax100_mode6_encoder>>(
+        m, "ax100_mode6_encoder", D(ax100_mode6_encoder))
+        .def(py::init(&ax100_mode6_encoder::make),
+             py::arg("preamble_len"),
+             py::arg("postamble_len"),
+             py::arg("scrambler"),
+             py::arg("scramble"),
+             py::arg("nrzi"),
+             py::arg("crc"),
+             D(ax100_mode6_encoder, make))
+        .def("encode",
+             &ax100_mode6_encoder::encode,
+             py::arg("msg"),
+             D(ax100_mode6_encoder, encode));
 }
