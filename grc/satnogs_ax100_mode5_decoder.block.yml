@@ -6,7 +6,7 @@ parameters:
   - id: preamble
     label: Preamble
     dtype: raw
-    default: [0x55, 0x55, 0x55, 0x55, 0x55]
+    default: "[0x55]*8"
 
   - id: preamble_thrsh
     label: Preamble Threshold
@@ -16,7 +16,7 @@ parameters:
   - id: sync_word
     label: Synchronization Word
     dtype: raw
-    default: [0x31, 0xe5]
+    default: [0x93, 0x0B, 0x51, 0xDE]
 
   - id: sync_thrsh
     label: Synchronization Word Threshold
@@ -61,7 +61,7 @@ parameters:
   - id: whitening
     label: Whitening
     dtype: raw
-    default: "satnogs.whitening_sptr(None)"
+    default: "satnogs.whitening.make_ccsds(True)"
 
   - id: rs
     label: Reed Solomon

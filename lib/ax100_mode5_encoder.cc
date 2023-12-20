@@ -35,18 +35,27 @@ namespace satnogs {
 ax100_mode5_encoder::sptr ax100_mode5_encoder::make(const std::vector<uint8_t>& preamble,
                                                     const std::vector<uint8_t>& sync,
                                                     crc::type crc,
+                                                    whitening::sptr scrambler,
                                                     bool enable_rs)
 {
     return ax100_mode5_encoder::sptr(
-        new ax100_mode5_encoder(preamble, sync, crc, enable_rs));
+        new ax100_mode5_encoder(preamble, sync, crc, scrambler, enable_rs));
 }
 
 ax100_mode5_encoder::ax100_mode5_encoder(const std::vector<uint8_t>& preamble,
                                          const std::vector<uint8_t>& sync,
                                          crc::type crc,
+                                         whitening::sptr scrambler,
                                          bool enable_rs)
-    : d_crc(crc), d_rs(enable_rs), d_payload_start(preamble.size() + sync.size())
+    : d_crc(crc),
+      d_rs(enable_rs),
+      d_payload_start(preamble.size() + sync.size()),
+      d_scrambler(scrambler)
 {
+    if (!d_scrambler) {
+        throw std::invalid_argument("Invalid scrambling object");
+    }
+
     if (sync.size() * 8 < 8) {
         throw std::invalid_argument("SYNC word should be at least 8 bits");
     }
@@ -100,6 +109,11 @@ pmt::pmt_t ax100_mode5_encoder::encode(pmt::pmt_t msg)
                     d_pdu + idx,
                     223 - pdu_len - crc::size(d_crc));
     }
+
+    d_scrambler->reset();
+    d_scrambler->scramble(d_pdu + d_payload_start + length_size,
+                          d_pdu + d_payload_start + length_size,
+                          pdu_len + overhead);
 
     pmt::pmt_t vecpmt(
         pmt::make_blob(d_pdu, d_payload_start + length_size + pdu_len + overhead));

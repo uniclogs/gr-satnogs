@@ -26,7 +26,7 @@
 #include <gnuradio/satnogs/api.h>
 #include <gnuradio/satnogs/crc.h>
 #include <gnuradio/satnogs/encoder.h>
-#include <gnuradio/satnogs/shift_reg.h>
+#include <gnuradio/satnogs/whitening.h>
 #include <vector>
 
 namespace gr {
@@ -49,12 +49,14 @@ public:
 
     static sptr make(const std::vector<uint8_t>& preamble,
                      const std::vector<uint8_t>& sync,
-                     crc::type crc,
-                     bool enable_rs);
+                     crc::type crc = crc::type::CRC32_C,
+                     whitening::sptr scrambler = whitening::make_ccsds(),
+                     bool enable_rs = true);
 
     ax100_mode5_encoder(const std::vector<uint8_t>& preamble,
                         const std::vector<uint8_t>& sync,
                         crc::type crc,
+                        whitening::sptr scrambler,
                         bool enable_rs);
     ~ax100_mode5_encoder();
 
@@ -64,6 +66,7 @@ private:
     const crc::type d_crc;
     const bool d_rs;
     const size_t d_payload_start;
+    whitening::sptr d_scrambler;
     uint8_t* d_pdu;
 };
 

@@ -43,6 +43,7 @@ public:
     static encoder::encoder_sptr mode5(const std::vector<uint8_t>& preamble,
                                        const std::vector<uint8_t>& sync,
                                        crc::type crc,
+                                       whitening::sptr scrambler,
                                        bool enable_rs);
 
     static encoder::encoder_sptr mode6(size_t preamble_len,

@@ -31,12 +31,24 @@
 namespace gr {
 namespace satnogs {
 
+/**
+ * @brief Creates a AX.100 Mode 5 encoder
+ *
+ * @param preamble the preamble to be used. Can be empty
+ * @param sync the synchronization word
+ * @param crc the CRC to be used
+ * @param scrambler the scrambler to be used for the payload section, the CRC and the
+ * RS parity
+ * @param enable_rs set to true to append RS parity bytes
+ * @return sptr shared pointer to the encoder object
+ */
 encoder::encoder_sptr ax100_encoder::mode5(const std::vector<uint8_t>& preamble,
                                            const std::vector<uint8_t>& sync,
                                            crc::type crc,
+                                           whitening::sptr scrambler,
                                            bool enable_rs)
 {
-    return ax100_mode5_encoder::make(preamble, sync, crc, enable_rs);
+    return ax100_mode5_encoder::make(preamble, sync, crc, scrambler, enable_rs);
 }
 
 encoder::encoder_sptr ax100_encoder::mode6(size_t preamble_len,

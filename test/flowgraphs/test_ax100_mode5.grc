@@ -51,17 +51,17 @@ blocks:
     comment: ''
     crc_type: CRC32_C
     custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
-    preamble: '[]'
-    preamble_thrsh: '0'
+    preamble: '[0x55]*8'
+    preamble_thrsh: '5'
     rs: 'True'
     sync_thrsh: '3'
-    sync_word: '[0x93, 0x0B, 0x51, 0xDE]'
-    whitening: None
+    sync_word: '[147, 11, 81, 222]'
+    whitening: satnogs.whitening.make_ccsds(True)
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [56, 340.0]
+    coordinate: [56, 332.0]
     rotation: 0
     state: true
 - name: variable_ax100_mode5_encoder_0
@@ -70,14 +70,15 @@ blocks:
     comment: ''
     crc_type: CRC32_C
     custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
-    preamble: '[0xAA]*32'
+    preamble: '[0x55]*8'
     rs: 'True'
-    sync_word: '[0x93, 0x0B, 0x51, 0xDE]'
+    sync_word: '[147, 11, 81, 222]'
+    whitening: satnogs.whitening.make_ccsds(True)
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [56, 228.0]
+    coordinate: [56, 204.0]
     rotation: 0
     state: true
 - name: blocks_message_strobe_1
@@ -217,7 +218,7 @@ blocks:
     frame_size: '64'
     maxoutbuf: '0'
     minoutbuf: '0'
-    nframes: '20000'
+    nframes: '100'
     skip: '10'
   states:
     bus_sink: false

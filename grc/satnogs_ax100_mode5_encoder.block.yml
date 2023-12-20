@@ -6,12 +6,12 @@ parameters:
   - id: preamble
     label: Preamble
     dtype: raw
-    default: [0x55, 0x55, 0x55, 0x55, 0x55]
+    default: "[0x55]*8"
 
   - id: sync_word
     label: Synchronization Word
     dtype: raw
-    default: [0x31, 0xe5]
+    default: [0x93, 0x0B, 0x51, 0xDE]
 
   - id: crc_type
     label: CRC
@@ -48,6 +48,11 @@ parameters:
     default: "satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)"
     hide: ${ ( 'none' if str(crc_type) == "custom" else 'all') }
 
+  - id: whitening
+    label: Whitening
+    dtype: raw
+    default: "satnogs.whitening.make_ccsds(True)"
+
   - id: rs
     label: Reed Solomon
     dtype: bool
@@ -62,10 +67,10 @@ templates:
   var_make: |-
     % if str(crc_type) == "custom":
     self.${id} = ${id} = satnogs.ax100_encoder.mode5(${preamble}, ${sync_word},\
-     ${custom_crc}, ${rs})
+     ${custom_crc}, ${whitening}, ${rs})
     % else:
     self.${id} = ${id} = satnogs.ax100_encoder.mode5(${preamble}, ${sync_word},\
-     satnogs.crc.${crc_type}, ${rs})
+     satnogs.crc.${crc_type}, ${whitening}, ${rs})
     % endif
 
 file_format: 1

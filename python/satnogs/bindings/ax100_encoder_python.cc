@@ -44,6 +44,7 @@ void bind_ax100_encoder(py::module& m)
                     py::arg("preamble"),
                     py::arg("sync"),
                     py::arg("crc"),
+                    py::arg("scrambler"),
                     py::arg("enable_rs"),
                     D(ax100_mode5_encoder, make))
         .def_static("mode6",
@@ -64,6 +65,7 @@ void bind_ax100_encoder(py::module& m)
              py::arg("preamble"),
              py::arg("sync"),
              py::arg("crc"),
+             py::arg("scrambler"),
              py::arg("enable_rs"),
              D(ax100_mode5_encoder, make))
         .def("encode",
