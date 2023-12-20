@@ -68,7 +68,7 @@ whitening::sptr whitening::make_g3ruh(bool msb) { return make(0x21, 0x0, 16, msb
  * absence of a scrambler
  * @return shared pointer to a dummy scrambler/descrambler
  */
-whitening::sptr whitening::make_none() { return make(0x0, 0x0, 16, true, true); }
+whitening::sptr whitening::make_none() { return make(0x0, 0x0, 16, true); }
 
 
 /**
