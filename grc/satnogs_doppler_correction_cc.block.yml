@@ -20,7 +20,7 @@ parameters:
   - id: corrections_per_sec
     label: Corrections per Second
     dtype: int
-    default: 1000
+    default: 1
 
   - id: tag_name
     label: Tag name
@@ -43,6 +43,8 @@ outputs:
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  make: satnogs.doppler_correction_cc(${doppler_src}, ${sampling_rate}, ${offset}, ${corrections_per_sec}, ${tag_name})
+  make: |-
+    satnogs.doppler_correction_cc(${doppler_src}, ${sampling_rate},\
+      ${offset}, ${corrections_per_sec}, ${tag_name})
 
 file_format: 1

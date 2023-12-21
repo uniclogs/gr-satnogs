@@ -75,6 +75,9 @@ test:
     - grcc -r ../test/flowgraphs/test_ieee802154.grc
     - grcc -r ../test/flowgraphs/test_ax100_mode5.grc
     - grcc -r ../test/flowgraphs/test_ax100_mode6.grc
+    - rigctld &
+    - ../test/scripts/rigctl_scenario.sh 435000000 15 &
+    - grcc -r ../test/flowgraphs/test_rigctl.grc
 
 # 'build' stage
 debian:
