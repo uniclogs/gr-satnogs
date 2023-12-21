@@ -31,6 +31,7 @@ set(CMAKE_BUILD_TYPE
 cmake_minimum_required(VERSION 3.8)
 project(gr-satnogs CXX C)
 enable_testing()
+include(CTest)
 
 set(CMAKE_CXX_STANDARD
     17
