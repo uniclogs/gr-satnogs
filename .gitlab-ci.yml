@@ -74,6 +74,7 @@ test:
     - grcc -r ../test/flowgraphs/test_ax25.grc
     - grcc -r ../test/flowgraphs/test_ieee802154.grc
     - grcc -r ../test/flowgraphs/test_ax100_mode5.grc
+    - grcc -r ../test/flowgraphs/test_ax100_mode6.grc
 
 # 'build' stage
 debian:

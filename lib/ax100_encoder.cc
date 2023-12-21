@@ -40,7 +40,7 @@ namespace satnogs {
  * @param scrambler the scrambler to be used for the payload section, the CRC and the
  * RS parity
  * @param enable_rs set to true to append RS parity bytes
- * @return sptr shared pointer to the encoder object
+ * @return encoder::encoder_sptr shared pointer to the encoder object
  */
 encoder::encoder_sptr ax100_encoder::mode5(const std::vector<uint8_t>& preamble,
                                            const std::vector<uint8_t>& sync,
@@ -51,15 +51,30 @@ encoder::encoder_sptr ax100_encoder::mode5(const std::vector<uint8_t>& preamble,
     return ax100_mode5_encoder::make(preamble, sync, crc, scrambler, enable_rs);
 }
 
+/**
+ * @brief Creates a AX.100 Mode 5 encoder
+ *
+ * @param preamble_len the number of repetitions of the AX.25 SYNC flag at the start of
+ * the frame
+ * @param postamble_len the number of repetitions of the AX.25 SYNC flag at the end of the
+ * frame
+ * @param scrambler the scrambler that will scramble the payload <b>before</b> the AX.25
+ * frame
+ * @param ax25_scrambling if true, AX.25 will apply its own scrambling
+ * @param nrzi if true output will be NRZI encoded
+ * @param crc the CRC to be appended at the end of the payload. This CRC does not affect
+ * in any way the AX.25 CRC
+ * @return encoder::encoder_sptr shared pointer to the encoder object
+ */
 encoder::encoder_sptr ax100_encoder::mode6(size_t preamble_len,
                                            size_t postamble_len,
                                            whitening::sptr scrambler,
-                                           bool scramble,
+                                           bool ax25_scrambling,
                                            bool nrzi,
                                            crc::type crc)
 {
     return ax100_mode6_encoder::make(
-        preamble_len, postamble_len, scrambler, scramble, nrzi, crc);
+        preamble_len, postamble_len, scrambler, ax25_scrambling, nrzi, crc);
 }
 
 } /* namespace satnogs */

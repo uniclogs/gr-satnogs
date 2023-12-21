@@ -49,7 +49,7 @@ public:
     static encoder::encoder_sptr mode6(size_t preamble_len,
                                        size_t postamble_len,
                                        whitening::sptr scrambler,
-                                       bool scramble,
+                                       bool ax25_scrambling,
                                        bool nrzi,
                                        crc::type crc);
 };

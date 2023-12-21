@@ -7,44 +7,16 @@ parameters:
     label: CRC
     dtype: enum
     default: CRC32_C
-    options:
-      [
-        NONE,
-        CRC16_AUG_CCITT,
-        CRC16_AUG_CCITT_XOR,
-        CRC16_CMS,
-        CRC16_HDLC,
-        CRC16_KERMIT,
-        CRC16_XMODEM,
-        CRC32_C,
-        custom,
-      ]
-    option_labels:
-      [
-        NONE,
-        CRC16_AUG_CCITT,
-        CRC16_AUG_CCITT_XOR,
-        CRC16_CMS,
-        CRC16_HDLC,
-        CRC16_KERMIT,
-        CRC16_XMODEM,
-        CRC32_C,
-        Custom,
-      ]
-
-  - id: custom_crc
-    label: Custom CRC definition
-    dtype: raw
-    default: "satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)"
-    hide: ${ ( 'none' if str(crc_type) == "custom" else 'all') }
+    options: [NONE, CRC32_C]
+    option_labels: [NONE, CRC32_C]
 
   - id: whitening
     label: Whitening
     dtype: raw
-    default: "satnogs.whitening.make_ccsds()"
+    default: "satnogs.whitening.make_ccsds(True)"
 
   - id: descramble
-    label: G3RUH Scrambling
+    label: AX.25 Descrambling
     dtype: bool
     default: "True"
     options: ["True", "False"]
@@ -55,12 +27,7 @@ value: ${ str(id) }
 templates:
   imports: import gnuradio.satnogs as satnogs
   var_make: |-
-    % if str(crc_type) == "custom":
-    self.${id} = ${id} = satnogs.ax100_decoder.mode6(${custom_crc},\
-     ${whitening}, ${rs})
-    % else:
     self.${id} = ${id} = satnogs.ax100_decoder.mode6(satnogs.crc.${crc_type},\
-     ${whitening}, ${rs})
-    % endif
+     ${whitening}, ${descramble})
 
 file_format: 1
