@@ -17,10 +17,10 @@ include:
   - template: 'Security/SAST.gitlab-ci.yml'
   - template: 'Security/Secret-Detection.gitlab-ci.yml'
   - project: 'librespacefoundation/templates/gitlab-ci'
-    ref: 'main'
+    ref: '8da7485c6c2050fa67db1368f1731cf36dc54e37'
     file: '.gitlab-ci-sign-off.yml'
   - project: 'librespacefoundation/templates/gitlab-ci'
-    ref: 'main'
+    ref: '8da7485c6c2050fa67db1368f1731cf36dc54e37'
     file: '.gitlab-ci-obs-debian.yml'
 
 # 'static' stage
