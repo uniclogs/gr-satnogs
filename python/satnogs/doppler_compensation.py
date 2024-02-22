@@ -25,6 +25,7 @@ from gnuradio.filter import firdes
 from gnuradio.filter import pfb
 import weakref
 import math
+import gnuradio.satnogs as satnogs
 
 class doppler_compensation(gr.hier_block2):
     """ Doppler compensation and resampling block
