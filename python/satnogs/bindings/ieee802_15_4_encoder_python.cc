@@ -46,6 +46,7 @@ void bind_ieee802_15_4_encoder(py::module& m)
              py::arg("crc"),
              py::arg("scrambler"),
              py::arg("var_len") = true,
+             py::arg("rs") = false,
              D(ieee802_15_4_encoder, make))
 
 

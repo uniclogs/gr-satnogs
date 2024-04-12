@@ -65,6 +65,13 @@ parameters:
     dtype: raw
     default: "satnogs.whitening_sptr(None)"
 
+  - id: rs
+    label: Use RS(225,233)
+    dtype: bool
+    default: "True"
+    options: ["True", "False"]
+    option_labels: ["Enable", "Disable"]
+
 # Happy hacky times again...
 value: ${ str(id) }
 
@@ -72,9 +79,9 @@ templates:
   imports: import gnuradio.satnogs as satnogs
   var_make: |-
     % if str(crc_type) == "custom":
-    self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, ${custom_crc}, ${whitening}, ${var_len})
+    self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, ${custom_crc}, ${whitening}, ${var_len}, ${rs})
     % else:
-    self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, satnogs.crc.${crc_type}, ${whitening}, ${var_len})
+    self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, satnogs.crc.${crc_type}, ${whitening}, ${var_len}, ${rs})
     % endif
 
 file_format: 1
