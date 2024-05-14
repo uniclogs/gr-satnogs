@@ -44,7 +44,12 @@ public:
     pmt::pmt_t data;     /**< a dictionary with the PDU with of decoded data and the
                             corresponding metadata for the decoded frame */
 
-    decoder_status() : consumed(0), decode_success(false), data(pmt::make_dict()) {}
+    decoder_status()
+        : consumed(0),
+          decode_success(false),
+          data(pmt::cons(pmt::make_dict(), pmt::get_PMT_NIL()))
+    {
+    }
 };
 
 typedef class decoder_status decoder_status_t;
