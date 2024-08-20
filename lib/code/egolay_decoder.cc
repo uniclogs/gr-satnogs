@@ -34,7 +34,7 @@ egolay_decoder::egolay_decoder(bool packed)
 {
 }
 
-void egolay_decoder::generic_work(void* inbuffer, void* outbuffer)
+void egolay_decoder::generic_work(const void* inbuffer, void* outbuffer)
 {
     itpp::bvec coded;
     to_bvec(coded, static_cast<const uint8_t*>(inbuffer));

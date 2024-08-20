@@ -38,7 +38,7 @@ public:
 
     ccsds_rs_decoder(ccsds_rs_encoder::ecc e, ccsds_rs_encoder::interleaving_depth depth);
 
-    void generic_work(void* inbuffer, void* outbuffer) override;
+    void generic_work(const void* inbuffer, void* outbuffer) override;
 
     /*!
      * Returns the rate of the code. For every r input bits, there

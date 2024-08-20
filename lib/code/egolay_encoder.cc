@@ -72,7 +72,7 @@ bool egolay_encoder::set_frame_size(unsigned int frame_size)
     return true;
 }
 
-void egolay_encoder::generic_work(void* inbuffer, void* outbuffer)
+void egolay_encoder::generic_work(const void* inbuffer, void* outbuffer)
 {
     itpp::bvec uncoded;
     to_bvec(uncoded, static_cast<const uint8_t*>(inbuffer));

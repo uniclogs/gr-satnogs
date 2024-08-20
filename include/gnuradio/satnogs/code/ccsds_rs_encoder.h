@@ -129,7 +129,7 @@ public:
      */
     bool set_frame_size(unsigned int frame_size) override;
 
-    void generic_work(void* inbuffer, void* outbuffer) override;
+    void generic_work(const void* inbuffer, void* outbuffer) override;
 
 private:
     const ecc m_ecc;

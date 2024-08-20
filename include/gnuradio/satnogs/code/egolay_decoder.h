@@ -36,7 +36,7 @@ public:
 
     egolay_decoder(bool packed = false);
 
-    void generic_work(void* inbuffer, void* outbuffer) override;
+    void generic_work(const void* inbuffer, void* outbuffer) override;
 
     /*!
      * Returns the rate of the code. For every r input bits, there
