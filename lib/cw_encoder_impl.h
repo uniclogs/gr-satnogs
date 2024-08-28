@@ -42,6 +42,7 @@ private:
     size_t d_windows_remaining;
     morse_symbol_t d_cw_symbol;
     gr::fxpt_nco d_nco;
+    gr::logger_ptr d_logger;
 
 
     std::string get_cw_symbol(char c);

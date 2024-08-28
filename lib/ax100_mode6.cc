@@ -27,7 +27,6 @@
 #include <gnuradio/satnogs/ax100_mode6.h>
 #include <gnuradio/satnogs/ax25.h>
 #include <gnuradio/satnogs/libfec/fec.h>
-#include <gnuradio/satnogs/log.h>
 #include <gnuradio/satnogs/metadata.h>
 #include <gnuradio/satnogs/utils.h>
 
@@ -162,7 +161,7 @@ bool ax100_mode6::_decode(decoder_status_t& status)
                 decode_1b(d_bitstream[i]);
                 if ((d_shift_reg >> 16) == ax25::sync_flag) {
                     d_sample_cnt = nitems_read() + i - d_frame_start;
-                    LOG_DEBUG("Found frame end");
+                    d_logger->debug("Found frame end");
                     if (enter_frame_end(status)) {
                         d_bitstream.erase(d_bitstream.begin(),
                                           d_bitstream.begin() + i + 1);
@@ -184,7 +183,7 @@ bool ax100_mode6::_decode(decoder_status_t& status)
 
                         /*Check if the frame limit was reached */
                         if (d_received_bytes >= d_max_frame_len) {
-                            LOG_DEBUG("Wrong size");
+                            d_logger->debug("Wrong size");
                             reset_state();
                             cont = true;
                             break;
@@ -198,7 +197,7 @@ bool ax100_mode6::_decode(decoder_status_t& status)
             d_start_idx = d_bitstream.size();
             return false;
         default:
-            LOG_ERROR("Invalid decoding state");
+            d_logger->error("Invalid decoding state");
             reset_state();
             return false;
         }
@@ -278,7 +277,7 @@ bool ax100_mode6::enter_frame_end(decoder_status_t& status)
         d_received_bytes - (2 + ax25::min_addr_len + crc::size(crc::type::CRC16_HDLC));
     /* Skip the AX.25 header, not part of the RS block */
     uint8_t* payload = d_frame_buffer + 2 + ax25::min_addr_len;
-    LOG_DEBUG("LEN: %u", payload_len);
+    d_logger->debug("LEN: {}", payload_len);
     if (d_descrambler) {
         d_descrambler->descramble(payload, payload, payload_len);
     }
@@ -287,7 +286,7 @@ bool ax100_mode6::enter_frame_end(decoder_status_t& status)
     payload_len -= 32;
 
     if (ret < 0) {
-        LOG_DEBUG("RS failed");
+        d_logger->debug("RS failed");
         reset_state();
         return false;
     }

@@ -28,7 +28,6 @@
 #include <gnuradio/io_signature.h>
 #include <gnuradio/satnogs/ax25.h>
 #include <gnuradio/satnogs/ax25_decoder.h>
-#include <gnuradio/satnogs/log.h>
 #include <gnuradio/satnogs/metadata.h>
 
 namespace gr {
@@ -114,7 +113,7 @@ bool ax25_decoder::_decode(decoder_status_t& status)
             for (size_t i = 0; i < d_bitstream.size(); i++) {
                 decode_1b(d_bitstream[i]);
                 if (ax25::sync_flag == d_shift_reg) {
-                    LOG_DEBUG("Have SYNC");
+                    d_logger->debug("Have SYNC");
                     /*
                      * If this was a false positive, the next possible valid AX.25 flag
                      * may start at the last 0 received of this false positive. So we
@@ -160,10 +159,10 @@ bool ax25_decoder::_decode(decoder_status_t& status)
                         d_start_idx = 7;
                         enter_decoding_state();
                         cont = true;
-                        LOG_DEBUG("Entering decode");
+                        d_logger->debug("Entering decode");
                         break;
                     } else {
-                        LOG_DEBUG("Skip AX.25 flag");
+                        d_logger->debug("Skip AX.25 flag");
                     }
                     d_decoded_bits = 0;
                 }
@@ -210,7 +209,7 @@ bool ax25_decoder::_decode(decoder_status_t& status)
                     /*This was a stuffed bit */
                     d_dec_b <<= 1;
                 } else if ((d_shift_reg & 0xfe) == 0xfe) {
-                    LOG_DEBUG("Invalid shift register value 0x%02x", d_shift_reg);
+                    d_logger->debug("Invalid shift register value {:02#x}", d_shift_reg);
                     /*
                      * Again at this point, we have not encounter yet any AX.25 flag
                      * so it is safe to drop all processed samples, except those that
@@ -231,7 +230,7 @@ bool ax25_decoder::_decode(decoder_status_t& status)
 
                         /*Check if the frame limit was reached */
                         if (d_received_bytes >= d_max_frame_len) {
-                            LOG_DEBUG("Wrong size");
+                            d_logger->debug("Wrong size");
                             reset_state();
                             cont = true;
                             break;
@@ -245,7 +244,7 @@ bool ax25_decoder::_decode(decoder_status_t& status)
             d_start_idx = d_bitstream.size();
             return false;
         default:
-            LOG_ERROR("Invalid decoding state");
+            d_logger->error("Invalid decoding state");
             reset_state();
             return false;
         }
@@ -316,7 +315,7 @@ bool ax25_decoder::enter_frame_end(decoder_status_t& status)
         metadata::add_sample_cnt(status.data, d_sample_cnt);
         status.decode_success = true;
         reset_state();
-        LOG_DEBUG("CRC correct");
+        d_logger->debug("CRC correct");
         return true;
     } else {
         /* Try to correct up to 1-bit*/
@@ -330,11 +329,11 @@ bool ax25_decoder::enter_frame_end(decoder_status_t& status)
             metadata::add_sample_cnt(status.data, d_sample_cnt);
             status.decode_success = true;
             reset_state();
-            LOG_DEBUG("CRC correct");
+            d_logger->debug("CRC correct");
             return true;
         }
 
-        LOG_DEBUG("Wrong crc");
+        d_logger->debug("Wrong crc");
         if (!d_crc_check) {
             metadata::add_decoder(status.data, this);
             metadata::add_pdu(

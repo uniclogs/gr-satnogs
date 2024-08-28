@@ -49,7 +49,6 @@ install(
         ieee802_15_4_variant_decoder.h
         iq_sink.h
         json_converter.h
-        log.h
         metadata.h
         metadata_sink.h
         morse_debug_source.h

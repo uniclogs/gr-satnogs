@@ -27,7 +27,6 @@
 #include <gnuradio/satnogs/ax100_mode5.h>
 #include <gnuradio/satnogs/golay24.h>
 #include <gnuradio/satnogs/libfec/fec.h>
-#include <gnuradio/satnogs/log.h>
 #include <gnuradio/satnogs/metadata.h>
 #include <gnuradio/satnogs/utils.h>
 
@@ -154,7 +153,7 @@ void ax100_mode5::reset()
     d_state = SEARCHING;
     d_preamble_shift_reg.reset();
     d_sync_shift_reg.reset();
-    LOG_DEBUG("RESET");
+    d_logger->debug("RESET");
 }
 
 size_t ax100_mode5::input_multiple() const { return 8; }
@@ -188,7 +187,7 @@ int ax100_mode5::search_sync(const uint8_t* in, int len)
         shift_reg tmp = d_sync_shift_reg ^ d_sync;
         d_cnt++;
         if (tmp.count() <= d_sync_thrsh) {
-            LOG_DEBUG("DECODING_FRAME_LEN");
+            d_logger->debug("DECODING_FRAME_LEN");
             d_state = DECODING_FRAME_LEN;
             d_cnt = 0;
             return i + 1;
@@ -224,7 +223,7 @@ int ax100_mode5::decode_frame_len(const uint8_t* in, int len)
             golay24 g = golay24();
             if (g.decode24(&len, coded_len)) {
                 d_len = len & 0xFF;
-                LOG_DEBUG("FRAME LEN: %zu", d_len);
+                d_logger->debug("FRAME LEN: {}", d_len);
                 if (d_len > max_frame_len()) {
                     reset();
                     return (i + 1) * 8;

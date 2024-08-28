@@ -19,7 +19,6 @@
  */
 
 #include <gnuradio/satnogs/cw_decoder_priv.h>
-#include <gnuradio/satnogs/log.h>
 #include <gnuradio/satnogs/metadata.h>
 #include <gnuradio/satnogs/utils.h>
 #include <cmath>
@@ -54,7 +53,8 @@ cw_decoder_priv::cw_decoder_priv(
        */
       d_movs(dot_duration / 2, 1.0f),
       d_std_movs(5, 1.0f),
-      d_std_sq_movs(5, 1.0f)
+      d_std_sq_movs(5, 1.0f),
+      d_logger(std::make_shared<gr::logger>("cw_decoder"))
 {
 }
 
@@ -94,7 +94,7 @@ std::string cw_decoder_priv::received_symbol(morse_symbol_t s)
         }
         break;
     default:
-        LOG_ERROR("cw_ecoder: Invalid symbol");
+        d_logger->error("cw encoder: Invalid symbol");
         break;
     }
 

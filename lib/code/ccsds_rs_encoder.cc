@@ -45,7 +45,7 @@ ccsds_rs_encoder::ccsds_rs_encoder(ecc e, interleaving_depth depth)
       m_frame_len(0)
 {
     if (m_ecc == ecc::ecc8) {
-        GR_LOG_FATAL(d_logger, "Currently ECC8 is not supported");
+        d_logger->fatal("Currently ECC8 is not supported");
         throw std::runtime_error("Currently ECC8 is not supported");
     }
     set_frame_size(m_max_in_frame_len);
@@ -71,10 +71,9 @@ const char* ccsds_rs_encoder::get_output_conversion() { return "packed_bits"; }
 bool ccsds_rs_encoder::set_frame_size(unsigned int frame_size)
 {
     if (frame_size > m_max_in_frame_len) {
-        GR_LOG_INFO(d_logger,
-                    fmt::format("tried to set frame to {}; max possible is {}",
-                                frame_size,
-                                m_max_in_frame_len));
+        d_logger->info("tried to set frame to {}; max possible is {}",
+                       frame_size,
+                       m_max_in_frame_len);
         return false;
     }
     m_frame_len = frame_size;
@@ -91,7 +90,7 @@ void ccsds_rs_encoder::generic_work(const void* inbuffer, void* outbuffer)
 
     /* Virtual fill should fill entirely on all interleaved blocks */
     if (total_vfill % interleaving) {
-        GR_LOG_FATAL(d_logger, "Invalid combination of frame size and settings");
+        d_logger->fatal("Invalid combination of frame size and settings");
         throw std::runtime_error(alias() +
                                  ": Invalid combination of frame size and settings");
     }

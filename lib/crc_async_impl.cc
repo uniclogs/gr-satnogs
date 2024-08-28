@@ -153,7 +153,7 @@ void crc_async_impl::check(const CRC::Parameters<CRCType, CRCWidth>& crc, pmt::p
     const uint8_t* bytes_in = pmt::u8vector_elements(bytes, pkt_len);
     bool ok = crc::check(crc, bytes_in, pkt_len, m_nbo);
     if (!ok) {
-        GR_LOG_DEBUG(this->d_logger, fmt::format("Wrong CRC"));
+        d_logger->debug("Wrong CRC");
         return;
     }
 
@@ -193,7 +193,7 @@ void crc_async_impl::check(crc::type crc, pmt::pmt_t msg)
     const uint8_t* bytes_in = pmt::u8vector_elements(bytes, pkt_len);
     bool ok = crc::check(crc, bytes_in, pkt_len, m_nbo);
     if (!ok) {
-        GR_LOG_DEBUG(this->d_logger, fmt::format("Wrong CRC"));
+        d_logger->debug("Wrong CRC");
         return;
     }
 

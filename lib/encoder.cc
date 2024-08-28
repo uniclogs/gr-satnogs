@@ -24,7 +24,6 @@
 
 #include <gnuradio/io_signature.h>
 #include <gnuradio/satnogs/encoder.h>
-#include <gnuradio/satnogs/log.h>
 
 namespace gr {
 namespace satnogs {

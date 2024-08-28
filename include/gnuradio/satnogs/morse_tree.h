@@ -79,6 +79,7 @@ private:
     const size_t d_buff_len;
     size_t d_word_len;
     char* d_word_buffer;
+    gr::logger_ptr d_logger;
 
     void construct_tree();
     void delete_tree(tree_node* node);

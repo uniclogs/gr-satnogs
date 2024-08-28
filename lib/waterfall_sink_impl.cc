@@ -72,7 +72,7 @@ waterfall_sink_impl::waterfall_sink_impl(float samp_rate,
 
     d_fos.open(filename, std::ios::binary | std::ios::trunc);
     if (d_fos.fail()) {
-        GR_LOG_FATAL(d_logger, "Could not create file for writing");
+        d_logger->crit("Could not create file for writing");
         throw std::runtime_error("Could not create file for writing");
     }
 }
@@ -111,7 +111,7 @@ int waterfall_sink_impl::work(int noutput_items,
         compute_mean(in, n_fft);
         break;
     default:
-        GR_LOG_ERROR(d_logger, "Wrong waterfall mode");
+        d_logger->error("Wrong waterfall mode");
         throw std::runtime_error("Wrong waterfall mode");
     }
     return n_fft * d_fft_size;

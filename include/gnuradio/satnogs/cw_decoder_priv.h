@@ -82,6 +82,7 @@ private:
      * Moving sum for the calculation of the local std
      */
     moving_sum<float> d_std_sq_movs;
+    gr::logger_ptr d_logger;
 
     inline bool is_triggered(float meanval, float cv);
 

@@ -21,6 +21,7 @@
 #ifndef INCLUDED_SATNOGS_DECODER_H
 #define INCLUDED_SATNOGS_DECODER_H
 
+#include <gnuradio/logger.h>
 #include <gnuradio/satnogs/api.h>
 #include <pmt/pmt.h>
 #include <cstdint>
@@ -121,6 +122,8 @@ protected:
     void incr_nitems_read(size_t nitems);
 
     uint64_t nitems_read() const;
+
+    gr::logger_ptr d_logger;
 
 private:
     const std::string d_name;

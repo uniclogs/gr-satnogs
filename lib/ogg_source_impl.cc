@@ -49,23 +49,22 @@ ogg_source_impl::ogg_source_impl(const std::string& filename, int channels, bool
       m_out_buffer(pcm_buffer_size, 0)
 {
     if (channels < 1) {
-        GR_LOG_FATAL(d_logger, "At least one output channels should be specified");
+        d_logger->crit("At least one output channels should be specified");
         throw std::invalid_argument("At least one output channels should"
                                     " be specified");
     }
 
     if (ov_fopen(filename.c_str(), &m_ogvorb_f) < 0) {
-        GR_LOG_FATAL(d_logger, fmt::format("Could not open {}", filename));
+        d_logger->crit("Could not open {}", filename);
         throw std::invalid_argument((fmt::format("Could not open {}", filename)));
     }
 
     vorbis_info* vi = ov_info(&m_ogvorb_f, -1);
     if (vi->channels != channels) {
-        GR_LOG_FATAL(d_logger,
-                     fmt::format("Channels number specified ({}) does not match the "
-                                 "channels of the ogg stream ({})",
-                                 channels,
-                                 vi->channels));
+        d_logger->crit("Channels number specified ({}) does not match the "
+                       "channels of the ogg stream ({})",
+                       channels,
+                       vi->channels);
     }
 
     const int alignment_multiple = volk_get_alignment() / sizeof(float);
@@ -105,7 +104,7 @@ int ogg_source_impl::work(int noutput_items,
                 ov_time_seek(&m_ogvorb_f, 0);
                 return 0;
             }
-            GR_LOG_WARN(d_logger, "File is not seakable.");
+            d_logger->warn("File is not seakable");
         }
         return WORK_DONE;
     }

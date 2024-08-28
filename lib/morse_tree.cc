@@ -23,7 +23,6 @@
 #endif
 
 #include <gnuradio/io_signature.h>
-#include <gnuradio/satnogs/log.h>
 #include <gnuradio/satnogs/morse_tree.h>
 #include <string.h>
 
@@ -39,7 +38,8 @@ morse_tree::morse_tree(size_t max_len)
       d_current(d_root),
       d_buff_len(max_len),
       d_word_len(0),
-      d_word_buffer(new char[max_len])
+      d_word_buffer(new char[max_len]),
+      d_logger(std::make_shared<gr::logger>("morse_tree"))
 {
     construct_tree();
 }
@@ -56,7 +56,8 @@ morse_tree::morse_tree(char unrecognized, size_t max_len)
       d_current(d_root),
       d_buff_len(max_len),
       d_word_len(0),
-      d_word_buffer(new char[max_len])
+      d_word_buffer(new char[max_len]),
+      d_logger(std::make_shared<gr::logger>("morse_tree"))
 {
     construct_tree();
 }
@@ -233,7 +234,7 @@ bool morse_tree::received_symbol(morse_symbol_t s)
         }
         break;
     default:
-        LOG_ERROR("Unsupported Morse symbol");
+        d_logger->error("Unsupported Morse symbol");
         return false;
     }
     return ret;

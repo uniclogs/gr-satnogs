@@ -54,7 +54,7 @@ ogg_encoder_impl::ogg_encoder_impl(const std::string& filename,
     vorbis_info_init(&d_vi);
     int ret = vorbis_encode_init_vbr(&d_vi, 1, samp_rate, quality);
     if (ret) {
-        GR_LOG_ERROR(d_logger, "Could not create vorbis encoder");
+        d_logger->error("Could not create vorbis encoder");
         throw std::runtime_error("Could not create vorbis encoder");
     }
 

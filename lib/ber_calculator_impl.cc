@@ -56,7 +56,7 @@ ber_calculator_impl::ber_calculator_impl(size_t frame_size, size_t nframes, size
       m_received(0)
 {
     if (frame_size < 8) {
-        GR_LOG_FATAL(d_logger, "Minimum supported frame size is 8 bytes");
+        d_logger->fatal("Minimum supported frame size is 8 bytes");
         throw std::invalid_argument("Minimum supported frame size is 8 bytes");
     }
 

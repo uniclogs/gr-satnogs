@@ -25,7 +25,6 @@
 
 #include "cw_encoder_impl.h"
 #include <gnuradio/io_signature.h>
-#include <gnuradio/satnogs/log.h>
 
 namespace gr {
 namespace satnogs {
@@ -49,7 +48,8 @@ cw_encoder_impl::cw_encoder_impl(double samp_rate, double cw_freq, size_t wpm)
       d_window_size(0),
       d_windows_remaining(0),
       d_cw_symbol(MORSE_L_SPACE),
-      d_nco()
+      d_nco(),
+      d_logger(std::make_shared<gr::logger>("cw_encoder"))
 {
     message_port_register_in(pmt::mp("symbol"));
 
@@ -110,7 +110,7 @@ int cw_encoder_impl::work(int noutput_items,
             d_windows_remaining = (d_dot_samples / d_window_size) * 7;
             break;
         default:
-            LOG_WARN("Unrecognized CW symbol");
+            d_logger->warn("Unrecognized CW symbol");
             return 0;
         }
     }

@@ -27,7 +27,6 @@
 
 #include <gnuradio/satnogs/argos_ldr_decoder.h>
 #include <gnuradio/satnogs/ax25.h>
-#include <gnuradio/satnogs/log.h>
 #include <gnuradio/satnogs/metadata.h>
 
 namespace gr {
@@ -132,7 +131,7 @@ bool argos_ldr_decoder::_decode(decoder_status_t& status)
                 decode_1b(d_bitstream[i]);
                 if ((d_shift_reg & 0xFF) == ax25::sync_flag) {
                     d_sample_cnt = nitems_read() + i - d_frame_start;
-                    LOG_DEBUG("Found frame end");
+                    d_logger->debug("Fround frame end");
                     if (enter_frame_end(status)) {
                         d_bitstream.erase(d_bitstream.begin(),
                                           d_bitstream.begin() + i + 1);
@@ -147,7 +146,7 @@ bool argos_ldr_decoder::_decode(decoder_status_t& status)
                     /*This was a stuffed bit */
                     d_dec_b >>= 1;
                 } else if (((d_shift_reg & 0xFF) & 0xfe) == 0xfe) {
-                    LOG_DEBUG("Invalid shift register value %u", d_received_bytes);
+                    d_logger->debug("Invalid shift register value {}", d_received_bytes);
                     reset_state();
                     cont = true;
                     break;
@@ -159,7 +158,7 @@ bool argos_ldr_decoder::_decode(decoder_status_t& status)
 
                         /*Check if the frame limit was reached */
                         if (d_received_bytes >= d_max_frame_len) {
-                            LOG_DEBUG("Wrong size");
+                            d_logger->debug("Wrong size");
                             reset_state();
                             cont = true;
                             break;
@@ -173,7 +172,7 @@ bool argos_ldr_decoder::_decode(decoder_status_t& status)
             d_start_idx = d_bitstream.size();
             return false;
         default:
-            LOG_ERROR("Invalid decoding state");
+            d_logger->error("Invalid decoding state");
             reset_state();
             return false;
         }
@@ -251,7 +250,7 @@ bool argos_ldr_decoder::enter_frame_end(decoder_status_t& status)
         metadata::add_time_iso8601(status.data);
         metadata::add_crc_valid(status.data, false);
         status.decode_success = true;
-        LOG_DEBUG("Wrong crc");
+        d_logger->debug("Wrong crc");
         reset_state();
         return false;
     }
