@@ -82,7 +82,7 @@ bool ccsds_rs_encoder::set_frame_size(unsigned int frame_size)
 
 extern "C" void encode_rs_8(unsigned char* data, unsigned char* parity);
 
-void ccsds_rs_encoder::generic_work(void* inbuffer, void* outbuffer)
+void ccsds_rs_encoder::generic_work(fec_input_buffer_type inbuffer, void* outbuffer)
 {
     const size_t interleaving =
         static_cast<std::underlying_type_t<interleaving_depth>>(m_depth);

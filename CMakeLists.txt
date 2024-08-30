@@ -55,12 +55,12 @@ list(INSERT CMAKE_MODULE_PATH 0 ${PROJECT_SOURCE_DIR}/cmake/Modules)
 # cmake-format: off
 find_package(Gnuradio "3.10" REQUIRED
   COMPONENTS blocks
-             fft
-             analog
-             filter
-             digital
-             pmt
-             fec)
+  fft
+  analog
+  filter
+  digital
+  pmt
+  fec)
 # cmake-format: on
 
 find_package(itpp REQUIRED)
@@ -71,6 +71,10 @@ find_package(GSL)
 find_package(PNG REQUIRED)
 find_package(png++ REQUIRED)
 find_package(nlohmann_json 3.5.0 REQUIRED)
+
+# Find GNURadio version and add values header file
+configure_file(include/gnuradio/satnogs/config.h.in
+               ${CMAKE_CURRENT_BINARY_DIR}/generated/gnuradio/satnogs/config.h)
 
 # Set the version information here
 # cmake-format: off
@@ -109,7 +113,6 @@ include(GrCompilerSettings)
 include(GrVersion)
 
 include(GrPlatform) # define LIB_SUFFIX
-
 if(NOT CMAKE_MODULES_DIR)
   set(CMAKE_MODULES_DIR lib${LIB_SUFFIX}/cmake)
 endif(NOT CMAKE_MODULES_DIR)

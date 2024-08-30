@@ -18,7 +18,6 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-
 #include <gnuradio/logger.h>
 #include <gnuradio/satnogs/code/egolay_decoder.h>
 
@@ -34,7 +33,7 @@ egolay_decoder::egolay_decoder(bool packed)
 {
 }
 
-void egolay_decoder::generic_work(void* inbuffer, void* outbuffer)
+void egolay_decoder::generic_work(fec_input_buffer_type inbuffer, void* outbuffer)
 {
     itpp::bvec coded;
     to_bvec(coded, static_cast<const uint8_t*>(inbuffer));

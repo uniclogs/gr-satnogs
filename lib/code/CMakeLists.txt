@@ -25,6 +25,7 @@ target_include_directories(
   PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_PREFIX}/include>
          $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../../include>
          $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/../../include>
+         $<BUILD_INTERFACE:${PROJECT_BINARY_DIR}/generated>
          $<TARGET_PROPERTY:gnuradio::gnuradio-fec,INTERFACE_INCLUDE_DIRECTORIES>
   PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 

@@ -24,6 +24,7 @@
 #include <gnuradio/fec/decoder.h>
 #include <gnuradio/satnogs/api.h>
 #include <gnuradio/satnogs/code/ccsds_rs_encoder.h>
+#include <gnuradio/satnogs/code/code.h>
 #include <string>
 
 namespace gr {
@@ -38,8 +39,7 @@ public:
 
     ccsds_rs_decoder(ccsds_rs_encoder::ecc e, ccsds_rs_encoder::interleaving_depth depth);
 
-    void generic_work(void* inbuffer, void* outbuffer) override;
-
+    void generic_work(fec_input_buffer_type inbuffer, void* outbuffer) override;
     /*!
      * Returns the rate of the code. For every r input bits, there
      * is 1 output bit, so the rate is 1/r. Used for setting things

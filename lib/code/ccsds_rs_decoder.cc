@@ -56,7 +56,7 @@ ccsds_rs_decoder::ccsds_rs_decoder(ccsds_rs_encoder::ecc e,
 
 extern "C" int decode_rs_8(unsigned char* data, int* eras_pos, int no_eras);
 
-void ccsds_rs_decoder::generic_work(void* inbuffer, void* outbuffer)
+void ccsds_rs_decoder::generic_work(fec_input_buffer_type inbuffer, void* outbuffer)
 {
     const size_t interleaving =
         static_cast<std::underlying_type_t<ccsds_rs_encoder::interleaving_depth>>(

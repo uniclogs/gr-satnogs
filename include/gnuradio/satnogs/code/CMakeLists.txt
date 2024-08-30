@@ -10,5 +10,5 @@
 # Install public header files
 # ##############################################################################
 install(FILES # cmake-format: sortable
-              ccsds_rs_decoder.h ccsds_rs_encoder.h egolay_decoder.h
+              ccsds_rs_decoder.h ccsds_rs_encoder.h code.h egolay_decoder.h
               egolay_encoder.h DESTINATION include/gnuradio/satnogs/code)

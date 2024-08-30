@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2016, Libre Space Foundation <http://librespacefoundation.org/>
+ *  Copyright (C) 2022 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -18,22 +18,20 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef INCLUDE_SATNOGS_CONFIG_H_
-#define INCLUDE_SATNOGS_CONFIG_H_
+#pragma once
 
-/*!
- * Enable debug messages for the module
- */
-#define ENABLE_DEBUG_MSG 0
+#include <gnuradio/satnogs/config.h>
 
-/*!
- * Enable debug messages for the CW decoding mechanism
- */
-#define CW_DEBUG 1
+namespace gr {
+namespace satnogs {
 
-/*!
- * The maximum allowed frame length of the UPSAT satellite
- */
-#define UPSAT_MAX_FRAME_LEN 255
-
-#endif /* INCLUDE_SATNOGS_CONFIG_H_ */
+using fec_input_buffer_type =
+    std::conditional<config::gnuradio_version_num(config::gnuradio_major,
+                                                  config::gnuradio_minor,
+                                                  config::gnuradio_patch,
+                                                  config::gnuradio_tweak) >=
+                         config::gnuradio_version_num(3, 10, 11, 0),
+                     const void*,
+                     void*>::type;
+}
+} // namespace gr

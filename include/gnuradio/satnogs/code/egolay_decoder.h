@@ -23,6 +23,7 @@
 
 #include <gnuradio/fec/decoder.h>
 #include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/code/code.h>
 #include <itpp/comm/egolay.h>
 
 namespace gr {
@@ -36,7 +37,7 @@ public:
 
     egolay_decoder(bool packed = false);
 
-    void generic_work(void* inbuffer, void* outbuffer) override;
+    void generic_work(fec_input_buffer_type inbuffer, void* outbuffer) override;
 
     /*!
      * Returns the rate of the code. For every r input bits, there

@@ -14,6 +14,7 @@ add_subdirectory(code)
 
 install(
   FILES # cmake-format: sortable
+        ${PROJECT_BINARY_DIR}/generated/gnuradio/satnogs/config.h
         ${PROJECT_SOURCE_DIR}/CRCpp/inc/CRC.h
         amsat_duv_decoder.h
         api.h
@@ -25,7 +26,6 @@ install(
         ax25.h
         base64.h
         ber_calculator.h
-        config.h
         conv_decoder.h
         conv_encoder.h
         convolutional_deinterleaver.h

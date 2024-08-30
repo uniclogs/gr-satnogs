@@ -23,6 +23,7 @@
 
 #include <gnuradio/fec/encoder.h>
 #include <gnuradio/satnogs/api.h>
+#include <gnuradio/satnogs/code/code.h>
 #include <itpp/comm/egolay.h>
 
 namespace gr {
@@ -109,7 +110,7 @@ public:
      */
     bool set_frame_size(unsigned int frame_size) override;
 
-    void generic_work(void* inbuffer, void* outbuffer) override;
+    void generic_work(fec_input_buffer_type inbuffer, void* outbuffer) override;
 
 private:
     const bool m_packed;
