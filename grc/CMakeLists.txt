@@ -26,7 +26,6 @@ install(
         satnogs_doppler_correction_cc.block.yml
         satnogs_frame_decoder.block.yml
         satnogs_frame_encoder.block.yml
-        satnogs_frame_file_sink.block.yml
         satnogs_ieee802_15_4_encoder.block.yml
         satnogs_ieee802_15_4_variant_decoder.block.yml
         satnogs_json_converter.block.yml

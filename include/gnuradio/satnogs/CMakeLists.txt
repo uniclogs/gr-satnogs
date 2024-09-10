@@ -43,7 +43,6 @@ install(
         encoder.h
         frame_decoder.h
         frame_encoder.h
-        frame_file_sink.h
         golay24.h
         ieee802_15_4_encoder.h
         ieee802_15_4_variant_decoder.h

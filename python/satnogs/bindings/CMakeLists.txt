@@ -43,7 +43,6 @@ list(
   dummy_doppler_correction_python.cc
   frame_decoder_python.cc
   frame_encoder_python.cc
-  frame_file_sink_python.cc
   ieee802_15_4_variant_decoder_python.cc
   ieee802_15_4_encoder_python.cc
   json_converter_python.cc

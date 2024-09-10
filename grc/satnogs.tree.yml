@@ -27,7 +27,6 @@
   - satnogs_doppler_correction_cc
   - satnogs_frame_decoder
   - satnogs_frame_encoder
-  - satnogs_frame_file_sink
   - satnogs_json_converter
   - satnogs_ogg_encoder
   - satnogs_ogg_source

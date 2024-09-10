@@ -40,7 +40,6 @@ void bind_doppler_correction(py::module& m);
 void bind_dummy_doppler_correction(py::module& m);
 void bind_frame_decoder(py::module& m);
 void bind_frame_encoder(py::module& m);
-void bind_frame_file_sink(py::module& m);
 void bind_ieee802_15_4_variant_decoder(py::module& m);
 void bind_ieee802_15_4_encoder(py::module& m);
 void bind_json_converter(py::module& m);
@@ -101,7 +100,6 @@ PYBIND11_MODULE(satnogs_python, m)
     bind_dummy_doppler_correction(m);
     bind_frame_decoder(m);
     bind_frame_encoder(m);
-    bind_frame_file_sink(m);
     bind_ieee802_15_4_variant_decoder(m);
     bind_ieee802_15_4_encoder(m);
     bind_json_converter(m);
