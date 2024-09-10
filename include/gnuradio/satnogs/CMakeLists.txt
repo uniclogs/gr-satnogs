@@ -51,12 +51,10 @@ install(
         json_converter.h
         metadata.h
         metadata_sink.h
-        morse_debug_source.h
         morse_decoder.h
         morse.h
         morse_tree.h
         moving_sum.h
-        multi_format_msg_sink.h
         noaa_apt_sink.h
         ogg_encoder.h
         ogg_source.h

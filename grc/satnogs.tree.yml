@@ -44,5 +44,5 @@
      - variable_sigmf_metadata
   - Debug:
     - satnogs_cw_encoder
-    - satnogs_morse_debug_source
-    - satnogs_multi_format_msg_sink
+
+

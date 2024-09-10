@@ -50,9 +50,7 @@ list(
   json_converter_impl.cc
   metadata.cc
   metadata_sink_impl.cc
-  morse_debug_source_impl.cc
   morse_tree.cc
-  multi_format_msg_sink_impl.cc
   noaa_apt_sink_impl.cc
   ogg_encoder_impl.cc
   ogg_source_impl.cc

@@ -47,8 +47,6 @@ void bind_iq_sink(py::module& m);
 void bind_json_converter(py::module& m);
 void bind_metadata(py::module& m);
 void bind_metadata_sink(py::module& m);
-void bind_morse_debug_source(py::module& m);
-void bind_multi_format_msg_sink(py::module& m);
 void bind_noaa_apt_sink(py::module& m);
 void bind_ogg_encoder(py::module& m);
 void bind_ogg_source(py::module& m);
@@ -110,8 +108,6 @@ PYBIND11_MODULE(satnogs_python, m)
     bind_iq_sink(m);
     bind_json_converter(m);
     bind_metadata_sink(m);
-    bind_morse_debug_source(m);
-    bind_multi_format_msg_sink(m);
     bind_noaa_apt_sink(m);
     bind_ogg_encoder(m);
     bind_ogg_source(m);

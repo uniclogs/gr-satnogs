@@ -49,8 +49,6 @@ list(
   iq_sink_python.cc
   json_converter_python.cc
   metadata_sink_python.cc
-  morse_debug_source_python.cc
-  multi_format_msg_sink_python.cc
   noaa_apt_sink_python.cc
   ogg_encoder_python.cc
   ogg_source_python.cc

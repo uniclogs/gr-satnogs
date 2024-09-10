@@ -34,9 +34,7 @@ install(
         satnogs_lrpt_decoder.block.yml
         satnogs_lrpt_sync.block.yml
         satnogs_metadata_sink.block.yml
-        satnogs_morse_debug_source.block.yml
         satnogs_morse_decoder.block.yml
-        satnogs_multi_format_msg_sink.block.yml
         satnogs_noaa_apt_sink.block.yml
         satnogs_ogg_encoder.block.yml
         satnogs_ogg_source.block.yml
