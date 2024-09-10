@@ -47,7 +47,6 @@ install(
         golay24.h
         ieee802_15_4_encoder.h
         ieee802_15_4_variant_decoder.h
-        iq_sink.h
         json_converter.h
         metadata.h
         metadata_sink.h

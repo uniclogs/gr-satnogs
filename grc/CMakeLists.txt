@@ -29,7 +29,6 @@ install(
         satnogs_frame_file_sink.block.yml
         satnogs_ieee802_15_4_encoder.block.yml
         satnogs_ieee802_15_4_variant_decoder.block.yml
-        satnogs_iq_sink.block.yml
         satnogs_json_converter.block.yml
         satnogs_lrpt_decoder.block.yml
         satnogs_lrpt_sync.block.yml

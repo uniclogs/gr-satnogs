@@ -46,7 +46,6 @@ list(
   frame_file_sink_python.cc
   ieee802_15_4_variant_decoder_python.cc
   ieee802_15_4_encoder_python.cc
-  iq_sink_python.cc
   json_converter_python.cc
   metadata_sink_python.cc
   noaa_apt_sink_python.cc
