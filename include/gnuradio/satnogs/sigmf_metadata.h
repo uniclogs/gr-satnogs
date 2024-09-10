@@ -21,9 +21,14 @@
 #ifndef INCLUDE_SATNOGS_SIGMF_METADATA_H
 #define INCLUDE_SATNOGS_SIGMF_METADATA_H
 
+#include "libsigmf/sigmf.h"
+#include "libsigmf/sigmf_antenna_generated.h"
+#include "libsigmf/sigmf_satnogs_generated.h"
+
 #include <gnuradio/satnogs/api.h>
 #include <gnuradio/satnogs/metadata.h>
 #include <pmt/pmt.h>
+
 
 namespace gr {
 namespace satnogs {
@@ -34,16 +39,57 @@ namespace satnogs {
 class SATNOGS_API sigmf_metadata : public metadata
 {
 public:
-    virtual ~sigmf_metadata(){};
+    sigmf_metadata(std::string global_segment_json);
 
-    static metadata::metadata_sptr make(const std::string& global_segment_json = "{}");
+    ~sigmf_metadata();
 
-    virtual void transform(pmt::pmt_t& m) = 0;
+    static metadata::metadata_sptr make(const std::string global_segment_json);
 
-    virtual void to_file(const std::string& filename) = 0;
+    void transform(pmt::pmt_t& m);
 
-    virtual const std::string to_sting() = 0;
+    void to_file(const std::string& filename);
+
+    const std::string to_sting();
+
+    void append_capture_segment(uint64_t sample_start);
+
+    void append_capture_segment(uint64_t sample_start,
+                                uint64_t global_index,
+                                double frequency,
+                                std::string datetime);
+
+    void append_capture_segment(std::string capture_json);
+
+    void append_annotation_segment(uint64_t sample_start, uint64_t sample_count);
+
+    void append_annotation_segment(uint64_t sample_start,
+                                   uint64_t sample_count,
+                                   std::string generator,
+                                   std::string comment,
+                                   double freq_lower_edge,
+                                   double freq_upper_edge);
+
+    void append_annotation_segment(std::string annotation_json);
+
+    void parse_json(std::string filename);
+
+    sigmf::SigMF<sigmf::Global<core::DescrT, antenna::DescrT, ::satnogs::DescrT>,
+                 sigmf::Capture<core::DescrT>,
+                 sigmf::Annotation<core::DescrT, antenna::DescrT, ::satnogs::DescrT>>&
+    get_sigmf();
+
+private:
+    sigmf::SigMF<sigmf::Global<core::DescrT, antenna::DescrT, ::satnogs::DescrT>,
+                 sigmf::Capture<core::DescrT>,
+                 sigmf::Annotation<core::DescrT, antenna::DescrT, ::satnogs::DescrT>>
+        d_sigmf;
+
+    std::string d_metafile_name;
+    std::string d_metadata_name;
+
+    void initialize_global(const std::string global_segment_json);
 };
+
 
 } // namespace satnogs
 } // namespace gr

@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(sigmf_metadata.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(5f413228e372855882bbba918ae96083)                     */
+/* BINDTOOL_HEADER_FILE_HASH(0)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -38,6 +38,13 @@ void bind_sigmf_metadata(py::module& m)
 
     py::class_<sigmf_metadata, gr::satnogs::metadata, std::shared_ptr<sigmf_metadata>>(
         m, "sigmf_metadata", D(sigmf_metadata))
+
+        .def(py::init<std::string>())
+
+        .def_static("make",
+                    static_cast<std::shared_ptr<gr::satnogs::metadata> (*)(std::string)>(
+                        &sigmf_metadata::make),
+                    "make")
 
         .def("transform",
              &sigmf_metadata::transform,

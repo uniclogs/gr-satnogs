@@ -22,41 +22,43 @@
 #include "config.h"
 #endif
 
-#include "sigmf_metadata_impl.h"
 #include <gnuradio/io_signature.h>
 #include <gnuradio/satnogs/base64.h>
+#include <gnuradio/satnogs/sigmf_metadata.h>
 #include <fstream>
 #include <string>
 
 namespace gr {
 namespace satnogs {
 
-metadata::metadata_sptr sigmf_metadata::make(const std::string& global_segment_json)
+metadata::metadata_sptr sigmf_metadata::make(const std::string global_segment_json)
 {
-    return metadata::metadata_sptr(new sigmf_metadata_impl(global_segment_json));
+    return metadata::metadata_sptr(new sigmf_metadata(global_segment_json));
 }
 
-sigmf_metadata_impl::sigmf_metadata_impl(std::string global_segment_json)
+sigmf_metadata::sigmf_metadata(std::string global_segment_json)
 {
     initialize_global(global_segment_json);
 }
 
-sigmf_metadata_impl::~sigmf_metadata_impl() {}
+sigmf_metadata::~sigmf_metadata() {}
 
-void sigmf_metadata_impl::transform(pmt::pmt_t& m)
+void sigmf_metadata::transform(pmt::pmt_t& m)
 {
+    std::cout << "transform \n";
     auto new_annotation =
         sigmf::Annotation<core::DescrT, antenna::DescrT, ::satnogs::DescrT>();
     auto new_capture = sigmf::Capture<core::DescrT>();
 
     pmt::pmt_t v;
 
-    v = pmt::dict_ref(m, pmt::mp(value(DECODER_PHASE_DELAY)), pmt::PMT_NIL);
+    v = pmt::dict_ref(pmt::car(m), pmt::mp(value(DECODER_PHASE_DELAY)), pmt::PMT_NIL);
     if (!pmt::equal(v, pmt::PMT_NIL)) {
         d_sigmf.global.access<::satnogs::GlobalT>().decoder_phase = pmt::to_uint64(v);
     }
 
-    v = pmt::dict_ref(m, pmt::mp(value(DECODER_RESAMPLING_RATIO)), pmt::PMT_NIL);
+    v = pmt::dict_ref(
+        pmt::car(m), pmt::mp(value(DECODER_RESAMPLING_RATIO)), pmt::PMT_NIL);
     if (!pmt::equal(v, pmt::PMT_NIL)) {
         d_sigmf.global.access<::satnogs::GlobalT>().decoder_resampling_ratio =
             pmt::to_float(v);
@@ -73,16 +75,16 @@ void sigmf_metadata_impl::transform(pmt::pmt_t& m)
      * a capture segment and we also search for sample_start, datetime and
      * global_index in the received pmt.
      */
-    v = pmt::dict_ref(m, pmt::mp(value(CENTER_FREQ)), pmt::PMT_NIL);
+    v = pmt::dict_ref(pmt::car(m), pmt::mp(value(CENTER_FREQ)), pmt::PMT_NIL);
     // The key frequency of capture segment found inside received pmt.
     if (!pmt::equal(v, pmt::PMT_NIL)) {
         new_capture.access<core::CaptureT>().frequency = pmt::to_double(v);
         // Now search for datetime and sample_start
-        v = pmt::dict_ref(m, pmt::mp(value(SAMPLE_START)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(SAMPLE_START)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_capture.access<core::CaptureT>().sample_start = pmt::to_uint64(v);
         }
-        v = pmt::dict_ref(m, pmt::mp(value(TIME)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(TIME)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_capture.access<core::CaptureT>().datetime = pmt::symbol_to_string(v);
         }
@@ -96,89 +98,92 @@ void sigmf_metadata_impl::transform(pmt::pmt_t& m)
      * pmt, then we are sure that we need to append a new annotation segment. Then
      * we try to find every other annotation key inside the pmt.
      */
-    v = pmt::dict_ref(m, pmt::mp(value(SAMPLE_CNT)), pmt::PMT_NIL);
+    v = pmt::dict_ref(pmt::car(m), pmt::mp(value(SAMPLE_CNT)), pmt::PMT_NIL);
     if (!pmt::equal(v, pmt::PMT_NIL)) {
         // The sample_count key of the annotation segment found inside pmt
         new_annotation.access<core::AnnotationT>().sample_count = pmt::to_uint64(v);
         // Search for every other possible annotation key of different namespaces
-        v = pmt::dict_ref(m, pmt::mp(value(PDU)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(PDU)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             uint8_t* b = (uint8_t*)pmt::blob_data(v);
             size_t len = pmt::blob_length(v);
             new_annotation.access<::satnogs::AnnotationT>().pdu = base64_encode(b, len);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(TIME)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(TIME)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<::satnogs::AnnotationT>().time =
                 pmt::symbol_to_string(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(DECODER_CRC_VALID)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(DECODER_CRC_VALID)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<::satnogs::AnnotationT>().decoder_crc_valid =
                 pmt::to_bool(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(SAMPLE_START)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(SAMPLE_START)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<core::AnnotationT>().sample_start = pmt::to_uint64(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(DECODER_SYMBOL_ERASURES)), pmt::PMT_NIL);
+        v = pmt::dict_ref(
+            pmt::car(m), pmt::mp(value(DECODER_SYMBOL_ERASURES)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<::satnogs::AnnotationT>().decoder_symbol_erasures =
                 pmt::to_uint64(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(DECODER_CORRECTED_BITS)), pmt::PMT_NIL);
+        v = pmt::dict_ref(
+            pmt::car(m), pmt::mp(value(DECODER_CORRECTED_BITS)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<::satnogs::AnnotationT>().decoder_corrected_bits =
                 pmt::to_uint64(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(FREQ_OFFSET)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(FREQ_OFFSET)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<::satnogs::AnnotationT>().frequency_offset =
                 pmt::to_double(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(SNR)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(SNR)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<::satnogs::AnnotationT>().snr = pmt::to_float(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(SYMBOL_TIMING_ERROR)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(SYMBOL_TIMING_ERROR)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<::satnogs::AnnotationT>().symbol_timing_error =
                 pmt::to_double(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(DECODER_NAME)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(DECODER_NAME)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<::satnogs::AnnotationT>().decoder_name =
                 pmt::symbol_to_string(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(DECODER_VERSION)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(DECODER_VERSION)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<::satnogs::AnnotationT>().decoder_version =
                 pmt::symbol_to_string(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(ANTENNA_AZIMUTH)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(ANTENNA_AZIMUTH)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<antenna::AnnotationT>().azimuth_angle =
                 pmt::to_double(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(ANTENNA_ELEVATION)), pmt::PMT_NIL);
+        v = pmt::dict_ref(pmt::car(m), pmt::mp(value(ANTENNA_ELEVATION)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<antenna::AnnotationT>().elevation_angle =
                 pmt::to_double(v);
         }
 
-        v = pmt::dict_ref(m, pmt::mp(value(ANTENNA_POLARIZATION)), pmt::PMT_NIL);
+        v = pmt::dict_ref(
+            pmt::car(m), pmt::mp(value(ANTENNA_POLARIZATION)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
             new_annotation.access<antenna::AnnotationT>().polarization =
                 pmt::symbol_to_string(v);
@@ -188,7 +193,7 @@ void sigmf_metadata_impl::transform(pmt::pmt_t& m)
     }
 }
 
-void sigmf_metadata_impl::to_file(const std::string& filename)
+void sigmf_metadata::to_file(const std::string& filename)
 {
     std::ofstream f(filename);
     std::stringstream json_output;
@@ -197,19 +202,19 @@ void sigmf_metadata_impl::to_file(const std::string& filename)
     f.close();
 }
 
-const std::string sigmf_metadata_impl::to_sting() { return json(d_sigmf).dump(2); }
+const std::string sigmf_metadata::to_sting() { return json(d_sigmf).dump(2); }
 
-void sigmf_metadata_impl::append_capture_segment(uint64_t sample_start)
+void sigmf_metadata::append_capture_segment(uint64_t sample_start)
 {
     auto new_capture = sigmf::Capture<core::DescrT>();
     new_capture.access<core::CaptureT>().sample_start = sample_start;
     d_sigmf.captures.emplace_back(new_capture);
 }
 
-void sigmf_metadata_impl::append_capture_segment(uint64_t sample_start,
-                                                 uint64_t global_index,
-                                                 double frequency,
-                                                 std::string datetime)
+void sigmf_metadata::append_capture_segment(uint64_t sample_start,
+                                            uint64_t global_index,
+                                            double frequency,
+                                            std::string datetime)
 {
     auto new_capture = sigmf::Capture<core::DescrT>();
     new_capture.access<core::CaptureT>().sample_start = sample_start;
@@ -219,15 +224,15 @@ void sigmf_metadata_impl::append_capture_segment(uint64_t sample_start,
     d_sigmf.captures.emplace_back(new_capture);
 }
 
-void sigmf_metadata_impl::append_capture_segment(std::string capture_json)
+void sigmf_metadata::append_capture_segment(std::string capture_json)
 {
     auto new_capture = sigmf::Capture<core::DescrT>();
     new_capture.from_json(nlohmann::json::parse(capture_json));
     d_sigmf.captures.emplace_back(new_capture);
 }
 
-void sigmf_metadata_impl::append_annotation_segment(uint64_t sample_start,
-                                                    uint64_t sample_count)
+void sigmf_metadata::append_annotation_segment(uint64_t sample_start,
+                                               uint64_t sample_count)
 {
     auto new_annotation =
         sigmf::Annotation<core::DescrT, antenna::DescrT, ::satnogs::DescrT>();
@@ -236,12 +241,12 @@ void sigmf_metadata_impl::append_annotation_segment(uint64_t sample_start,
     d_sigmf.annotations.emplace_back(new_annotation);
 }
 
-void sigmf_metadata_impl::append_annotation_segment(uint64_t sample_start,
-                                                    uint64_t sample_count,
-                                                    std::string generator,
-                                                    std::string comment,
-                                                    double freq_lower_edge,
-                                                    double freq_upper_edge)
+void sigmf_metadata::append_annotation_segment(uint64_t sample_start,
+                                               uint64_t sample_count,
+                                               std::string generator,
+                                               std::string comment,
+                                               double freq_lower_edge,
+                                               double freq_upper_edge)
 {
     auto new_annotation =
         sigmf::Annotation<core::DescrT, antenna::DescrT, ::satnogs::DescrT>();
@@ -254,14 +259,14 @@ void sigmf_metadata_impl::append_annotation_segment(uint64_t sample_start,
     d_sigmf.annotations.emplace_back(new_annotation);
 }
 
-void sigmf_metadata_impl::append_annotation_segment(std::string annotation_json)
+void sigmf_metadata::append_annotation_segment(std::string annotation_json)
 {
     auto new_anno = sigmf::Annotation<core::DescrT, antenna::DescrT, ::satnogs::DescrT>();
     new_anno.from_json(nlohmann::json::parse(annotation_json));
     d_sigmf.annotations.emplace_back(new_anno);
 }
 
-void sigmf_metadata_impl::parse_json(std::string filename)
+void sigmf_metadata::parse_json(std::string filename)
 {
     std::ifstream f(filename);
     std::stringstream json_output;
@@ -273,12 +278,12 @@ void sigmf_metadata_impl::parse_json(std::string filename)
 sigmf::SigMF<sigmf::Global<core::DescrT, antenna::DescrT, ::satnogs::DescrT>,
              sigmf::Capture<core::DescrT>,
              sigmf::Annotation<core::DescrT, antenna::DescrT, ::satnogs::DescrT>>&
-sigmf_metadata_impl::get_sigmf()
+sigmf_metadata::get_sigmf()
 {
     return d_sigmf;
 }
 
-void sigmf_metadata_impl::initialize_global(const std::string global_segment_json)
+void sigmf_metadata::initialize_global(const std::string global_segment_json)
 {
     d_sigmf.global.from_json(json::parse(global_segment_json)["global"]);
 }

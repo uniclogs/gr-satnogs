@@ -55,7 +55,7 @@ list(
   reed_muller.cc
   rigctl_doppler_correction.cc
   shift_reg.cc
-  sigmf_metadata_impl.cc
+  sigmf_metadata.cc
   sstv_pd120_sink_impl.cc
   usp_encoder.cc
   utils.cc
