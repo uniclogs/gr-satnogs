@@ -65,7 +65,6 @@ install(
         shift_reg.h
         sigmf_metadata.h
         sstv_pd120_sink.h
-        tcp_rigctl_msg_source.h
         usp_encoder.h
         utils.h
         waterfall_sink.h
