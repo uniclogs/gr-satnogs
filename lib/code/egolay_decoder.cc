@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2022 Libre Space Foundation <http://libre.space/>
+ *  Copyright (C) 2022, 2024 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -34,7 +34,7 @@ egolay_decoder::egolay_decoder(bool packed)
 {
 }
 
-void egolay_decoder::generic_work(const void* inbuffer, void* outbuffer)
+void egolay_decoder::generic_work(void* inbuffer, void* outbuffer)
 {
     itpp::bvec coded;
     to_bvec(coded, static_cast<const uint8_t*>(inbuffer));

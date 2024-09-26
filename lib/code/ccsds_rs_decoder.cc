@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2022 Libre Space Foundation <http://libre.space/>
+ *  Copyright (C) 2022, 2024 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -56,7 +56,7 @@ ccsds_rs_decoder::ccsds_rs_decoder(ccsds_rs_encoder::ecc e,
 
 extern "C" int decode_rs_8(unsigned char* data, int* eras_pos, int no_eras);
 
-void ccsds_rs_decoder::generic_work(const void* inbuffer, void* outbuffer)
+void ccsds_rs_decoder::generic_work(void* inbuffer, void* outbuffer)
 {
     const size_t interleaving =
         static_cast<std::underlying_type_t<ccsds_rs_encoder::interleaving_depth>>(

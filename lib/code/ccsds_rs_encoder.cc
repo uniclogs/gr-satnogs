@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2022 Libre Space Foundation <http://libre.space/>
+ *  Copyright (C) 2022, 2024 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -82,7 +82,7 @@ bool ccsds_rs_encoder::set_frame_size(unsigned int frame_size)
 
 extern "C" void encode_rs_8(unsigned char* data, unsigned char* parity);
 
-void ccsds_rs_encoder::generic_work(const void* inbuffer, void* outbuffer)
+void ccsds_rs_encoder::generic_work(void* inbuffer, void* outbuffer)
 {
     const size_t interleaving =
         static_cast<std::underlying_type_t<interleaving_depth>>(m_depth);

@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2022 Libre Space Foundation <http://libre.space/>
+ *  Copyright (C) 2022, 2024 Libre Space Foundation <http://libre.space/>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -36,7 +36,7 @@ public:
 
     egolay_decoder(bool packed = false);
 
-    void generic_work(const void* inbuffer, void* outbuffer) override;
+    void generic_work(void* inbuffer, void* outbuffer) override;
 
     /*!
      * Returns the rate of the code. For every r input bits, there
