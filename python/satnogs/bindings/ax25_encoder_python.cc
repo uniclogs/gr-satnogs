@@ -22,8 +22,8 @@
 #include <pybind11/stl.h>
 
 namespace py = pybind11;
-#include <gnuradio/satnogs/encoder.h>
 #include <gnuradio/satnogs/ax25_encoder.h>
+#include <gnuradio/satnogs/encoder.h>
 // pydoc.h is automatically generated in the build directory
 #include <ax25_encoder_pydoc.h>
 

@@ -79,12 +79,12 @@ public:
     using sptr = std::shared_ptr<ax25_decoder>;
 
     static sptr make(const std::string& addr,
-                                      uint8_t ssid,
-                                      bool promisc = false,
-                                      bool descramble = true,
-                                      bool crc_check = true,
-                                      size_t max_frame_len = 512,
-                                      bool error_correction = false);
+                     uint8_t ssid,
+                     bool promisc = false,
+                     bool descramble = true,
+                     bool crc_check = true,
+                     size_t max_frame_len = 512,
+                     bool error_correction = false);
 
     /**
      * The decoder take as input a quadrature demodulated bit stream.

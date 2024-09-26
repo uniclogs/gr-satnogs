@@ -63,16 +63,18 @@ find_package(png++ REQUIRED)
 find_package(nlohmann_json 3.5.0 REQUIRED)
 
 # Set the version information here
+# cmake-format: off
 if(NOT VERSION_MAJOR
    OR NOT VERSION_API
    OR NOT VERSION_ABI)
   set(VERSION_MAJOR 3)
-  set(VERSION_API 0)
-  set(VERSION_ABI 0)
+  set(VERSION_API   0)
+  set(VERSION_ABI   0)
 endif()
 if(NOT VERSION_PATCH)
   set(VERSION_PATCH git)
 endif()
+# cmake-format: on
 
 cmake_policy(SET CMP0011 NEW)
 

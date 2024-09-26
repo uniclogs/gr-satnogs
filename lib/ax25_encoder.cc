@@ -51,22 +51,22 @@ namespace satnogs {
  */
 
 ax25_encoder::sptr ax25_encoder::make(const std::string& dest_addr,
-                                         uint8_t dest_ssid,
-                                         const std::string& src_addr,
-                                         uint8_t src_ssid,
-                                         size_t preamble_len,
-                                         size_t postamble_len,
-                                         bool scramble,
-                                         bool nrzi)
+                                      uint8_t dest_ssid,
+                                      const std::string& src_addr,
+                                      uint8_t src_ssid,
+                                      size_t preamble_len,
+                                      size_t postamble_len,
+                                      bool scramble,
+                                      bool nrzi)
 {
     return ax25_encoder::sptr(new ax25_encoder(dest_addr,
-                                                  dest_ssid,
-                                                  src_addr,
-                                                  src_ssid,
-                                                  preamble_len,
-                                                  postamble_len,
-                                                  scramble,
-                                                  nrzi));
+                                               dest_ssid,
+                                               src_addr,
+                                               src_ssid,
+                                               preamble_len,
+                                               postamble_len,
+                                               scramble,
+                                               nrzi));
 }
 
 ax25_encoder::ax25_encoder(const std::string& dest_addr,

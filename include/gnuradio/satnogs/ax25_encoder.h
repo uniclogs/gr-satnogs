@@ -36,13 +36,13 @@ class SATNOGS_API ax25_encoder : public encoder
 public:
     using sptr = std::unique_ptr<ax25_encoder>;
     static sptr make(const std::string& dest_addr,
-                                      uint8_t dest_ssid,
-                                      const std::string& src_addr,
-                                      uint8_t src_ssid,
-                                      size_t preamble_len = 16,
-                                      size_t postamble_len = 16,
-                                      bool scramble = true,
-                                      bool nrzi = true);
+                     uint8_t dest_ssid,
+                     const std::string& src_addr,
+                     uint8_t src_ssid,
+                     size_t preamble_len = 16,
+                     size_t postamble_len = 16,
+                     bool scramble = true,
+                     bool nrzi = true);
 
     ax25_encoder(const std::string& dest_addr,
                  uint8_t dest_ssid,

@@ -5,24 +5,28 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
-# ##############################################################################
+########################################################################
 # Check if there is C++ code at all
-# ##############################################################################
+########################################################################
 if(NOT satnogs_sources)
-  message(STATUS "No C++ sources... skipping python bindings")
-  return()
+    MESSAGE(STATUS "No C++ sources... skipping python bindings")
+    return()
 endif(NOT satnogs_sources)
 
-# ##############################################################################
+########################################################################
 # Check for pygccxml
-# ##############################################################################
-gr_python_check_module_raw("pygccxml" "import pygccxml" PYGCCXML_FOUND)
+########################################################################
+GR_PYTHON_CHECK_MODULE_RAW(
+    "pygccxml"
+    "import pygccxml"
+    PYGCCXML_FOUND
+    )
 
 include(GrPybind)
 
-# ##############################################################################
+########################################################################
 # Python Bindings
-# ##############################################################################
+########################################################################
 
 list(APPEND satnogs_python_files
         amsat_duv_decoder_python.cc
@@ -36,11 +40,11 @@ list(APPEND satnogs_python_files
         ber_calculator_python.cc
         crc_python.cc
         crc_async_python.cc
-	crcpp_python.cc
+        crcpp_python.cc
         cw_encoder_python.cc
         doppler_correction_cc_python.cc
-	doppler_correction.cc
-	dummy_doppler_correction_python.cc
+        doppler_correction.cc
+        dummy_doppler_correction_python.cc
         frame_decoder_python.cc
         frame_encoder_python.cc
         frame_file_sink_python.cc
@@ -61,16 +65,15 @@ list(APPEND satnogs_python_files
         whitening_python.cc
         python_bindings.cc)
 
-gr_pybind_make_oot(satnogs ../../.. gr::satnogs "${satnogs_python_files}")
+GR_PYBIND_MAKE_OOT(satnogs
+   ../../..
+   gr::satnogs
+   "${satnogs_python_files}")
 
 # copy bindings extension for use in QA test module
-add_custom_command(
-  TARGET satnogs_python
-  POST_BUILD
-  COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:satnogs_python>
-          ${PROJECT_BINARY_DIR}/test_modules/gnuradio/satnogs/)
+add_custom_command(TARGET satnogs_python POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:satnogs_python>
+    ${PROJECT_BINARY_DIR}/test_modules/gnuradio/satnogs/
+)
 
-install(
-  TARGETS satnogs_python
-  DESTINATION ${GR_PYTHON_DIR}/gnuradio/satnogs
-  COMPONENT pythonapi)
+install(TARGETS satnogs_python DESTINATION ${GR_PYTHON_DIR}/gnuradio/satnogs COMPONENT pythonapi)
