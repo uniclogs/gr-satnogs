@@ -171,15 +171,15 @@ This choice was made mainly to avoid breaking statements with long namespaces.
 We also found ourselves, that with smaller indentation we use more descriptive
 variable names, avoiding frustrating abbreviations without phoenixes etc.
 
-At the root directory of the project there is the `astyle` options
-file `.astylerc` containing the proper configuration.
+At the root directory of the project there is the `clang-format` options
+file `.clang-format` containing the proper configuration.
 Developers can import this configuration to their favorite editor.
 In addition the `hooks/pre-commit` file contains a Git hook,
 that can be used to perform before every commit, code style formatting
-with `astyle` and the `.astylerc` parameters.
+with `clang-format` and the `.clang-format` parameters.
 To enable this hook developers should copy the hook at their `.git/hooks`
 directory.
-Failing to comply with the coding style described by the `.astylerc`
+Failing to comply with the coding style described by the `.clang-format`
 will result to failure of the automated tests running on our CI services.
 So make sure that you either import on your editor the coding style rules
 or use the `pre-commit` Git hook.
