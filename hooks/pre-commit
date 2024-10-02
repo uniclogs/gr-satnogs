@@ -1,8 +1,8 @@
 #!/bin/sh
 #
 # This pre-commit hook beautifies the C++ code using the integrated
-# astyle configuration.
-# In order to use this hook, astyle should be installed in the system
+# clang-format configuration.
+# In order to use this hook, clang-format should be installed in the system
 #
 # To install this hook, just copy the script to your .git/hooks directory
 
@@ -44,8 +44,9 @@ EOF
 	exit 1
 fi
 
-files=$(git-diff-index --diff-filter=ACMR --name-only -r --cached $against -- | grep -i '\.c$\|\.cc$\|\.cpp$\|\.hpp$\|\.h$')
+files=$(git diff-index --diff-filter=ACMR --name-only -r --cached $against -- | grep -i '\.c$\|\.cc$\|\.cpp$\|\.hpp$\|\.h$')
 for file in $files; do
+    echo $file
     x=`echo $file`
     if test "x$x" != "x"; then
         # Remove trailing spaces
@@ -56,7 +57,7 @@ for file in $files; do
 done
 
 # Run cmake-format
-files=$(git-diff-index --diff-filter=ACMR --name-only -r --cached $against -- | grep -i CMakeLists.txt)
+files=$(git diff-index --diff-filter=ACMR --name-only -r --cached $against -- | grep -i CMakeLists.txt)
 for file in $files; do
     x=`echo $file`
     if test "x$x" != "x"; then
