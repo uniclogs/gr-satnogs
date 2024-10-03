@@ -1,8 +1,8 @@
 ---
 variables:
   GITLAB_CI_STYLE_IMAGE_DEBIAN: 'debian:bullseye'
-  GITLAB_CI_APT_REPOSITORY: 'deb http://download.opensuse.org/repositories/home:/librespace:/satnogs/Debian_11/ /'
-  GITLAB_CI_APT_KEY_URL: 'https://download.opensuse.org/repositories/home:librespace:satnogs/Debian_11/Release.key'
+  GITLAB_CI_APT_REPOSITORY: 'deb http://download.opensuse.org/repositories/home:/librespace:/satnogs2/Debian_12/ /'
+  GITLAB_CI_APT_KEY_URL: 'https://download.opensuse.org/repositories/home:librespace:satnogs2/Debian_12/Release.key'
   GITLAB_CI_OBS_PROJECT: 'home:librespace:satnogs2'
   GITLAB_CI_OBS_PROJECT_UNSTABLE: 'home:librespace:satnogs-unstable2'
   GITLAB_CI_OBS_IMAGE: 'debian:bookworm'
