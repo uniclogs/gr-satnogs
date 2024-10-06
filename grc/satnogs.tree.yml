@@ -31,8 +31,6 @@
   - satnogs_ogg_encoder
   - satnogs_ogg_source
   - satnogs_sstv_pd120_sink
-  - satnogs_udp_msg_sink
-  - satnogs_udp_msg_source
   - satnogs_waterfall_sink
   - satnogs_whitening_ccsds
   - satnogs_whitening_g3ruh
