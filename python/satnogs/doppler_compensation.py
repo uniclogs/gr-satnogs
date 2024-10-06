@@ -25,6 +25,7 @@ from gnuradio.filter import firdes
 from gnuradio.filter import pfb
 import weakref
 import math
+import Hamlib
 import gnuradio.satnogs as satnogs
 
 class doppler_compensation(gr.hier_block2):
@@ -114,17 +115,17 @@ class doppler_compensation(gr.hier_block2):
             samp_rate, passband,
             max(passband / 4, 2000)), lo_offset, samp_rate)
 
-        if fine_correction:
+
             # LO offset has been compensated by the XLating filter
-            self.doppler = satnogs.doppler_correction_cc(sat_freq,
-                                                         0,
-                                                         decimated_samp_rate,
-                                                         min(4000, max(100, decimated_samp_rate/ 200)))
-        else:
-            # LO offset has been compensated by the XLating filter
-            self.doppler = satnogs.coarse_doppler_correction_cc(sat_freq,
-                                                                0,
-                                                                decimated_samp_rate)
+        #self.doppler = satnogs.doppler_correction_cc(sat_freq,
+        #                                             0,
+        #                                             decimated_samp_rate,
+        #                                             min(4000, max(100, decimated_samp_rate/ 200)))
+        self.variable_rigctl = variable_rigctl = satnogs.rigctl_doppler_correction.make(sat_freq, Hamlib.RIG_MODEL_NETRIGCTL)
+        self.doppler = satnogs.doppler_correction_cc(variable_rigctl, 
+                                                     samp_rate,
+                                                     0.0, 1,
+                                                     'doppler')
 
         self.pfb_rs = pfb.arb_resampler_ccf(
             out_samp_rate / decimated_samp_rate,
@@ -139,6 +140,3 @@ class doppler_compensation(gr.hier_block2):
         else:
             self.connect((self, 0), (self.doppler, 0), (self.pfb_rs, 0), (self, 0))
 
-        if(compensate):
-            self.msg_connect(weakref.proxy(self), "doppler",
-                             self.doppler, "freq")

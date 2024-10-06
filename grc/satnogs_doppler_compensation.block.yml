@@ -3,7 +3,7 @@ label: Doppler Compensation
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  make: satnogs.doppler_compensation(${samp_rate}, ${sat_freq}, ${lo_offset}, ${out_samp_rate}, ${compensate}, ${fine_correction})
+  make: satnogs.doppler_compensation(${samp_rate}, ${sat_freq}, ${lo_offset}, ${out_samp_rate}, ${compensate})
 
 
 parameters:
@@ -29,22 +29,13 @@ parameters:
   options: [0, 1]
   option_labels: ['Off', 'On']
   default: 1
-  
-- id: fine_correction
-  label: Correction
-  dtype: int
-  options: [0, 1]
-  option_labels: ['Coarse', 'Fine']
-  default: 0
+
 
 inputs:
 - label: in
   domain: stream
   dtype: complex
 
-- label: doppler
-  domain: message
-  optional: 1
 
 outputs:
 - label: out
