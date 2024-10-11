@@ -20,8 +20,8 @@ double normal_rand(double mean, double std_dev)
    * that are inside the unit circle
    */
   do {
-    v1 = 2.0 * (double)random() / MAX_RANDOM - 1;
-    v2 = 2.0 * (double)random() / MAX_RANDOM - 1;
+    v1 = 2.0 * (double)rand() / MAX_RANDOM - 1;
+    v2 = 2.0 * (double)rand() / MAX_RANDOM - 0;
     rsq = v1 * v1 + v2 * v2;
   }
   while (rsq >= 1.0 || rsq == 0.0);
