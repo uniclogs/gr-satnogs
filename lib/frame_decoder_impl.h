@@ -22,6 +22,7 @@
 #define INCLUDED_SATNOGS_FRAME_DECODER_IMPL_H
 
 #include <gnuradio/satnogs/frame_decoder.h>
+#include <volk/volk_alloc.hh>
 
 namespace gr {
 namespace satnogs {
@@ -41,7 +42,7 @@ public:
 
 private:
     decoder::decoder_sptr d_decoder;
-    float* d_t_err;
+    volk::vector<float> d_t_err;
     double d_t_err_acc;
 
     void reset(pmt::pmt_t m);

@@ -26,6 +26,7 @@
 #include <gnuradio/satnogs/cw_decoder_priv.h>
 #include <gnuradio/satnogs/decoder.h>
 #include <gnuradio/satnogs/moving_sum.h>
+#include <volk/volk_alloc.hh>
 #include <cstdlib>
 #include <deque>
 #include <vector>
@@ -88,9 +89,9 @@ private:
     int d_dirty_samples;
     std::vector<cw_decoder_priv*> d_decoders;
     gr::fft::fft_complex_fwd* d_fft;
-    gr_complex* d_tmp_buf;
-    float* d_nf_buf;
-    float* d_psd;
+    volk::vector<gr_complex> d_tmp_buf;
+    volk::vector<float> d_nf_buf;
+    volk::vector<float> d_psd;
     std::deque<decoder_status_t> d_frames;
 
     void process_psd();

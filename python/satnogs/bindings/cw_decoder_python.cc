@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Free Software Foundation, Inc.
+ * Copyright 2024 Free Software Foundation, Inc.
  *
  * This file is part of GNU Radio
  *
@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(cw_decoder.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(deaa8cd1e0cbc69d27dc49222f37a988)                     */
+/* BINDTOOL_HEADER_FILE_HASH(c26fa17d6c65895c902c02f576ebf1aa)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>

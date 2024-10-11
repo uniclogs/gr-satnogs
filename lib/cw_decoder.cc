@@ -72,8 +72,10 @@ cw_decoder::cw_decoder(double samp_rate,
       d_shift_len(std::floor(fft_len / 2.0)),
       d_fft_duration(d_new_samples / samp_rate),
       d_dot_duration((1.2 / wpm) / d_fft_duration),
+      d_channels_num(channels),
       d_nf_est_remaining(100 * d_fft_len),
-      d_dirty_samples(10 * fft_len)
+      d_dirty_samples(10 * fft_len),
+      d_nf_buf(fft_len, -170.0f)
 {
     if (min_frame_size >= max_frame_size) {
         throw std::invalid_argument("cw_decoder: Wrong minimum or maximum frame length");
@@ -96,23 +98,10 @@ cw_decoder::cw_decoder(double samp_rate,
     }
 
     d_fft = new gr::fft::fft_complex_fwd(fft_len, true);
-    d_tmp_buf =
-        (gr_complex*)volk_malloc(fft_len * sizeof(gr_complex), volk_get_alignment());
-    if (!d_tmp_buf) {
-        throw std::runtime_error("cw_decoder: could not allocate aligned memory");
-    }
-    d_psd = (float*)volk_malloc(fft_len * sizeof(float), volk_get_alignment());
-    if (!d_psd) {
-        throw std::runtime_error("cw_decoder: could not allocate aligned memory");
-    }
 
-    d_nf_buf = (float*)volk_malloc(fft_len * sizeof(float), volk_get_alignment());
-    if (!d_nf_buf) {
-        throw std::runtime_error("cw_decoder: could not allocate aligned memory");
-    }
-    std::fill(d_nf_buf, d_nf_buf + d_fft_len, -170.0f);
+    d_tmp_buf.reserve(fft_len);
+    d_psd.reserve(fft_len);
 
-    d_channels_num = channels;
     while (fft_len % (fft_len / d_channels_num)) {
         d_channels_num++;
     }
@@ -132,9 +121,6 @@ cw_decoder::cw_decoder(double samp_rate,
 
 cw_decoder::~cw_decoder()
 {
-    volk_free(d_tmp_buf);
-    volk_free(d_psd);
-    volk_free(d_nf_buf);
     delete d_fft;
     for (cw_decoder_priv* i : d_decoders) {
         delete i;
@@ -148,19 +134,20 @@ decoder_status_t cw_decoder::decode(const void* in, int len)
 
     const int fft_frames = len / d_new_samples;
     for (int i = 0; i < fft_frames; i++) {
-        memcpy(d_tmp_buf,
+        memcpy(d_tmp_buf.data(),
                d_fft->get_inbuf() + d_new_samples,
                d_overlapping * sizeof(gr_complex));
-        memcpy(d_tmp_buf + d_overlapping,
+        memcpy(d_tmp_buf.data() + d_overlapping,
                input + i * d_new_samples,
                d_new_samples * sizeof(gr_complex));
-        memcpy(d_fft->get_inbuf(), d_tmp_buf, d_fft_len * sizeof(gr_complex));
+        memcpy(d_fft->get_inbuf(), d_tmp_buf.data(), d_fft_len * sizeof(gr_complex));
         d_fft->execute();
         /* Log scale is not a requirement, but let's start with something familiar */
         volk_32fc_s32f_x2_power_spectral_density_32f(
-            d_psd, d_fft->get_outbuf(), d_fft_len, 1.0, d_fft_len);
+            d_psd.data(), d_fft->get_outbuf(), d_fft_len, 1.0, d_fft_len);
         /*FFT shift */
-        std::rotate(d_psd, d_psd + d_shift_len, d_psd + d_fft_len);
+        std::rotate(
+            d_psd.begin(), d_psd.begin() + d_shift_len, d_psd.begin() + d_fft_len);
         /* Drop the first samples that will probably pollute our NF estimation */
         if (d_dirty_samples > 0) {
             d_dirty_samples -= d_new_samples;
@@ -214,7 +201,10 @@ void cw_decoder::process_psd()
     }
 }
 
-void cw_decoder::calc_nf() { volk_32f_x2_max_32f(d_nf_buf, d_psd, d_nf_buf, d_fft_len); }
+void cw_decoder::calc_nf()
+{
+    volk_32f_x2_max_32f(d_nf_buf.data(), d_psd.data(), d_nf_buf.data(), d_fft_len);
+}
 
 void cw_decoder::process_windows()
 {

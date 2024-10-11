@@ -26,6 +26,7 @@
 #include <gnuradio/io_signature.h>
 #include <gnuradio/satnogs/metadata.h>
 #include <volk/volk.h>
+
 namespace gr {
 namespace satnogs {
 
@@ -44,7 +45,7 @@ frame_decoder_impl::frame_decoder_impl(decoder::decoder_sptr decoder_object,
                      gr::io_signature::make2(1, 2, input_size, sizeof(float)),
                      gr::io_signature::make(0, 0, 0)),
       d_decoder(decoder_object),
-      d_t_err(nullptr),
+      d_t_err(1, 0.0f),
       d_t_err_acc(0.0)
 {
     if (input_size != decoder_object->sizeof_input_item()) {
@@ -64,18 +65,12 @@ frame_decoder_impl::frame_decoder_impl(decoder::decoder_sptr decoder_object,
     message_port_register_out(pmt::mp("out"));
 
     set_msg_handler(pmt::mp("reset"), [this](pmt::pmt_t msg) { this->reset(msg); });
-
-    size_t alignment = volk_get_alignment();
-    d_t_err = (float*)volk_malloc(sizeof(float), alignment);
-    if (!d_t_err) {
-        throw std::runtime_error(alias() + ": could not allocate aligned memory");
-    }
 }
 
 /*
  * Our virtual destructor.
  */
-frame_decoder_impl::~frame_decoder_impl() { volk_free(d_t_err); }
+frame_decoder_impl::~frame_decoder_impl() {}
 
 void frame_decoder_impl::reset(pmt::pmt_t m) { d_decoder->reset(); }
 
@@ -90,9 +85,10 @@ int frame_decoder_impl::work(int noutput_items,
      * timing correction applied so far by the Symbol Sync block
      */
     if (input_items.size() > 1) {
-        *d_t_err = 0.0f;
-        volk_32f_accumulator_s32f(d_t_err, (const float*)input_items[1], noutput_items);
-        d_t_err_acc += *d_t_err;
+        d_t_err[0] = 0.0f;
+        volk_32f_accumulator_s32f(
+            d_t_err.data(), (const float*)input_items[1], noutput_items);
+        d_t_err_acc += d_t_err[0];
     }
 
     if (status.decode_success) {
