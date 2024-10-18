@@ -101,6 +101,7 @@ sudo zypper in -y \
 ```bash
 git clone https://gitlab.com/librespacefoundation/satnogs/gr-satnogs.git
 cd gr-satnogs
+git submodule update
 mkdir build
 cd build
 cmake ..
