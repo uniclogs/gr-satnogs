@@ -37,81 +37,79 @@ For latest experimental software you can use the
 [unstable](https://build.opensuse.org/project/show/home:librespace:satnogs-unstable)
 repository.
 
-Then to build from source use:
+### Installation from source
+
+To install from source you need to download extra packages depending on your distribution and then
+build the gr-satnogs module.
+Instruction for Debian/Ubuntu and OpenSUSE Tumbleweed are provided below.
+
+#### Debian / Ubuntu
+
+Install the following packages:
 
 ```bash
 sudo apt install -y \
-      libboost-dev \
-      libitpp-dev \
-      libboost-date-time-dev \
-      libboost-filesystem-dev \
-      libboost-program-options-dev \
-      libboost-system-dev \
-      libboost-thread-dev \
-      libboost-regex-dev \
-      libboost-test-dev \
-      swig \
-      cmake \
-      build-essential \
-      pkg-config \
-      gnuradio-dev \
-      libconfig++-dev \
-      libgmp-dev \
-      liborc-0.4-0 \
-      liborc-0.4-dev \
-      liborc-0.4-dev-bin \
-      nlohmann-json3-dev \
-      libpng++-dev \
-      libvorbis-dev \
       git \
-      libhamlib-dev \
+      cmake \
+      gnuradio-dev \
+      libitpp-dev \
+      libvorbis-dev \
       libhamlib++-dev \
-      libgsl-dev
+      libpng++-dev \
+      nlohmann-json3-dev \
+      python3-hamlib
 ```
-#### openSUSE
+
+#### openSUSE Tumbleweed
+The itpp library package is not available to openSUSE Tumbleweed by default but
+you can add a third party repository with:
+
+```bash
+sudo zypper addrepo -cf https://download.opensuse.org/repositories/hardware:/sdr/openSUSE_Tumbleweed/ hardware:sdr
+sudo zypper ref
+```
+
+Install the following packages:
+
 ```bash
 sudo zypper in -y \
-      boost-devel \
-      itpp-devel \
-      libboost_filesystem-devel \
-      libboost_system-devel \
-      libboost_thread-devel \
-      libboost_program_options-devel \
-      libboost_regex-devel \
-      libboost_test-devel \
-      python3 \
-      python3-devel \
-      swig \
-      cmake \
-      gcc-c++ \
-      gcc \
-      gnuradio \
-      gnuradio-devel \
-      gmp-devel \
-      libmpir-devel \
-      liborc-0_4-0 \
-      orc \
-      log4cpp-devel \
-      nlohmann_json-devel \
       git
-```
-
-### Installation from source
-
-```bash
-git clone https://gitlab.com/librespacefoundation/satnogs/gr-satnogs.git
-cd gr-satnogs
-git submodule update
-mkdir build
-cd build
-cmake ..
-make -j $(nproc --all)
-sudo make install
+      gcc-c++ \
+      cmake \
+      gnuradio-devel \
+      libboost_date_time-devel \ 
+      libboost_program_options-devel \
+      libboost_system-devel \
+      libboost_regex-devel \
+      libboost_thread-devel \
+      libboost_test-devel \
+      itpp-devel \
+      libvorbis-devel \
+      hamlib-devel \
+      png++-devel \ 
+      nlohmann_json-devel \
+      python311-pybind11-devel \
+      python311-numpy-devel \
+      python3-Hamlib
 ```
 
 If this is the first time you are building the gr-satnogs module run
 ```bash
 sudo ldconfig
+```
+
+After you have installed the necessary packages download the source code and build it with the
+following commands:
+
+```bash
+git clone https://gitlab.com/librespacefoundation/satnogs/gr-satnogs.git
+cd gr-satnogs
+git submodule update --init --recursive
+mkdir build
+cd build
+cmake ..
+make -j $(nproc --all)
+sudo make install
 ```
 
 #### Advanced
