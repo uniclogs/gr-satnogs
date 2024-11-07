@@ -16,9 +16,6 @@
   - Satellites:
       - NOAA:
         - satnogs_noaa_apt_sink
-      - METEOR:
-        - satnogs_lrpt_decoder
-        - satnogs_lrpt_sync
   - satnogs_ber_calculator
   - satnogs_constellation_modulator
   - satnogs_crc_async

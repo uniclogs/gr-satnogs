@@ -29,8 +29,6 @@ install(
         satnogs_ieee802_15_4_encoder.block.yml
         satnogs_ieee802_15_4_variant_decoder.block.yml
         satnogs_json_converter.block.yml
-        satnogs_lrpt_decoder.block.yml
-        satnogs_lrpt_sync.block.yml
         satnogs_metadata_sink.block.yml
         satnogs_morse_decoder.block.yml
         satnogs_noaa_apt_sink.block.yml
