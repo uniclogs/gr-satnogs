@@ -123,8 +123,8 @@ class doppler_compensation(gr.hier_block2):
         #                                             min(4000, max(100, decimated_samp_rate/ 200)))
         self.variable_rigctl = variable_rigctl = satnogs.rigctl_doppler_correction.make(sat_freq, Hamlib.RIG_MODEL_NETRIGCTL)
         self.doppler = satnogs.doppler_correction_cc(variable_rigctl, 
-                                                     samp_rate,
-                                                     0.0, 1,
+                                                     decimated_samp_rate,
+                                                     lo_offset, 1,
                                                      'doppler')
 
         self.pfb_rs = pfb.arb_resampler_ccf(
