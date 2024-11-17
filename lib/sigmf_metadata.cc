@@ -51,6 +51,9 @@ void sigmf_metadata::transform(pmt::pmt_t& m)
     auto new_capture = sigmf::Capture<core::DescrT>();
 
     pmt::pmt_t v;
+    pmt::pmt_t v_symbol_timing_error;
+    pmt::pmt_t v_decoder_phase_delay;
+    pmt::pmt_t v_decoder_resampling_ratio;
 
     v = pmt::dict_ref(pmt::car(m), pmt::mp(value(DECODER_PHASE_DELAY)), pmt::PMT_NIL);
     if (!pmt::equal(v, pmt::PMT_NIL)) {
@@ -101,7 +104,12 @@ void sigmf_metadata::transform(pmt::pmt_t& m)
     v = pmt::dict_ref(pmt::car(m), pmt::mp(value(SAMPLE_CNT)), pmt::PMT_NIL);
     if (!pmt::equal(v, pmt::PMT_NIL)) {
         // The sample_count key of the annotation segment found inside pmt
-        new_annotation.access<core::AnnotationT>().sample_count = pmt::to_uint64(v);
+        v_symbol_timing_error = pmt::dict_ref(pmt::car(m), pmt::mp(value(SYMBOL_TIMING_ERROR)), pmt::PMT_NIL);
+        v_decoder_resampling_ratio = pmt::dict_ref(pmt::car(m), pmt::mp(value(DECODER_RESAMPLING_RATIO)), pmt::PMT_NIL);
+        if (!pmt::equal(v_symbol_timing_error, pmt::PMT_NIL) && !pmt::equal(v_decoder_resampling_ratio, pmt::PMT_NIL) ) {
+            new_annotation.access<core::AnnotationT>().sample_count = ((uint64_t)(pmt::to_float(v_decoder_resampling_ratio) * pmt::to_uint64(v) * pmt::to_double(v_symbol_timing_error)));
+        }
+
         // Search for every other possible annotation key of different namespaces
         v = pmt::dict_ref(pmt::car(m), pmt::mp(value(PDU)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
@@ -124,7 +132,12 @@ void sigmf_metadata::transform(pmt::pmt_t& m)
 
         v = pmt::dict_ref(pmt::car(m), pmt::mp(value(SAMPLE_START)), pmt::PMT_NIL);
         if (!pmt::equal(v, pmt::PMT_NIL)) {
-            new_annotation.access<core::AnnotationT>().sample_start = pmt::to_uint64(v);
+            v_symbol_timing_error = pmt::dict_ref(pmt::car(m), pmt::mp(value(SYMBOL_TIMING_ERROR)), pmt::PMT_NIL);
+            v_decoder_phase_delay = pmt::dict_ref(pmt::car(m), pmt::mp(value(DECODER_PHASE_DELAY)), pmt::PMT_NIL);
+            v_decoder_resampling_ratio = pmt::dict_ref(pmt::car(m), pmt::mp(value(DECODER_RESAMPLING_RATIO)), pmt::PMT_NIL);
+            if (!pmt::equal(v_symbol_timing_error, pmt::PMT_NIL) && !pmt::equal(v_decoder_phase_delay, pmt::PMT_NIL) && !pmt::equal(v_decoder_resampling_ratio, pmt::PMT_NIL) ) {
+                new_annotation.access<core::AnnotationT>().sample_start = pmt::to_float(v_decoder_resampling_ratio) * (pmt::to_uint64(v) * pmt::to_double(v_symbol_timing_error)) - pmt::to_uint64(v_decoder_phase_delay);
+            }
         }
 
         v = pmt::dict_ref(
@@ -202,7 +215,12 @@ void sigmf_metadata::to_file(const std::string& filename)
     f.close();
 }
 
-const std::string sigmf_metadata::to_sting() { return json(d_sigmf).dump(2); }
+const std::string sigmf_metadata::to_sting() { 
+    if (size(d_sigmf.captures) == 0) {
+        append_capture_segment(0);
+    }
+    return json(d_sigmf).dump(2); 
+}
 
 void sigmf_metadata::append_capture_segment(uint64_t sample_start)
 {
