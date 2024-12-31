@@ -20,8 +20,8 @@ stages:
 
 include:
   - template: 'Workflows/MergeRequest-Pipelines.gitlab-ci.yml'
-  - template: 'Security/SAST.gitlab-ci.yml'
-  - template: 'Security/Secret-Detection.gitlab-ci.yml'
+  - template: 'Jobs/SAST.gitlab-ci.yml'
+  - template: 'Jobs/Secret-Detection.gitlab-ci.yml'
   - project: 'librespacefoundation/templates/gitlab-ci'
     ref: 'ed44d9741ba9d13ff097b85cbd6ce7c11af3ee8c'
     file: '.gitlab-ci-sign-off.yml'
