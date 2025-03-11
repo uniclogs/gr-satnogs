@@ -3,43 +3,45 @@ label: Doppler Compensation
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  make: satnogs.doppler_compensation(${samp_rate}, ${sat_freq}, ${lo_offset}, ${out_samp_rate}, ${compensate})
-
+  make: satnogs.doppler_compensation(${doppler_src}, ${samp_rate}, ${sat_freq}, ${lo_offset}, ${out_samp_rate}, ${compensate})
 
 parameters:
-- id: samp_rate
-  label: Input Sampling Rate
-  dtype: real
+  - id: doppler_src
+    label: Doppler Source
+    dtype: raw
+    default: satnogs.dummy_doppler_correction()
 
-- id: sat_freq
-  label: Satellite Frequency
-  dtype: real
+  - id: samp_rate
+    label: Input Sampling Rate
+    dtype: real
 
-- id: lo_offset
-  label: LO Offset
-  dtype: real
+  - id: sat_freq
+    label: Satellite Frequency
+    dtype: real
 
-- id: out_samp_rate
-  label: Target Sampling Rate
-  dtype: real
+  - id: lo_offset
+    label: LO Offset
+    dtype: real
 
-- id: compensate
-  label: Compensate Doppler
-  dtype: int
-  options: [0, 1]
-  option_labels: ['Off', 'On']
-  default: 1
+  - id: out_samp_rate
+    label: Target Sampling Rate
+    dtype: real
 
+  - id: compensate
+    label: Compensate Doppler
+    dtype: int
+    options: [0, 1]
+    option_labels: ["Off", "On"]
+    default: 1
 
 inputs:
-- label: in
-  domain: stream
-  dtype: complex
-
+  - label: in
+    domain: stream
+    dtype: complex
 
 outputs:
-- label: out
-  domain: stream
-  dtype: complex
+  - label: out
+    domain: stream
+    dtype: complex
 
 file_format: 1

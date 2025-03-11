@@ -76,7 +76,7 @@ class doppler_compensation(gr.hier_block2):
         coarse Doppler correction mechanism.
     """
 
-    def __init__(self, samp_rate, sat_freq, lo_offset, out_samp_rate,
+    def __init__(self,doppler_src, samp_rate, sat_freq, lo_offset, out_samp_rate,
                  compensate=True,
                  fine_correction=False):
         gr.hier_block2.__init__(self,
@@ -121,10 +121,9 @@ class doppler_compensation(gr.hier_block2):
         #                                             0,
         #                                             decimated_samp_rate,
         #                                             min(4000, max(100, decimated_samp_rate/ 200)))
-        self.variable_rigctl = variable_rigctl = satnogs.rigctl_doppler_correction.make(sat_freq, Hamlib.RIG_MODEL_NETRIGCTL)
-        self.doppler = satnogs.doppler_correction_cc(variable_rigctl, 
+        self.doppler = satnogs.doppler_correction_cc(doppler_src,
                                                      decimated_samp_rate,
-                                                     lo_offset, 1,
+                                                     0.0, 1,
                                                      'doppler')
 
         self.pfb_rs = pfb.arb_resampler_ccf(
@@ -139,4 +138,3 @@ class doppler_compensation(gr.hier_block2):
             self.connect((self, 0), (self.dec, 0), (self.doppler, 0), (self.pfb_rs, 0), (self, 0))
         else:
             self.connect((self, 0), (self.doppler, 0), (self.pfb_rs, 0), (self, 0))
-

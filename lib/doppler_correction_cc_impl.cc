@@ -105,8 +105,8 @@ int doppler_correction_cc_impl::work(int noutput_items,
                                pmt::from_double(offset),
                                this->alias_pmt());
         }
-        m_rot.set_phase_incr(std::exp(
-            gr_complex(0.0, (2 * M_PI * (-offset - m_bb_offset)) / m_samp_rate)));
+        m_rot.set_phase_incr(
+            std::exp(gr_complex(0.0, (2 * M_PI * (offset - m_bb_offset)) / m_samp_rate)));
         m_rot.rotateN(out + cnt, in + cnt, m_update_period);
         cnt += m_update_period;
     }
@@ -123,7 +123,7 @@ int doppler_correction_cc_impl::work(int noutput_items,
                            this->alias_pmt());
     }
     m_rot.set_phase_incr(
-        std::exp(gr_complex(0.0, (2 * M_PI * (-offset - m_bb_offset)) / m_samp_rate)));
+        std::exp(gr_complex(0.0, (2 * M_PI * (offset - m_bb_offset)) / m_samp_rate)));
     m_rot.rotateN(out + cnt, in + cnt, m_proccessed);
     return noutput_items;
 }
