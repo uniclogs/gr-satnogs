@@ -57,6 +57,7 @@ decoder::decoder(const std::string& name,
       d_id(base_unique_id++),
       d_nitems_read(0)
 {
+    d_logger->set_level(gr::log_level::info);
 }
 
 decoder::~decoder() {}
