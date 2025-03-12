@@ -209,7 +209,7 @@ bool ax25_decoder::_decode(decoder_status_t& status)
                     /*This was a stuffed bit */
                     d_dec_b <<= 1;
                 } else if ((d_shift_reg & 0xfe) == 0xfe) {
-                    d_logger->debug("Invalid shift register value {:02#x}", d_shift_reg);
+                    d_logger->debug("Invalid shift register value {:#02x}", d_shift_reg);
                     /*
                      * Again at this point, we have not encounter yet any AX.25 flag
                      * so it is safe to drop all processed samples, except those that
