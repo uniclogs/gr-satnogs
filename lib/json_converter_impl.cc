@@ -67,7 +67,10 @@ void json_converter_impl::convert(pmt::pmt_t m)
     /* Covert it to string ensuring ASCII conpatibility */
     const std::string& s = j.dump(4, ' ', true);
     const char* c = s.c_str();
-    message_port_pub(pmt::mp("out"), pmt::make_blob(c, s.length()));
+    pmt::pmt_t metadata = pmt::car(m);
+    pmt::pmt_t blob = pmt::make_blob(c, s.length());
+    pmt::pmt_t pdu = pmt::cons(metadata, blob);
+    message_port_pub(pmt::mp("out"), pdu);
 }
 
 } /* namespace satnogs */
