@@ -45,7 +45,6 @@ sigmf_metadata::~sigmf_metadata() {}
 
 void sigmf_metadata::transform(pmt::pmt_t& m)
 {
-    std::cout << "transform \n";
     auto new_annotation =
         sigmf::Annotation<core::DescrT, antenna::DescrT, ::satnogs::DescrT>();
     auto new_capture = sigmf::Capture<core::DescrT>();
