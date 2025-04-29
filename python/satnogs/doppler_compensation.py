@@ -50,6 +50,8 @@ class doppler_compensation(gr.hier_block2):
 
     Parameters
     ----------
+    doppler_src : doppler correction object
+        A Doppler correction source
     samp_rate : double
         The sampling rate of the input signal
     sat_freq : double
@@ -68,17 +70,10 @@ class doppler_compensation(gr.hier_block2):
         This parameter instructs the Doppler correction block to apply Doppler
         compensation. The LO offset compensation is still applied regardless of
         the value of this field.
-    fine_correction : bool
-        This parameters defines which Doppler correction mechanism will be used.
-        If set to False the coarse method is used that salters the frequency
-        with the frequency offset received at the message queue with the name
-        Doppler. If set to True, a curve fitting engine is added to the
-        coarse Doppler correction mechanism.
     """
 
     def __init__(self,doppler_src, samp_rate, sat_freq, lo_offset, out_samp_rate,
-                 compensate=True,
-                 fine_correction=False):
+                 compensate=True):
         gr.hier_block2.__init__(self,
                                 "doppler_compensation",
                                 gr.io_signature(1, 1, gr.sizeof_gr_complex),
@@ -116,11 +111,7 @@ class doppler_compensation(gr.hier_block2):
             max(passband / 4, 2000)), lo_offset, samp_rate)
 
 
-            # LO offset has been compensated by the XLating filter
-        #self.doppler = satnogs.doppler_correction_cc(sat_freq,
-        #                                             0,
-        #                                             decimated_samp_rate,
-        #                                             min(4000, max(100, decimated_samp_rate/ 200)))
+        # LO offset has been compensated by the XLating filter
         self.doppler = satnogs.doppler_correction_cc(doppler_src,
                                                      decimated_samp_rate,
                                                      0.0, 1,

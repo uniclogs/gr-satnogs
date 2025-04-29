@@ -44,7 +44,7 @@ public:
     using sptr = std::shared_ptr<doppler_correction_cc>;
 
     /**
-     * @brief Generic Doppler correction block. The input is the complex signat at
+     * @brief Generic Doppler correction block. The input is the complex signal at
      * baseband from the SDR device.
      *
      * @param doppler a Doppler correction definition
