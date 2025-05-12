@@ -5,9 +5,9 @@ variables:
   GITLAB_CI_APT_KEY_URL: 'https://download.opensuse.org/repositories/home:librespace:satnogs2/Debian_12/Release.key'
   GITLAB_CI_OBS_PROJECT: 'home:librespace:satnogs2'
   GITLAB_CI_OBS_PROJECT_UNSTABLE: 'home:librespace:satnogs-unstable2'
-  GITLAB_CI_OBS_IMAGE: 'debian:bookworm'
+  GITLAB_CI_OBS_IMAGE: 'librespace/gnuradio:3.10.5.1-slim'
   GITLAB_CI_SIGN_OFF_EXCLUDE: '2981f0c59affb0277c0aa7a364cc5817f0071400'
-  GITLAB_CI_TEST_IMAGE_DEBIAN: 'debian:bookworm'
+  GITLAB_CI_TEST_IMAGE_DEBIAN: 'librespace/gnuradio:3.10.5.1-slim'
   GITLAB_CI_LLVM_APT_REPOSITORY: 'deb http://apt.llvm.org/bullseye/ llvm-toolchain-bullseye-13 main'
   GIT_SUBMODULE_STRATEGY: recursive
 
