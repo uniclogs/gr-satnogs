@@ -62,7 +62,7 @@ test:
     - apt-get -q update
     - apt-get -qy install devscripts
     - mk-build-deps -i -r -t "apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends -y"
-    - apt-get -qy install libhamlib-utils
+    - apt-get -qy install libhamlib-utils python3-hamlib
   script:
     - mkdir build
     - cd build
