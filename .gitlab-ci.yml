@@ -13,8 +13,8 @@ variables:
 
 stages:
   - static
-  - test
   - build
+  - test
   - deploy
   - security
 
@@ -52,39 +52,29 @@ style:
     - find python/satnogs/bindings/ -iname *.h -o -iname *.cpp -o -iname *.cc | xargs clang-format-13 --dry-run --style file --verbose --Werror -i
     - find ./ -iname CMakeLists.txt -o -path './CRCpp' -prune -type f | xargs cmake-format --check --enable-sort=true --autosort=true
 
+# 'build' stage
+debian:
+  stage: build
+  needs: []
 
 # 'test' stage
 test:
   image: ${GITLAB_CI_TEST_IMAGE_DEBIAN}
   stage: test
-  needs: []
   before_script:
     - apt-get -q update
-    - apt-get -qy install devscripts
-    - mk-build-deps -i -r -t "apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends -y"
-    - apt-get -qy install libhamlib-utils python3-hamlib
+    - apt-get -qy install libhamlib-utils
+    - apt -qy install ./artifacts/*.deb
   script:
-    - mkdir build
-    - cd build
-    - cmake -D ENABLE_DOXYGEN=OFF ..
-    - make
-    - make CTEST_OUTPUT_ON_FAILURE=1 test
-    - make install
-    - ldconfig
     - python3 -c "import gnuradio.satnogs as satnogs"
-    - grcc -r ../test/flowgraphs/test_crc.grc
-    - grcc -r ../test/flowgraphs/test_ax25.grc
-    - grcc -r ../test/flowgraphs/test_ieee802154.grc
-    - grcc -r ../test/flowgraphs/test_ax100_mode5.grc
-    - grcc -r ../test/flowgraphs/test_ax100_mode6.grc
+    - grcc -r test/flowgraphs/test_crc.grc
+    - grcc -r test/flowgraphs/test_ax25.grc
+    - grcc -r test/flowgraphs/test_ieee802154.grc
+    - grcc -r test/flowgraphs/test_ax100_mode5.grc
+    - grcc -r test/flowgraphs/test_ax100_mode6.grc
     - rigctld &
-    - ../test/scripts/rigctl_scenario.sh 435000000 15 &
-    - grcc -r ../test/flowgraphs/test_rigctl.grc
-
-# 'build' stage
-debian:
-  stage: build
-  needs: []
+    - test/scripts/rigctl_scenario.sh 435000000 15 &
+    - grcc -r test/flowgraphs/test_rigctl.grc
 
 # 'deploy' stage
 deploy:

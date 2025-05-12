@@ -15,6 +15,7 @@ Build-Depends: cmake,
                libvorbis-dev,
                nlohmann-json3-dev,
                pkg-config,
+	       python3-numpy,
                python3-dev
 Standards-Version: 4.6.2
 Homepage: https://gitlab.com/librespacefoundation/satnogs/gr-satnogs
