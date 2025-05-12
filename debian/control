@@ -16,7 +16,7 @@ Build-Depends: cmake,
                nlohmann-json3-dev,
                pkg-config,
                python3-dev
-Standards-Version: 4.1.0
+Standards-Version: 4.6.2
 Homepage: https://gitlab.com/librespacefoundation/satnogs/gr-satnogs
 Vcs-Git: https://gitlab.com/librespacefoundation/satnogs/gr-satnogs.git
 Vcs-Browser: https://gitlab.com/librespacefoundation/satnogs/gr-satnogs
