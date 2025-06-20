@@ -75,10 +75,15 @@ ber_calculator_impl::~ber_calculator_impl() {}
 
 bool ber_calculator_impl::stop()
 {
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    pmt::pmt_t msg = delete_head_nowait(pmt::mp("received"));
+
+    if ((msg != pmt::pmt_t())) {
+        this->received_pdu(msg);
+    }
     print_stats();
     /* FIXME: GNU Radio does not exit, if only message passing blocks are used */
     exit(EXIT_SUCCESS);
-    return true;
 }
 
 /**
@@ -87,6 +92,9 @@ bool ber_calculator_impl::stop()
  */
 void ber_calculator_impl::create_pdu(pmt::pmt_t msg)
 {
+    if (m_cnt >= m_nframes) {
+        return;
+    }
     std::random_device rd;
     std::mt19937 mt(rd());
     std::uniform_int_distribution<uint8_t> uni(0, 0xFF);
@@ -179,7 +187,7 @@ double ber_calculator_impl::fer()
  */
 double ber_calculator_impl::ber()
 {
-    return 1.0 - std::pow(10.0, std::log10(1.0 - fer()) / m_frame_size * 8);
+    return 1.0 - std::pow(10.0, std::log10(1.0 - fer()) / (m_frame_size * 8));
 }
 
 void ber_calculator_impl::print_stats()
@@ -190,8 +198,9 @@ void ber_calculator_impl::print_stats()
     std::cout << "Frames invalid  : " << m_inval_cnt << std::endl;
     std::cout << "FER             : " << fer() << std::endl;
     std::cout << "BER estimation  : " << ber() << std::endl;
+    return;
 }
-
+/*
 int ber_calculator_impl::general_work(int noutput_items,
                                       gr_vector_int& ninput_items,
                                       gr_vector_const_void_star& input_items,
@@ -202,6 +211,6 @@ int ber_calculator_impl::general_work(int noutput_items,
     }
     return 0;
 }
-
+*/
 } /* namespace satnogs */
 } /* namespace gr */
