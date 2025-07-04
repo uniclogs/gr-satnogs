@@ -40,7 +40,12 @@ rigctl_doppler_correction::make(double center_freq, rig_model_t model, vfo_t vfo
 
 void rigctl_doppler_correction::start()
 {
-    m_rig.open();
+    try {
+        m_rig.open();
+    } catch (RigException& e) {
+        e.print();
+        exit(-1);
+    }
     set_vfo(m_vfo);
 }
 
