@@ -34,6 +34,7 @@ list(
   ax25_encoder_python.cc
   ax25_decoder_python.cc
   ber_calculator_python.cc
+  ccsds_rs_encoder_python.cc
   crc_async_python.cc
   crc_python.cc
   cw_decoder_python.cc
