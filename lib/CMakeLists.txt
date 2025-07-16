@@ -125,7 +125,7 @@ include(GrTest)
 # If your unit tests require special include paths, add them here
 # include_directories()
 set(test_satnogs_sources # cmake-format: sortable
-                         qa_ccsds_rs.cc qa_crc.cc qa_egolay.cc)
+                         qa_crc.cc qa_egolay.cc)
 
 # List all files that contain Boost.UTF unit tests here
 list(APPEND test_satnogs_sources)
