@@ -38,6 +38,7 @@ public:
                                            ccsds_rs_encoder::interleaving_depth depth);
 
     ccsds_rs_decoder(ccsds_rs_encoder::ecc e, ccsds_rs_encoder::interleaving_depth depth);
+    ~ccsds_rs_decoder();
 
     void generic_work(fec_input_buffer_type inbuffer, void* outbuffer) override;
     /*!

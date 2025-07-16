@@ -221,6 +221,42 @@ public:
     }
 };
 
+static size_t packed_to_unpacked(uint8_t* out, const uint8_t* in, size_t len)
+{
+    if (!out || !in || !len) {
+        return 0;
+    }
+    for (size_t i = 0; i < len; i++) {
+        *out++ = (in[i] >> 7) & 0x1;
+        *out++ = (in[i] >> 6) & 0x1;
+        *out++ = (in[i] >> 5) & 0x1;
+        *out++ = (in[i] >> 4) & 0x1;
+        *out++ = (in[i] >> 3) & 0x1;
+        *out++ = (in[i] >> 2) & 0x1;
+        *out++ = (in[i] >> 1) & 0x1;
+        *out++ = (in[i]) & 0x1;
+    }
+    return len * 8;
+}
+
+
+static size_t unpacked_to_packed(uint8_t* out, const uint8_t* in, size_t len)
+{
+    if (!out || !in || !len) {
+        return 0;
+    }
+    struct h {
+        uint8_t shift : 3;
+    };
+    struct h x;
+    x.shift = 7;
+    memset(out, 0, static_cast<size_t>(std::ceil(len / 8.0)));
+    for (size_t i = 0; i < len; i++) {
+        out[i / 8] |= ((in[i] & 0x1) << x.shift--);
+    }
+    return static_cast<size_t>(std::ceil(len / 8.0));
+}
+
 namespace gr {
 
 namespace satnogs {

@@ -20,6 +20,7 @@
 
 #include <gnuradio/fec/rs.h>
 #include <gnuradio/satnogs/code/ccsds_rs_decoder.h>
+#include <gnuradio/satnogs/utils.h>
 
 namespace gr {
 namespace satnogs {
@@ -51,8 +52,12 @@ ccsds_rs_decoder::ccsds_rs_decoder(ccsds_rs_encoder::ecc e,
         d_logger->fatal("currently ECC8 is not supported");
         throw std::runtime_error(alias() + ": Currently ECC8 is not supported");
     }
-    set_frame_size(m_max_in_frame_len);
+    set_frame_size(m_max_in_frame_len * 8);
 }
+
+
+ccsds_rs_decoder::~ccsds_rs_decoder() {}
+
 
 extern "C" int decode_rs_8(unsigned char* data, int* eras_pos, int no_eras);
 
@@ -62,15 +67,24 @@ void ccsds_rs_decoder::generic_work(fec_input_buffer_type inbuffer, void* outbuf
         static_cast<std::underlying_type_t<ccsds_rs_encoder::interleaving_depth>>(
             m_depth);
     /* Perform deinterleave and virtual fill */
-    size_t vfill = 255 * interleaving - m_frame_len;
+    size_t vfill = (255 - m_rs_parity) * interleaving - m_frame_len;
     const size_t ivfill = (vfill / interleaving);
 
     std::vector<std::vector<uint8_t>> buffers(interleaving, std::vector<uint8_t>(255, 0));
     const uint8_t* in = static_cast<const uint8_t*>(inbuffer);
     uint8_t* out = static_cast<uint8_t*>(outbuffer);
 
-    for (size_t i = 0, s = 0; i < m_frame_len; i++) {
-        buffers[s][ivfill + i / interleaving] = in[i];
+    uint8_t* in_conv = new uint8_t[8 * (m_frame_len + interleaving * m_rs_parity)];
+    for (size_t i = 0; i < 8 * (m_frame_len + interleaving * m_rs_parity); ++i) {
+        in_conv[i] = in[i] > 0.0f ? 1 : 0;
+    }
+
+    uint8_t* d_packed_buffer = new uint8_t[interleaving * 255];
+    unpacked_to_packed(
+        d_packed_buffer, in_conv, 8 * (m_frame_len + interleaving * m_rs_parity));
+
+    for (size_t i = 0, s = 0; i < m_frame_len + m_rs_parity * interleaving; i++) {
+        buffers[s][ivfill + i / interleaving] = d_packed_buffer[i];
         s = (s + 1) % interleaving;
     }
 
@@ -83,12 +97,16 @@ void ccsds_rs_decoder::generic_work(fec_input_buffer_type inbuffer, void* outbuf
             d_logger->debug("decoded RS block with {} error symbols", ret);
         }
     }
+    ssize_t cnt = 0;
 
     /* Compact the messages from each decoder */
-    for (size_t i = 0, s = 0; i < m_frame_len - m_rs_parity * interleaving; i++) {
-        out[i] = buffers[s][ivfill + i / interleaving];
+    for (size_t i = 0, s = 0; i < m_frame_len; i++) {
+        d_packed_buffer[cnt++] =
+            static_cast<uint8_t>(buffers[s][ivfill + i / interleaving]);
         s = (s + 1) % interleaving;
     }
+
+    packed_to_unpacked(out, d_packed_buffer, cnt);
 }
 
 double ccsds_rs_decoder::rate()
@@ -104,17 +122,24 @@ int ccsds_rs_decoder::get_input_item_size() { return sizeof(char); };
 
 int ccsds_rs_decoder::get_output_item_size() { return sizeof(char); }
 
-const char* ccsds_rs_decoder::get_input_conversion() { return "packed_bits"; }
+const char* ccsds_rs_decoder::get_input_conversion() { return "uchar"; }
 
 const char* ccsds_rs_decoder::get_output_conversion() { return "none"; }
 
 bool ccsds_rs_decoder::set_frame_size(unsigned int frame_size)
 {
-    if (frame_size > m_max_in_frame_len) {
-        d_logger->info("tried to set frame to %1%; max possible is {}",
+    if (frame_size > m_max_in_frame_len * 8) {
+        d_logger->info("tried to set frame to {}, max possible is {}",
                        frame_size,
                        m_max_in_frame_len);
         return false;
+    }
+    if (frame_size < m_max_out_frame_len * 8) {
+        throw std::runtime_error("Variable frame size not supported due to "
+                                 "incompatibility with the GNU Radio FEC API.");
+        return false;
+    } else {
+        frame_size = frame_size / 8;
     }
     m_frame_len = frame_size;
     return true;

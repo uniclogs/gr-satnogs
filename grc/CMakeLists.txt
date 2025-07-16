@@ -18,6 +18,7 @@ install(
         satnogs_ax25_encoder.block.yml
         satnogs_ber_calculator.block.yml
         satnogs_constellation_modulator.block.yml
+        satnogs_ccsds_rs_decoder.block.yml
         satnogs_ccsds_rs_encoder.block.yml
         satnogs_crc_async.block.yml
         satnogs_cw_decoder.block.yml

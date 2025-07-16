@@ -29,6 +29,6 @@ value: ${ str(id) }
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: satnogs.ccsds_rs_encoder.make(satnogs.ccsds_rs_encoder.${ecc}, satnogs.ccsds_rs_encoder.${interleaving_depth})
+  var_make: self.${id} = ${id} = satnogs.ccsds_rs_encoder.make(satnogs.ccsds_rs_encoder.${ecc}, satnogs.ccsds_rs_encoder.${interleaving_depth})
 
 file_format: 1

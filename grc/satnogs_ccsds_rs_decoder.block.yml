@@ -1,0 +1,34 @@
+id: variable_ccsds_rs_decoder
+label: Reed Solomon Decoder Definition
+flags: [show_id]
+
+parameters:
+  - id: ecc
+    label: ECC
+    dtype: enum
+    options: [ecc8, ecc16]
+    option_labels: ["ECC 8", "ECC 16"]
+    default: "ecc8"
+
+  - id: interleaving_depth
+    label: Interleave Depth
+    dtype: enum
+    options: [depth1, depth2, depth3, depth4, depth5, depth8]
+    option_labels:
+      [
+        "Interleave Depth 1",
+        "Interleave Depth 2",
+        "Interleave Depth 3",
+        "Interleave Depth 4",
+        "Interleave Depth 5",
+        "Interleave Depth 8",
+      ]
+    default: "depth1"
+
+value: ${ str(id) }
+
+templates:
+  imports: import gnuradio.satnogs as satnogs
+  var_make: self.${id} = ${id} = satnogs.ccsds_rs_decoder.make(satnogs.ccsds_rs_encoder.${ecc}, satnogs.ccsds_rs_encoder.${interleaving_depth})
+
+file_format: 1

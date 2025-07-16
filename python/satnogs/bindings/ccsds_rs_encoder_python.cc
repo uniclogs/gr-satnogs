@@ -23,8 +23,8 @@
 
 namespace py = pybind11;
 
-#include <gnuradio/satnogs/code/ccsds_rs_encoder.h>
 #include <gnuradio/fec/generic_encoder.h>
+#include <gnuradio/satnogs/code/ccsds_rs_encoder.h>
 // pydoc.h is automatically generated in the build directory
 #include <ccsds_rs_encoder_pydoc.h>
 
@@ -34,8 +34,10 @@ void bind_ccsds_rs_encoder(py::module& m)
 
     py::module_::import("gnuradio.fec");
 
-    py::class_<ccsds_rs_encoder, gr::fec::generic_encoder,
-    std::shared_ptr<ccsds_rs_encoder>> pyccsds_rs_encoder(m, "ccsds_rs_encoder", D(ccsds_rs_encoder));
+    py::class_<ccsds_rs_encoder,
+               gr::fec::generic_encoder,
+               std::shared_ptr<ccsds_rs_encoder>>
+        pyccsds_rs_encoder(m, "ccsds_rs_encoder", D(ccsds_rs_encoder));
 
 
     py::enum_<ccsds_rs_encoder::ecc>(pyccsds_rs_encoder, "ecc")
@@ -43,7 +45,8 @@ void bind_ccsds_rs_encoder(py::module& m)
         .value("ecc16", ccsds_rs_encoder::ecc::ecc16)
         .export_values();
 
-    py::enum_<ccsds_rs_encoder::interleaving_depth>(pyccsds_rs_encoder, "interleaving_depth")
+    py::enum_<ccsds_rs_encoder::interleaving_depth>(pyccsds_rs_encoder,
+                                                    "interleaving_depth")
         .value("depth1", ccsds_rs_encoder::interleaving_depth::depth1)
         .value("depth2", ccsds_rs_encoder::interleaving_depth::depth2)
         .value("depth3", ccsds_rs_encoder::interleaving_depth::depth3)
@@ -52,12 +55,11 @@ void bind_ccsds_rs_encoder(py::module& m)
         .value("depth8", ccsds_rs_encoder::interleaving_depth::depth8)
         .export_values();
 
-    pyccsds_rs_encoder
-               .def_static("make",
-                    &ccsds_rs_encoder::make,
-                    py::arg("e"),
-                    py::arg("depth"),
-                    D(ccsds_rs_encoder, make))
+    pyccsds_rs_encoder.def_static("make",
+                                  &ccsds_rs_encoder::make,
+                                  py::arg("e"),
+                                  py::arg("depth"),
+                                  D(ccsds_rs_encoder, make))
 
         ;
 }

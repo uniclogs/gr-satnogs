@@ -31,6 +31,7 @@ void bind_ax25_encoder(py::module& m);
 void bind_ax100_decoder(py::module& m);
 void bind_ax100_encoder(py::module& m);
 void bind_ber_calculator(py::module& m);
+void bind_ccsds_rs_decoder(py::module& m);
 void bind_ccsds_rs_encoder(py::module& m);
 void bind_crc_async(py::module& m);
 void bind_crc(py::module& m);
@@ -92,6 +93,7 @@ PYBIND11_MODULE(satnogs_python, m)
     bind_ax100_decoder(m);
     bind_ax100_encoder(m);
     bind_ber_calculator(m);
+    bind_ccsds_rs_decoder(m);
     bind_ccsds_rs_encoder(m);
     bind_crc_async(m);
     bind_crc(m);

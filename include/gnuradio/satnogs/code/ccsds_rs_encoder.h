@@ -24,6 +24,7 @@
 #include <gnuradio/fec/encoder.h>
 #include <gnuradio/satnogs/api.h>
 #include <gnuradio/satnogs/code/code.h>
+#include <gnuradio/satnogs/utils.h>
 #include <string>
 
 namespace gr {
