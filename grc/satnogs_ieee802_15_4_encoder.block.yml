@@ -3,13 +3,6 @@ label: IEEE 802.15.4 Encoder Definition
 flags: [show_id]
 
 parameters:
-  - id: var_len
-    label: Variable Length
-    dtype: bool
-    default: "True"
-    options: ["True", "False"]
-    option_labels: ["Enable", "Disable"]
-
   - id: preamble
     label: Preamble
     dtype: int
@@ -25,52 +18,15 @@ parameters:
     dtype: raw
     default: [0x31, 0xe5]
 
-  - id: crc_type
-    label: CRC
-    dtype: enum
-    default: CRC32_C
-    options:
-      [
-        NONE,
-        CRC16_AUG_CCITT,
-        CRC16_AUG_CCITT_XOR,
-        CRC16_CMS,
-        CRC16_HDLC,
-        CRC16_KERMIT,
-        CRC16_XMODEM,
-        CRC32_C,
-        custom,
-      ]
-    option_labels:
-      [
-        NONE,
-        CRC16_AUG_CCITT,
-        CRC16_AUG_CCITT_XOR,
-        CRC16_CMS,
-        CRC16_HDLC,
-        CRC16_KERMIT,
-        CRC16_XMODEM,
-        CRC32_C,
-        Custom,
-      ]
-
-  - id: custom_crc
-    label: Custom CRC definition
-    dtype: raw
-    default: "satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)"
-    hide: ${ ( 'none' if str(crc_type) == "custom" else 'all') }
+  - id: frame_len
+    label: (Maximum) Frame Length
+    dtype: int
+    default: 240
 
   - id: whitening
     label: Whitening
     dtype: raw
     default: "satnogs.whitening_sptr(None)"
-
-  - id: rs
-    label: Use RS(225,233)
-    dtype: bool
-    default: "True"
-    options: ["True", "False"]
-    option_labels: ["Enable", "Disable"]
 
 # Happy hacky times again...
 value: ${ str(id) }
@@ -78,10 +34,6 @@ value: ${ str(id) }
 templates:
   imports: import gnuradio.satnogs as satnogs
   var_make: |-
-    % if str(crc_type) == "custom":
-    self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, ${custom_crc}, ${whitening}, ${var_len}, ${rs})
-    % else:
-    self.${id} = ${id} = satnogs.ieee802_15_4_encoder(${preamble}, ${preamble_len}, ${sync_word}, satnogs.crc.${crc_type}, ${whitening}, ${var_len}, ${rs})
-    % endif
+    self.${id} = ${id} = satnogs.ieee802_15_4_encoder.make(${preamble}, ${preamble_len}, ${sync_word}, ${frame_len}, ${whitening})
 
 file_format: 1

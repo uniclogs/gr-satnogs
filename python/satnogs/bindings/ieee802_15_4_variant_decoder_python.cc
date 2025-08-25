@@ -39,19 +39,35 @@ void bind_ieee802_15_4_variant_decoder(py::module& m)
                std::shared_ptr<ieee802_15_4_variant_decoder>>(
         m, "ieee802_15_4_variant_decoder", D(ieee802_15_4_variant_decoder))
 
-        .def(py::init(&ieee802_15_4_variant_decoder::make),
-             py::arg("preamble"),
-             py::arg("preamble_threshold"),
-             py::arg("sync"),
-             py::arg("sync_threshold"),
-             py::arg("crc"),
-             py::arg("descrambler"),
-             py::arg("var_len") = true,
-             py::arg("max_len") = 1024,
-             py::arg("drop_invalid") = true,
-             py::arg("rs") = false,
-             D(ieee802_15_4_variant_decoder, make))
 
+        .def_static("make",
+                    py::overload_cast<const std::vector<uint8_t>&,
+                                      size_t,
+                                      const std::vector<uint8_t>&,
+                                      size_t,
+                                      gr::satnogs::whitening::sptr,
+                                      size_t>(&ieee802_15_4_variant_decoder::make),
+                    py::arg("preamble"),
+                    py::arg("preamble_threshold"),
+                    py::arg("sync"),
+                    py::arg("sync_threshold"),
+                    py::arg("descrambler"),
+                    py::arg("max_len") = 1024)
+
+        .def_static("make",
+                    py::overload_cast<const std::vector<uint8_t>&,
+                                      size_t,
+                                      const std::vector<uint8_t>&,
+                                      size_t,
+                                      uint8_t,
+                                      gr::satnogs::whitening::sptr>(
+                        &ieee802_15_4_variant_decoder::make),
+                    py::arg("preamble"),
+                    py::arg("preamble_threshold"),
+                    py::arg("sync"),
+                    py::arg("sync_threshold"),
+                    py::arg("length_field_bytes"),
+                    py::arg("descrambler"))
 
         .def("decode",
              &ieee802_15_4_variant_decoder::decode,

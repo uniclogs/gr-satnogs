@@ -29,7 +29,9 @@ install(
         satnogs_frame_decoder.block.yml
         satnogs_frame_encoder.block.yml
         satnogs_ieee802_15_4_encoder.block.yml
+        satnogs_ieee802_15_4_variable_encoder.block.yml
         satnogs_ieee802_15_4_variant_decoder.block.yml
+        satnogs_ieee802_15_4_variable_decoder.block.yml
         satnogs_json_converter.block.yml
         satnogs_metadata_sink.block.yml
         satnogs_morse_decoder.block.yml

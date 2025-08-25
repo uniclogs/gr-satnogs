@@ -21,6 +21,7 @@
  */
 
 
+#include <cstdint>
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -38,24 +39,11 @@ ieee802_15_4_variant_decoder::make(const std::vector<uint8_t>& preamble,
                                    size_t preamble_threshold,
                                    const std::vector<uint8_t>& sync,
                                    size_t sync_threshold,
-                                   crc::type crc,
                                    whitening::sptr descrambler,
-                                   bool var_len,
-                                   size_t max_len,
-                                   bool drop_invalid,
-                                   bool rs)
+                                   size_t max_len)
 {
-    return ieee802_15_4_variant_decoder::sptr(
-        new ieee802_15_4_variant_decoder(preamble,
-                                         preamble_threshold,
-                                         sync,
-                                         sync_threshold,
-                                         crc,
-                                         descrambler,
-                                         var_len,
-                                         max_len,
-                                         drop_invalid,
-                                         rs));
+    return ieee802_15_4_variant_decoder::sptr(new ieee802_15_4_variant_decoder(
+        preamble, preamble_threshold, sync, sync_threshold, descrambler, max_len));
 }
 
 ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
@@ -63,12 +51,8 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
     size_t preamble_threshold,
     const std::vector<uint8_t>& sync,
     size_t sync_threshold,
-    crc::type crc,
     whitening::sptr descrambler,
-    bool var_len,
-    size_t max_len,
-    bool drop_invalid,
-    bool rs)
+    size_t max_len)
     : decoder("IEEE-802.15.4", "1.1", sizeof(uint8_t), max_len),
       d_preamble(preamble.size() * 8),
       d_preamble_shift_reg(preamble.size() * 8),
@@ -78,12 +62,9 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
       d_sync_shift_reg(sync.size() * 8),
       d_sync_len(sync.size() * 8),
       d_sync_thrsh(sync_threshold),
-      d_crc(crc),
       d_descrambler(descrambler),
-      d_var_len(var_len),
-      d_drop_invalid(drop_invalid),
-      d_rs(rs),
-      d_len(max_len + crc::size(crc)),
+      d_var_len(0),
+      d_len(max_len),
       d_length_field_len(0),
       d_state(SEARCHING),
       d_cnt(0),
@@ -109,7 +90,6 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
         d_sync <<= ((b >> 1) & 0x1);
         d_sync <<= (b & 0x1);
     }
-
     /* Parameters checking */
     if (max_len == 0) {
         throw std::invalid_argument("The maximum frame size should be at least 1 byte");
@@ -129,8 +109,94 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
                                     "Consider lowering the threshold");
     }
 
-    if (var_len) {
-        d_length_field_len = 1;
+    d_pdu = new uint8_t[d_len + d_length_field_len];
+
+    reset();
+}
+
+
+ieee802_15_4_variant_decoder::sptr
+ieee802_15_4_variant_decoder::make(const std::vector<uint8_t>& preamble,
+                                   size_t preamble_threshold,
+                                   const std::vector<uint8_t>& sync,
+                                   size_t sync_threshold,
+                                   uint8_t length_field_bytes,
+                                   whitening::sptr descrambler)
+{
+    return ieee802_15_4_variant_decoder::sptr(
+        new ieee802_15_4_variant_decoder(preamble,
+                                         preamble_threshold,
+                                         sync,
+                                         sync_threshold,
+                                         length_field_bytes,
+                                         descrambler));
+}
+
+ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
+    const std::vector<uint8_t>& preamble,
+    size_t preamble_threshold,
+    const std::vector<uint8_t>& sync,
+    size_t sync_threshold,
+    uint8_t length_field_bytes,
+    whitening::sptr descrambler)
+    : decoder("IEEE-802.15.4",
+              "1.1",
+              sizeof(uint8_t),
+              ((size_t)1 << (length_field_bytes * 8))),
+      d_preamble(preamble.size() * 8),
+      d_preamble_shift_reg(preamble.size() * 8),
+      d_preamble_len(preamble.size() * 8),
+      d_preamble_thrsh(preamble_threshold),
+      d_sync(sync.size() * 8),
+      d_sync_shift_reg(sync.size() * 8),
+      d_sync_len(sync.size() * 8),
+      d_sync_thrsh(sync_threshold),
+      d_descrambler(descrambler),
+      d_var_len(1),
+      d_len(d_max_frame_len),
+      d_length_field_len(length_field_bytes),
+      d_state(SEARCHING),
+      d_cnt(0),
+      d_frame_start_idx(0),
+      d_max_frame_len(((size_t)1 << (length_field_bytes * 8)))
+{
+    for (uint8_t b : preamble) {
+        d_preamble <<= (b >> 7);
+        d_preamble <<= ((b >> 6) & 0x1);
+        d_preamble <<= ((b >> 5) & 0x1);
+        d_preamble <<= ((b >> 4) & 0x1);
+        d_preamble <<= ((b >> 3) & 0x1);
+        d_preamble <<= ((b >> 2) & 0x1);
+        d_preamble <<= ((b >> 1) & 0x1);
+        d_preamble <<= (b & 0x1);
+    }
+    for (uint8_t b : sync) {
+        d_sync <<= (b >> 7);
+        d_sync <<= ((b >> 6) & 0x1);
+        d_sync <<= ((b >> 5) & 0x1);
+        d_sync <<= ((b >> 4) & 0x1);
+        d_sync <<= ((b >> 3) & 0x1);
+        d_sync <<= ((b >> 2) & 0x1);
+        d_sync <<= ((b >> 1) & 0x1);
+        d_sync <<= (b & 0x1);
+    }
+    /* Parameters checking */
+    if (d_max_frame_len == 0) {
+        throw std::invalid_argument("The maximum frame size should be at least 1 byte");
+    }
+
+    if (d_sync_len < 8) {
+        throw std::invalid_argument("SYNC word should be at least 8 bits");
+    }
+
+    if (d_preamble_len && d_preamble_len < 2 * d_preamble_thrsh) {
+        throw std::invalid_argument("Too many error bits are allowed for the preamble."
+                                    "Consider lowering the threshold");
+    }
+
+    if (d_sync_len < 2 * d_sync_thrsh) {
+        throw std::invalid_argument("Too many error bits are allowed for the sync word. "
+                                    "Consider lowering the threshold");
     }
 
     d_pdu = new uint8_t[d_len + d_length_field_len];
@@ -256,30 +322,32 @@ int ieee802_15_4_variant_decoder::search_sync(const uint8_t* in, int len)
 
 int ieee802_15_4_variant_decoder::decode_frame_len(const uint8_t* in)
 {
-    uint8_t b = 0x0;
-    b |= in[0] << 7;
-    b |= in[1] << 6;
-    b |= in[2] << 5;
-    b |= in[3] << 4;
-    b |= in[4] << 3;
-    b |= in[5] << 2;
-    b |= in[6] << 1;
-    b |= in[7];
 
-    if (d_descrambler) {
-        uint8_t descrambled = 0x0;
-        d_descrambler->descramble((uint8_t*)&descrambled, (const uint8_t*)&b, 1);
-        d_len = descrambled;
-        d_pdu[0] = descrambled;
-    } else {
-        d_len = b;
-        d_pdu[0] = b;
+    uint32_t b = 0x0;
+    uint8_t* bytes = new uint8_t[d_length_field_len];
+    for (size_t i = 0; i < d_length_field_len; i++) {
+        uint8_t b = 0x0;
+        b = in[i * 8] << 7;
+        b |= in[i * 8 + 1] << 6;
+        b |= in[i * 8 + 2] << 5;
+        b |= in[i * 8 + 3] << 4;
+        b |= in[i * 8 + 4] << 3;
+        b |= in[i * 8 + 5] << 2;
+        b |= in[i * 8 + 6] << 1;
+        b |= in[i * 8 + 7];
+        bytes[i] = b;
     }
-    d_len += crc::size(d_crc);
-    /* Length field is needed for the CRC calculation */
-    d_cnt = 1;
+    if (d_descrambler) {
+        d_descrambler->descramble(bytes, bytes, d_length_field_len);
+    }
+
+    for (size_t i = 0; i < d_length_field_len; i++) {
+        b = b << 8 | bytes[i];
+    }
+    d_len = b;
+    d_cnt = d_length_field_len;
     d_state = DECODING_PAYLOAD;
-    return 8;
+    return 8 * d_length_field_len;
 }
 
 void ieee802_15_4_variant_decoder::decode_payload(decoder_status_t& status,
@@ -302,25 +370,11 @@ void ieee802_15_4_variant_decoder::decode_payload(decoder_status_t& status,
         status.consumed = (i + 1) * 8;
 
         if (d_cnt == flen + d_length_field_len) {
-            if (d_rs) {
-                if (flen > 255) {
-                    throw std::runtime_error(
-                        "ieee802_15_4_variant_decoder: Unsupported runtime error");
-                }
-                int ret = decode_rs_8(d_pdu + d_length_field_len, NULL, 0, 255 - flen);
-                if (ret < 0) {
-                    reset();
-                    return;
-                }
-                metadata::add_symbol_erasures(status.data, ret);
-                flen -= 32;
-            }
 
             if (d_descrambler) {
                 d_descrambler->descramble(
                     d_pdu + d_length_field_len, d_pdu + d_length_field_len, flen);
             }
-
 
             metadata::add_decoder(status.data, this);
             metadata::add_time_iso8601(status.data);
@@ -328,16 +382,9 @@ void ieee802_15_4_variant_decoder::decode_payload(decoder_status_t& status,
             metadata::add_sample_cnt(status.data,
                                      nitems_read() + (i + 1) * 8 - d_frame_start_idx);
 
-            if (check_crc()) {
-                status.decode_success = true;
-                metadata::add_pdu(
-                    status.data, d_pdu + d_length_field_len, flen - crc::size(d_crc));
-                metadata::add_crc_valid(status.data, true);
-            } else if (!d_drop_invalid) {
-                status.decode_success = true;
-                metadata::add_pdu(status.data, d_pdu + d_length_field_len, d_len);
-                metadata::add_crc_valid(status.data, false);
-            }
+            status.decode_success = true;
+            metadata::add_pdu(status.data, d_pdu + d_length_field_len, flen);
+
             reset();
             return;
         }
@@ -345,13 +392,6 @@ void ieee802_15_4_variant_decoder::decode_payload(decoder_status_t& status,
     status.consumed = s * 8;
 }
 
-bool ieee802_15_4_variant_decoder::check_crc()
-{
-    if (d_rs) {
-        return crc::check(d_crc, d_pdu, d_len + d_length_field_len - 32);
-    }
-    return crc::check(d_crc, d_pdu, d_len + d_length_field_len);
-}
 
 } /* namespace satnogs */
 } /* namespace gr */

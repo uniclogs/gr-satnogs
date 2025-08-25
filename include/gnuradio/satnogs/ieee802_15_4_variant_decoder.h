@@ -25,7 +25,6 @@
 #define INCLUDED_SATNOGS_IEEE802_15_4_VARIANT_DECODER_H
 
 #include <gnuradio/satnogs/api.h>
-#include <gnuradio/satnogs/crc.h>
 #include <gnuradio/satnogs/decoder.h>
 #include <gnuradio/satnogs/shift_reg.h>
 #include <gnuradio/satnogs/whitening.h>
@@ -83,23 +82,30 @@ public:
                      size_t preamble_threshold,
                      const std::vector<uint8_t>& sync,
                      size_t sync_threshold,
-                     crc::type crc,
                      whitening::sptr descrambler,
-                     bool var_len = true,
-                     size_t max_len = 1024,
-                     bool drop_invalid = true,
-                     bool rs = false);
+                     size_t max_len = 1024);
 
     ieee802_15_4_variant_decoder(const std::vector<uint8_t>& preamble,
                                  size_t preamble_threshold,
                                  const std::vector<uint8_t>& sync,
                                  size_t sync_threshold,
-                                 crc::type crc,
                                  whitening::sptr descrambler,
-                                 bool var_len = true,
-                                 size_t max_len = 1024,
-                                 bool drop_invalid = true,
-                                 bool rs = false);
+                                 size_t max_len = 1024);
+
+
+    static sptr make(const std::vector<uint8_t>& preamble,
+                     size_t preamble_threshold,
+                     const std::vector<uint8_t>& sync,
+                     size_t sync_threshold,
+                     uint8_t length_field_bytes,
+                     whitening::sptr descrambler);
+
+    ieee802_15_4_variant_decoder(const std::vector<uint8_t>& preamble,
+                                 size_t preamble_threshold,
+                                 const std::vector<uint8_t>& sync,
+                                 size_t sync_threshold,
+                                 uint8_t length_field_bytes,
+                                 whitening::sptr descrambler);
     ~ieee802_15_4_variant_decoder();
 
     decoder_status_t decode(const void* in, int len);
@@ -127,17 +133,16 @@ private:
     shift_reg d_sync_shift_reg;
     const size_t d_sync_len;
     const size_t d_sync_thrsh;
-    crc::type d_crc;
     whitening::sptr d_descrambler;
     const bool d_var_len;
-    const bool d_drop_invalid;
-    const bool d_rs;
     size_t d_len;
     size_t d_length_field_len;
     decoding_state_t d_state;
     size_t d_cnt;
     uint64_t d_frame_start_idx;
     uint8_t* d_pdu;
+    size_t d_max_frame_len;
+
 
     decoder_status_t decode_var_len(const void* in, int len);
 
@@ -150,8 +155,6 @@ private:
     int decode_frame_len(const uint8_t* in);
 
     void decode_payload(decoder_status_t& status, const uint8_t* in, int len);
-
-    bool check_crc();
 };
 
 } // namespace satnogs

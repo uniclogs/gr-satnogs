@@ -35,36 +35,65 @@ ieee802_15_4_encoder::sptr
 ieee802_15_4_encoder::make(uint8_t preamble,
                            size_t preamble_len,
                            const std::vector<uint8_t>& sync_word,
-                           crc::type crc,
                            whitening::sptr scrambler,
-                           bool var_len,
-                           bool rs)
+                           uint8_t length_field_bytes)
 {
     return ieee802_15_4_encoder::sptr(new ieee802_15_4_encoder(
-        preamble, preamble_len, sync_word, crc, scrambler, var_len, rs));
+        preamble, preamble_len, sync_word, scrambler, length_field_bytes));
+}
+
+ieee802_15_4_encoder::sptr
+ieee802_15_4_encoder::make(uint8_t preamble,
+                           size_t preamble_len,
+                           const std::vector<uint8_t>& sync_word,
+                           size_t frame_len,
+                           whitening::sptr scrambler)
+{
+    return ieee802_15_4_encoder::sptr(new ieee802_15_4_encoder(
+        preamble, preamble_len, sync_word, frame_len, scrambler));
 }
 
 ieee802_15_4_encoder::ieee802_15_4_encoder(uint8_t preamble,
                                            size_t preamble_len,
                                            const std::vector<uint8_t>& sync_word,
-                                           crc::type crc,
-                                           whitening::sptr scrambler,
-                                           bool var_len,
-                                           bool rs)
-    : d_max_frame_len(255),
+                                           size_t frame_len,
+                                           whitening::sptr scrambler)
+    : d_max_frame_len(frame_len),
       d_preamle_len(preamble_len),
-      d_crc(crc),
       d_scrambler(scrambler),
-      d_var_len(var_len),
-      d_rs(rs)
+      d_var_len(0),
+      d_length_field_bytes(0)
+{
+
+    if (!sync_word.size()) {
+        throw std::invalid_argument(
+            "ieee802_15_4_encoder: SYNC word should be at least one byte");
+    }
+
+    d_buffer = new uint8_t[preamble_len + sync_word.size() + d_max_frame_len];
+    std::fill_n(d_buffer, preamble_len, preamble);
+    std::copy(sync_word.begin(), sync_word.end(), d_buffer + preamble_len);
+    d_payload = d_buffer + preamble_len + sync_word.size();
+}
+
+ieee802_15_4_encoder::ieee802_15_4_encoder(uint8_t preamble,
+                                           size_t preamble_len,
+                                           const std::vector<uint8_t>& sync_word,
+                                           whitening::sptr scrambler,
+                                           uint8_t length_field_bytes)
+    : d_max_frame_len(((size_t)1 << (length_field_bytes * 8)) - 1),
+      d_preamle_len(preamble_len),
+      d_scrambler(scrambler),
+      d_var_len(1),
+      d_length_field_bytes(length_field_bytes)
 {
     if (!sync_word.size()) {
         throw std::invalid_argument(
             "ieee802_15_4_encoder: SYNC word should be at least one byte");
     }
 
-    d_buffer = new uint8_t[preamble_len + sync_word.size() + crc::size(crc) +
-                           d_max_frame_len + var_len];
+    d_buffer = new uint8_t[preamble_len + sync_word.size() + d_max_frame_len +
+                           d_length_field_bytes];
     std::fill_n(d_buffer, preamble_len, preamble);
     std::copy(sync_word.begin(), sync_word.end(), d_buffer + preamble_len);
     d_payload = d_buffer + preamble_len + sync_word.size();
@@ -91,28 +120,27 @@ pmt::pmt_t ieee802_15_4_encoder::encode(pmt::pmt_t msg)
                                  "than the maximum allowed");
     }
 
-    if (d_rs && pdu_len > 223 - crc::size(d_crc)) {
-        throw std::runtime_error("ieee802_15_4_encoder: PDU received has a size larger "
-                                 "than the maximum allowed");
-    }
-
     uint8_t* payload = d_payload;
     if (d_var_len) {
-        *payload++ = pdu_len;
+
+
+        uint8_t* out = new uint8_t[d_length_field_bytes]();
+        size_t tmp_pdu_len = pdu_len;
+
+        for (size_t i = 0; i < d_length_field_bytes; i++) {
+            out[d_length_field_bytes - 1 - i] = (uint8_t)(tmp_pdu_len & 0xFF);
+            tmp_pdu_len >>= 8;
+        }
+
+        for (size_t i = 0; i < d_length_field_bytes; i++)
+            *payload++ = out[i];
     }
+
     payload = std::copy(pdu, pdu + pdu_len, payload);
 
-    /* CRC includes the length byte */
-    payload += crc::append(d_crc, payload, d_payload, pdu_len + d_var_len);
     if (d_scrambler) {
         d_scrambler->reset();
         d_scrambler->scramble(d_payload, d_payload, (size_t)(payload - d_payload));
-    }
-
-    if (d_rs) {
-        uint8_t parity[32];
-        encode_rs_8(d_payload, parity, 223 - static_cast<size_t>(payload - d_payload));
-        payload = std::copy_n(parity, 32, payload);
     }
 
     /* Make a pmt compatible with the pdu to tagged stream block */

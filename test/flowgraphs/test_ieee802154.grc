@@ -49,12 +49,10 @@ blocks:
   id: variable_ieee802_15_4_encoder
   parameters:
     comment: ''
-    crc_type: CRC32_C
-    custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
+    frame_len: '240'
     preamble: '0x55'
     preamble_len: '4'
     sync_word: '[49, 229]'
-    var_len: 'True'
     whitening: satnogs.whitening.make_ccsds()
   states:
     bus_sink: false
@@ -67,16 +65,11 @@ blocks:
   id: variable_ieee802_15_4_variant_decoder
   parameters:
     comment: ''
-    crc_type: CRC32_C
-    custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
-    drop_invalid: 'True'
     frame_len: '240'
     preamble: '[85, 85, 85, 85, 85]'
     preamble_thrsh: '5'
-    rs: 'False'
     sync_thrsh: '3'
     sync_word: '[49, 229]'
-    var_len: 'True'
     whitening: satnogs.whitening.make_ccsds()
   states:
     bus_sink: false
@@ -219,7 +212,7 @@ blocks:
     affinity: ''
     alias: ''
     comment: ''
-    frame_size: '64'
+    frame_size: '236'
     maxoutbuf: '0'
     minoutbuf: '0'
     nframes: '100'
@@ -231,6 +224,44 @@ blocks:
     coordinate: [568, 388.0]
     rotation: 180
     state: true
+- name: satnogs_crc_async_0
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'True'
+    comment: ''
+    custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+    type: CRC32_C
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1024, 400.0]
+    rotation: 180
+    state: enabled
+- name: satnogs_crc_async_1
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'False'
+    comment: ''
+    custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+    type: CRC32_C
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [368, 392.0]
+    rotation: 180
+    state: enabled
 - name: satnogs_frame_decoder_0_0
   id: satnogs_frame_decoder
   parameters:
@@ -274,10 +305,12 @@ connections:
 - [digital_burst_shaper_xx_0, '0', digital_binary_slicer_fb_0, '0']
 - [digital_chunks_to_symbols_xx_0, '0', digital_burst_shaper_xx_0, '0']
 - [pdu_pdu_to_tagged_stream_0, '0', blocks_packed_to_unpacked_xx_0, '0']
-- [satnogs_ber_calculator_0, pdu, satnogs_frame_encoder_0, pdu]
-- [satnogs_frame_decoder_0_0, out, satnogs_ber_calculator_0, received]
+- [satnogs_ber_calculator_0, pdu, satnogs_crc_async_1, in]
+- [satnogs_crc_async_0, out, satnogs_ber_calculator_0, received]
+- [satnogs_crc_async_1, out, satnogs_frame_encoder_0, pdu]
+- [satnogs_frame_decoder_0_0, out, satnogs_crc_async_0, in]
 - [satnogs_frame_encoder_0, pdu, pdu_pdu_to_tagged_stream_0, pdus]
 
 metadata:
   file_format: 1
-  grc_version: 3.10.8.0
+  grc_version: 3.10.9.2

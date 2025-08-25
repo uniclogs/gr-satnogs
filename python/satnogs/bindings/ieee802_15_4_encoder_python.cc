@@ -25,6 +25,8 @@ namespace py = pybind11;
 
 #include <gnuradio/satnogs/encoder.h>
 #include <gnuradio/satnogs/ieee802_15_4_encoder.h>
+#include <gnuradio/satnogs/whitening.h>
+
 // pydoc.h is automatically generated in the build directory
 #include <ieee802_15_4_encoder_pydoc.h>
 
@@ -33,22 +35,35 @@ void bind_ieee802_15_4_encoder(py::module& m)
 
     using ieee802_15_4_encoder = ::gr::satnogs::ieee802_15_4_encoder;
     using encoder = ::gr::satnogs::encoder;
+    using whitening = ::gr::satnogs::whitening;
 
     py::class_<ieee802_15_4_encoder,
                gr::satnogs::encoder,
-               std::shared_ptr<ieee802_15_4_encoder>>(
-        m, "ieee802_15_4_encoder", D(ieee802_15_4_encoder))
+               std::shared_ptr<ieee802_15_4_encoder>>(m, "ieee802_15_4_encoder")
 
-        .def(py::init(&ieee802_15_4_encoder::make),
-             py::arg("preamble"),
-             py::arg("preamble_len"),
-             py::arg("sync_word"),
-             py::arg("crc"),
-             py::arg("scrambler"),
-             py::arg("var_len") = true,
-             py::arg("rs") = false,
-             D(ieee802_15_4_encoder, make))
-
+        .def_static(
+            "make",
+            py::overload_cast<uint8_t,
+                              size_t,
+                              const std::vector<uint8_t>&,
+                              size_t,
+                              gr::satnogs::whitening::sptr>(&ieee802_15_4_encoder::make),
+            py::arg("preamble"),
+            py::arg("preamble_len"),
+            py::arg("sync_word"),
+            py::arg("frame_len"),
+            py::arg("scrambler"))
+        .def_static("make",
+                    py::overload_cast<uint8_t,
+                                      size_t,
+                                      const std::vector<uint8_t>&,
+                                      gr::satnogs::whitening::sptr,
+                                      uint8_t>(&ieee802_15_4_encoder::make),
+                    py::arg("preamble"),
+                    py::arg("preamble_len"),
+                    py::arg("sync_word"),
+                    py::arg("scrambler"),
+                    py::arg("length_field_bytes"))
 
         .def("encode",
              &ieee802_15_4_encoder::encode,

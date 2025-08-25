@@ -1,0 +1,46 @@
+id: variable_ieee802_15_4_variable_decoder
+label: IEEE 802.15.4 Variable Size Decoder Definition
+flags: [show_id]
+
+parameters:
+  - id: preamble
+    label: Preamble
+    dtype: raw
+    default: [0x55, 0x55, 0x55, 0x55, 0x55]
+
+  - id: preamble_thrsh
+    label: Preamble Threshold
+    dtype: int
+    default: 5
+
+  - id: sync_word
+    label: Synchronization Word
+    dtype: raw
+    default: [0x31, 0xe5]
+
+  - id: sync_thrsh
+    label: Synchronization Word Threshold
+    dtype: int
+    default: 3
+
+  - id: length_field_bytes
+    label: Length field bytes
+    dtype: int
+    default: "1"
+    options: ["1", "2", "4"]
+    option_labels: ["1", "2", "4"]
+
+  - id: whitening
+    label: Whitening
+    dtype: raw
+    default: "satnogs.whitening_sptr(None)"
+
+# Happy hacky times again...
+value: ${ str(id) }
+
+templates:
+  imports: import gnuradio.satnogs as satnogs
+  var_make: |-
+    self.${id} = ${id} = satnogs.ieee802_15_4_variant_decoder.make(${preamble}, ${preamble_thrsh}, ${sync_word}, ${sync_thrsh}, ${length_field_bytes}, ${whitening})
+
+file_format: 1

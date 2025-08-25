@@ -25,9 +25,10 @@
 #define INCLUDED_SATNOGS_IEEE802_15_4_ENCODER_H
 
 #include <gnuradio/satnogs/api.h>
-#include <gnuradio/satnogs/crc.h>
 #include <gnuradio/satnogs/encoder.h>
 #include <gnuradio/satnogs/whitening.h>
+#include <cstddef>
+#include <cstdint>
 
 namespace gr {
 namespace satnogs {
@@ -42,18 +43,27 @@ public:
     static sptr make(uint8_t preamble,
                      size_t preamble_len,
                      const std::vector<uint8_t>& sync_word,
-                     crc::type crc,
                      whitening::sptr scrambler,
-                     bool var_len = true,
-                     bool rs = false);
+                     uint8_t length_field_bytes);
 
     ieee802_15_4_encoder(uint8_t preamble,
                          size_t preamble_len,
                          const std::vector<uint8_t>& sync_word,
-                         crc::type crc,
                          whitening::sptr scrambler,
-                         bool var_len,
-                         bool rs);
+                         uint8_t length_field_bytes);
+
+
+    static sptr make(uint8_t preamble,
+                     size_t preamble_len,
+                     const std::vector<uint8_t>& sync_word,
+                     size_t frame_len,
+                     whitening::sptr scrambler);
+
+    ieee802_15_4_encoder(uint8_t preamble,
+                         size_t preamble_len,
+                         const std::vector<uint8_t>& sync_word,
+                         size_t frame_len,
+                         whitening::sptr scrambler);
     ~ieee802_15_4_encoder();
 
     pmt::pmt_t encode(pmt::pmt_t msg);
@@ -61,12 +71,12 @@ public:
 private:
     const size_t d_max_frame_len;
     const size_t d_preamle_len;
-    const crc::type d_crc;
     whitening::sptr d_scrambler;
-    const bool d_var_len;
-    const bool d_rs;
+    const bool d_var_len = 0;
     uint8_t* d_buffer;
     uint8_t* d_payload;
+    uint8_t* d_buffer_frame_len;
+    uint8_t d_length_field_bytes;
 };
 
 } // namespace satnogs
