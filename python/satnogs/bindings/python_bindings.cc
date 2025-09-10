@@ -51,6 +51,7 @@ void bind_noaa_apt_sink(py::module& m);
 void bind_ogg_encoder(py::module& m);
 void bind_ogg_source(py::module& m);
 void bind_rigctl_doppler_correction(py::module& m);
+void bind_scrambler(py::module& m);
 void bind_sigmf_metadata(py::module& m);
 void bind_sstv_pd120_sink(py::module& m);
 void bind_waterfall_sink(py::module& m);
@@ -112,6 +113,7 @@ PYBIND11_MODULE(satnogs_python, m)
     bind_ogg_encoder(m);
     bind_ogg_source(m);
     bind_rigctl_doppler_correction(m);
+    bind_scrambler(m);
     bind_sigmf_metadata(m);
     bind_sstv_pd120_sink(m);
     bind_waterfall_sink(m);

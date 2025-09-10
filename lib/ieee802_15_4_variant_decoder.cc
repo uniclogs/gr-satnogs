@@ -62,7 +62,7 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
       d_sync_shift_reg(sync.size() * 8),
       d_sync_len(sync.size() * 8),
       d_sync_thrsh(sync_threshold),
-      d_descrambler(descrambler),
+      d_descrambler(0),//descrambler
       d_var_len(0),
       d_len(max_len),
       d_length_field_len(0),
@@ -151,7 +151,7 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
       d_sync_shift_reg(sync.size() * 8),
       d_sync_len(sync.size() * 8),
       d_sync_thrsh(sync_threshold),
-      d_descrambler(descrambler),
+      d_descrambler(0),//descrambler
       d_var_len(1),
       d_len(d_max_frame_len),
       d_length_field_len(length_field_bytes),

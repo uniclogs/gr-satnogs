@@ -60,7 +60,7 @@ ieee802_15_4_encoder::ieee802_15_4_encoder(uint8_t preamble,
                                            whitening::sptr scrambler)
     : d_max_frame_len(frame_len),
       d_preamle_len(preamble_len),
-      d_scrambler(scrambler),
+      d_scrambler(0), //scrambler
       d_var_len(0),
       d_length_field_bytes(0)
 {
@@ -83,7 +83,7 @@ ieee802_15_4_encoder::ieee802_15_4_encoder(uint8_t preamble,
                                            uint8_t length_field_bytes)
     : d_max_frame_len(((size_t)1 << (length_field_bytes * 8)) - 1),
       d_preamle_len(preamble_len),
-      d_scrambler(scrambler),
+      d_scrambler(0), //scrambler
       d_var_len(1),
       d_length_field_bytes(length_field_bytes)
 {

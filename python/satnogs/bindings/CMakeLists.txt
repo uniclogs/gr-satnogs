@@ -53,6 +53,7 @@ list(
   ogg_encoder_python.cc
   ogg_source_python.cc
   rigctl_doppler_correction_python.cc
+  scrambler_python.cc
   sigmf_metadata_python.cc
   sstv_pd120_sink_python.cc
   waterfall_sink_python.cc
