@@ -43,18 +43,12 @@ public:
     static sptr make(const std::vector<uint8_t>& preamble,
                      size_t preamble_threshold,
                      const std::vector<uint8_t>& sync,
-                     size_t sync_threshold,
-                     crc::type crc,
-                     whitening::sptr descrambler,
-                     bool enable_rs);
+                     size_t sync_threshold);
 
     ax100_mode5(const std::vector<uint8_t>& preamble,
                 size_t preamble_threshold,
                 const std::vector<uint8_t>& sync,
-                size_t sync_threshold,
-                crc::type crc,
-                whitening::sptr descrambler,
-                bool enable_rs);
+                size_t sync_threshold);
     ~ax100_mode5();
 
     decoder_status_t decode(const void* in, int len);
@@ -82,9 +76,6 @@ private:
     shift_reg d_sync_shift_reg;
     const size_t d_sync_len;
     const size_t d_sync_thrsh;
-    crc::type d_crc;
-    whitening::sptr d_descrambler;
-    const bool d_rs;
     decoding_state_t d_state;
     size_t d_cnt;
     size_t d_len;
@@ -99,8 +90,6 @@ private:
     int decode_frame_len(const uint8_t* in, int len);
 
     void decode_payload(decoder_status_t& status, const uint8_t* in, int len);
-
-    bool check_crc();
 };
 
 } // namespace satnogs

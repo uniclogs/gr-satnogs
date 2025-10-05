@@ -38,32 +38,22 @@ namespace satnogs {
  *
  * @param preamble the preamble to be used. Can be empty
  * @param sync the synchronization word
- * @param crc the CRC to be used
- * @param scrambler the scrambler to be used for the payload section, the CRC and the
- * RS parity
- * @param enable_rs set to true to append RS parity bytes
  * @return sptr shared pointer to the encoder object
  */
 ax100_mode5::sptr ax100_mode5::make(const std::vector<uint8_t>& preamble,
                                     size_t preamble_threshold,
                                     const std::vector<uint8_t>& sync,
-                                    size_t sync_threshold,
-                                    crc::type crc,
-                                    whitening::sptr descrambler,
-                                    bool enable_rs)
+                                    size_t sync_threshold)
 {
-    return ax100_mode5::sptr(new ax100_mode5(
-        preamble, preamble_threshold, sync, sync_threshold, crc, descrambler, enable_rs));
+    return ax100_mode5::sptr(
+        new ax100_mode5(preamble, preamble_threshold, sync, sync_threshold));
 }
 
 ax100_mode5::ax100_mode5(const std::vector<uint8_t>& preamble,
                          size_t preamble_threshold,
                          const std::vector<uint8_t>& sync,
-                         size_t sync_threshold,
-                         crc::type crc,
-                         whitening::sptr descrambler,
-                         bool enable_rs)
-    : decoder("ax100_mode5", "1.0", sizeof(uint8_t), enable_rs ? 255 : 1024),
+                         size_t sync_threshold)
+    : decoder("ax100_mode5", "1.0", sizeof(uint8_t), 1024),
       d_preamble(preamble.size() * 8),
       d_preamble_shift_reg(preamble.size() * 8),
       d_preamble_len(preamble.size() * 8),
@@ -72,9 +62,6 @@ ax100_mode5::ax100_mode5(const std::vector<uint8_t>& preamble,
       d_sync_shift_reg(sync.size() * 8),
       d_sync_len(sync.size() * 8),
       d_sync_thrsh(sync_threshold),
-      d_crc(crc),
-      d_descrambler(descrambler),
-      d_rs(enable_rs),
       d_state(SEARCHING),
       d_cnt(0),
       d_len(0),
@@ -146,9 +133,7 @@ decoder_status_t ax100_mode5::decode(const void* in, int len)
 
 void ax100_mode5::reset()
 {
-    if (d_descrambler) {
-        d_descrambler->reset();
-    }
+
     d_cnt = 0;
     d_state = SEARCHING;
     d_preamble_shift_reg.reset();
@@ -258,32 +243,14 @@ void ax100_mode5::decode_payload(decoder_status_t& status, const uint8_t* in, in
         d_pdu[d_cnt++] = b;
 
         if (d_cnt == d_len) {
-            if (d_descrambler) {
-                d_descrambler->descramble(d_pdu, d_pdu, d_len);
-            }
-
-            /* If RS is used try to decode the received frame */
-            if (d_rs) {
-                int ret = decode_rs_8(d_pdu, NULL, 0, 255 - d_len);
-
-                /* Drop the parity */
-                d_len -= 32;
-                if (ret > -1) {
-                    metadata::add_corrected_bits(status.data, ret);
-                } else {
-                    reset();
-                    status.consumed = (i + 1) * 8;
-                    return;
-                }
-            }
 
             metadata::add_decoder(status.data, this);
             metadata::add_time_iso8601(status.data);
             metadata::add_sample_start(status.data, d_frame_start);
             metadata::add_sample_cnt(status.data,
                                      nitems_read() + (i + 1) * 8 - d_frame_start);
-            metadata::add_pdu(status.data, d_pdu, d_len - crc::size(d_crc));
-            metadata::add_crc_valid(status.data, check_crc());
+            metadata::add_pdu(status.data, d_pdu, d_len);
+            // metadata::add_crc_valid(status.data, check_crc());
             reset();
             status.decode_success = true;
             status.consumed = (i + 1) * 8;
@@ -293,7 +260,6 @@ void ax100_mode5::decode_payload(decoder_status_t& status, const uint8_t* in, in
     status.consumed = s * 8;
 }
 
-bool ax100_mode5::check_crc() { return crc::check(d_crc, d_pdu, d_len); }
 
 } /* namespace satnogs */
 } /* namespace gr */

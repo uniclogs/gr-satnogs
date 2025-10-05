@@ -43,12 +43,9 @@ namespace satnogs {
  * @return encoder::encoder_sptr shared pointer to the encoder object
  */
 encoder::encoder_sptr ax100_encoder::mode5(const std::vector<uint8_t>& preamble,
-                                           const std::vector<uint8_t>& sync,
-                                           crc::type crc,
-                                           whitening::sptr scrambler,
-                                           bool enable_rs)
+                                           const std::vector<uint8_t>& sync)
 {
-    return ax100_mode5_encoder::make(preamble, sync, crc, scrambler, enable_rs);
+    return ax100_mode5_encoder::make(preamble, sync);
 }
 
 /**

@@ -45,10 +45,7 @@ public:
     static decoder::decoder_sptr mode5(const std::vector<uint8_t>& preamble,
                                        size_t preamble_threshold,
                                        const std::vector<uint8_t>& sync,
-                                       size_t sync_threshold,
-                                       crc::type crc,
-                                       whitening::sptr descrambler,
-                                       bool enable_rs);
+                                       size_t sync_threshold);
 
     static decoder::decoder_sptr
     mode6(crc::type crc = crc::type::CRC32_C,

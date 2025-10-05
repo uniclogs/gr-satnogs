@@ -49,9 +49,6 @@ void bind_ax100_decoder(py::module& m)
                     py::arg("preamble_threshold"),
                     py::arg("sync"),
                     py::arg("sync_threshold"),
-                    py::arg("crc"),
-                    py::arg("descrambler"),
-                    py::arg("enable_rs"),
                     D(ax100_decoder, mode5_make))
         .def_static("mode6",
                     &ax100_decoder::mode6,
@@ -67,9 +64,6 @@ void bind_ax100_decoder(py::module& m)
              py::arg("preamble_threshold"),
              py::arg("sync"),
              py::arg("sync_threshold"),
-             py::arg("crc"),
-             py::arg("descrambler"),
-             py::arg("enable_rs"),
              D(ax100_mode5, make))
         .def("decode",
              &ax100_mode5::decode,
