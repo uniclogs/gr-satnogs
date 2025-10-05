@@ -39,11 +39,10 @@ ieee802_15_4_variant_decoder::make(const std::vector<uint8_t>& preamble,
                                    size_t preamble_threshold,
                                    const std::vector<uint8_t>& sync,
                                    size_t sync_threshold,
-                                   whitening::sptr descrambler,
                                    size_t max_len)
 {
     return ieee802_15_4_variant_decoder::sptr(new ieee802_15_4_variant_decoder(
-        preamble, preamble_threshold, sync, sync_threshold, descrambler, max_len));
+        preamble, preamble_threshold, sync, sync_threshold, max_len));
 }
 
 ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
@@ -51,7 +50,6 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
     size_t preamble_threshold,
     const std::vector<uint8_t>& sync,
     size_t sync_threshold,
-    whitening::sptr descrambler,
     size_t max_len)
     : decoder("IEEE-802.15.4", "1.1", sizeof(uint8_t), max_len),
       d_preamble(preamble.size() * 8),
@@ -62,7 +60,6 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
       d_sync_shift_reg(sync.size() * 8),
       d_sync_len(sync.size() * 8),
       d_sync_thrsh(sync_threshold),
-      d_descrambler(0),//descrambler
       d_var_len(0),
       d_len(max_len),
       d_length_field_len(0),
@@ -118,27 +115,20 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
 ieee802_15_4_variant_decoder::sptr
 ieee802_15_4_variant_decoder::make(const std::vector<uint8_t>& preamble,
                                    size_t preamble_threshold,
-                                   const std::vector<uint8_t>& sync,
-                                   size_t sync_threshold,
                                    uint8_t length_field_bytes,
-                                   whitening::sptr descrambler)
+                                   const std::vector<uint8_t>& sync,
+                                   size_t sync_threshold)
 {
-    return ieee802_15_4_variant_decoder::sptr(
-        new ieee802_15_4_variant_decoder(preamble,
-                                         preamble_threshold,
-                                         sync,
-                                         sync_threshold,
-                                         length_field_bytes,
-                                         descrambler));
+    return ieee802_15_4_variant_decoder::sptr(new ieee802_15_4_variant_decoder(
+        preamble, preamble_threshold, length_field_bytes, sync, sync_threshold));
 }
 
 ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
     const std::vector<uint8_t>& preamble,
     size_t preamble_threshold,
-    const std::vector<uint8_t>& sync,
-    size_t sync_threshold,
     uint8_t length_field_bytes,
-    whitening::sptr descrambler)
+    const std::vector<uint8_t>& sync,
+    size_t sync_threshold)
     : decoder("IEEE-802.15.4",
               "1.1",
               sizeof(uint8_t),
@@ -151,7 +141,6 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
       d_sync_shift_reg(sync.size() * 8),
       d_sync_len(sync.size() * 8),
       d_sync_thrsh(sync_threshold),
-      d_descrambler(0),//descrambler
       d_var_len(1),
       d_len(d_max_frame_len),
       d_length_field_len(length_field_bytes),
@@ -216,9 +205,7 @@ decoder_status_t ieee802_15_4_variant_decoder::decode(const void* in, int len)
 
 void ieee802_15_4_variant_decoder::reset()
 {
-    if (d_descrambler) {
-        d_descrambler->reset();
-    }
+
     d_cnt = 0;
     /* There are case that no preamble is used */
     if (d_preamble_len) {
@@ -337,9 +324,6 @@ int ieee802_15_4_variant_decoder::decode_frame_len(const uint8_t* in)
         b |= in[i * 8 + 7];
         bytes[i] = b;
     }
-    if (d_descrambler) {
-        d_descrambler->descramble(bytes, bytes, d_length_field_len);
-    }
 
     for (size_t i = 0; i < d_length_field_len; i++) {
         b = b << 8 | bytes[i];
@@ -370,11 +354,6 @@ void ieee802_15_4_variant_decoder::decode_payload(decoder_status_t& status,
         status.consumed = (i + 1) * 8;
 
         if (d_cnt == flen + d_length_field_len) {
-
-            if (d_descrambler) {
-                d_descrambler->descramble(
-                    d_pdu + d_length_field_len, d_pdu + d_length_field_len, flen);
-            }
 
             metadata::add_decoder(status.data, this);
             metadata::add_time_iso8601(status.data);

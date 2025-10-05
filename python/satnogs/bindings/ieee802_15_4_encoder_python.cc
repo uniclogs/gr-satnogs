@@ -43,27 +43,20 @@ void bind_ieee802_15_4_encoder(py::module& m)
 
         .def_static(
             "make",
-            py::overload_cast<uint8_t,
-                              size_t,
-                              const std::vector<uint8_t>&,
-                              size_t,
-                              gr::satnogs::whitening::sptr>(&ieee802_15_4_encoder::make),
+            py::overload_cast<uint8_t, size_t, const std::vector<uint8_t>&, size_t>(
+                &ieee802_15_4_encoder::make),
             py::arg("preamble"),
             py::arg("preamble_len"),
             py::arg("sync_word"),
-            py::arg("frame_len"),
-            py::arg("scrambler"))
-        .def_static("make",
-                    py::overload_cast<uint8_t,
-                                      size_t,
-                                      const std::vector<uint8_t>&,
-                                      gr::satnogs::whitening::sptr,
-                                      uint8_t>(&ieee802_15_4_encoder::make),
-                    py::arg("preamble"),
-                    py::arg("preamble_len"),
-                    py::arg("sync_word"),
-                    py::arg("scrambler"),
-                    py::arg("length_field_bytes"))
+            py::arg("frame_len"))
+        .def_static(
+            "make",
+            py::overload_cast<uint8_t, size_t, size_t, const std::vector<uint8_t>&>(
+                &ieee802_15_4_encoder::make),
+            py::arg("preamble"),
+            py::arg("preamble_len"),
+            py::arg("length_field_bytes"),
+            py::arg("sync_word"))
 
         .def("encode",
              &ieee802_15_4_encoder::encode,

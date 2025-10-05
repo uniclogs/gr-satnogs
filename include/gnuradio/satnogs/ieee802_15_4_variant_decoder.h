@@ -64,8 +64,6 @@ public:
      *
      * @param crc the CRC scheme to use
      *
-     * @param descrambler if set, data will be first descrambled by this descrambling
-     * method
      *
      * @param var_len if set to true, variable length decoding is used. Otherwise,
      * the \p max_len parameter indicates the fixed frame size
@@ -82,30 +80,26 @@ public:
                      size_t preamble_threshold,
                      const std::vector<uint8_t>& sync,
                      size_t sync_threshold,
-                     whitening::sptr descrambler,
                      size_t max_len = 1024);
 
     ieee802_15_4_variant_decoder(const std::vector<uint8_t>& preamble,
                                  size_t preamble_threshold,
                                  const std::vector<uint8_t>& sync,
                                  size_t sync_threshold,
-                                 whitening::sptr descrambler,
                                  size_t max_len = 1024);
 
 
     static sptr make(const std::vector<uint8_t>& preamble,
                      size_t preamble_threshold,
-                     const std::vector<uint8_t>& sync,
-                     size_t sync_threshold,
                      uint8_t length_field_bytes,
-                     whitening::sptr descrambler);
+                     const std::vector<uint8_t>& sync,
+                     size_t sync_threshold);
 
     ieee802_15_4_variant_decoder(const std::vector<uint8_t>& preamble,
                                  size_t preamble_threshold,
-                                 const std::vector<uint8_t>& sync,
-                                 size_t sync_threshold,
                                  uint8_t length_field_bytes,
-                                 whitening::sptr descrambler);
+                                 const std::vector<uint8_t>& sync,
+                                 size_t sync_threshold);
     ~ieee802_15_4_variant_decoder();
 
     decoder_status_t decode(const void* in, int len);
@@ -133,7 +127,6 @@ private:
     shift_reg d_sync_shift_reg;
     const size_t d_sync_len;
     const size_t d_sync_thrsh;
-    whitening::sptr d_descrambler;
     const bool d_var_len;
     size_t d_len;
     size_t d_length_field_len;

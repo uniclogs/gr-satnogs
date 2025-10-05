@@ -28,17 +28,12 @@ parameters:
     dtype: int
     default: 240
 
-  - id: whitening
-    label: Whitening
-    dtype: raw
-    default: "satnogs.whitening_sptr(None)"
-
 # Happy hacky times again...
 value: ${ str(id) }
 
 templates:
   imports: import gnuradio.satnogs as satnogs
   var_make: |-
-    self.${id} = ${id} = satnogs.ieee802_15_4_variant_decoder.make(${preamble}, ${preamble_thrsh}, ${sync_word}, ${sync_thrsh}, ${whitening}, ${frame_len})
+    self.${id} = ${id} = satnogs.ieee802_15_4_variant_decoder.make(${preamble}, ${preamble_thrsh}, ${sync_word}, ${sync_thrsh}, ${frame_len})
 
 file_format: 1

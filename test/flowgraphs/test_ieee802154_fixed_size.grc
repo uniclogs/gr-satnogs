@@ -1,0 +1,484 @@
+options:
+  parameters:
+    author: surligas
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: no_gui
+    hier_block_src_path: '.:'
+    id: test_ieee802154
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: run
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Test IEEE 802.15.4
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: crc_size
+  id: variable
+  parameters:
+    comment: ''
+    value: '4'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [848, 16.0]
+    rotation: 0
+    state: enabled
+- name: frame_size
+  id: variable
+  parameters:
+    comment: ''
+    value: 223-4
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 16.0]
+    rotation: 0
+    state: enabled
+- name: variable_ccsds_rs_decoder_0
+  id: variable_ccsds_rs_decoder
+  parameters:
+    comment: ''
+    ecc: ecc16
+    interleaving_depth: depth1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [944, 104.0]
+    rotation: 0
+    state: enabled
+- name: variable_ccsds_rs_encoder_0
+  id: variable_ccsds_rs_encoder
+  parameters:
+    comment: ''
+    ecc: ecc16
+    interleaving_depth: depth1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [944, 16.0]
+    rotation: 0
+    state: enabled
+- name: variable_ieee802_15_4_encoder_0
+  id: variable_ieee802_15_4_encoder
+  parameters:
+    comment: ''
+    frame_len: frame_size+crc_size+32
+    preamble: '0b01010101'
+    preamble_len: '12'
+    sync_word: '[0x1A, 0xCF, 0xFC, 0x1D]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 8.0]
+    rotation: 0
+    state: enabled
+- name: variable_ieee802_15_4_variant_decoder_0
+  id: variable_ieee802_15_4_variant_decoder
+  parameters:
+    comment: ''
+    frame_len: frame_size+crc_size+32
+    preamble: '[0b01010101]*12'
+    preamble_thrsh: '0'
+    sync_thrsh: '4'
+    sync_word: '[0x1A, 0xCF, 0xFC, 0x1D]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [392, 4.0]
+    rotation: 0
+    state: enabled
+- name: variable_scrambler_0
+  id: variable_scrambler
+  parameters:
+    comment: ''
+    mask: '0xa9'
+    msb: 'True'
+    order: '7'
+    seed: '0xff'
+    self_sync: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [592, 8.0]
+    rotation: 0
+    state: enabled
+- name: blocks_char_to_float_0_0
+  id: blocks_char_to_float
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1232, 464.0]
+    rotation: 180
+    state: enabled
+- name: blocks_message_strobe_0_0
+  id: blocks_message_strobe
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    msg: pmt.cons(pmt.PMT_NIL,pmt.intern("TEST"))
+    period: '100'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [40, 264.0]
+    rotation: 0
+    state: enabled
+- name: blocks_packed_to_unpacked_xx_0_0
+  id: blocks_packed_to_unpacked_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    bits_per_chunk: '1'
+    comment: ''
+    endianness: gr.GR_MSB_FIRST
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_ports: '1'
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2024, 280.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_1_0
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'False'
+    comment: ''
+    endianness: gr.GR_MSB_FIRST
+    k: '8'
+    l: '1'
+    len_tag_key: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1520, 456.0]
+    rotation: 180
+    state: enabled
+- name: digital_map_bb_0_0
+  id: digital_map_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    map: '[-1,1]'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1384, 464.0]
+    rotation: 180
+    state: enabled
+- name: fec_async_decoder_0_0
+  id: fec_async_decoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: reed solomon
+    decoder: variable_ccsds_rs_decoder_0
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: frame_size+crc_size+32
+    packed: 'True'
+    rev_pack: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 456.0]
+    rotation: 180
+    state: enabled
+- name: fec_async_encoder_0
+  id: fec_async_encoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: reed solomon
+    encoder: variable_ccsds_rs_encoder_0
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: frame_size+crc_size
+    packed: 'True'
+    rev_pack: 'False'
+    rev_unpack: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1240, 280.0]
+    rotation: 0
+    state: enabled
+- name: fec_async_encoder_0_0_0
+  id: fec_async_encoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Descrambler
+    encoder: variable_scrambler_0
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: frame_size+crc_size
+    packed: 'True'
+    rev_pack: 'False'
+    rev_unpack: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [544, 456.0]
+    rotation: 180
+    state: enabled
+- name: fec_async_encoder_0_1
+  id: fec_async_encoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Scrambler
+    encoder: variable_scrambler_0
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: frame_size+crc_size
+    packed: 'True'
+    rev_pack: 'False'
+    rev_unpack: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [976, 280.0]
+    rotation: 0
+    state: enabled
+- name: pdu_pdu_to_tagged_stream_0_0
+  id: pdu_pdu_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1776, 288.0]
+    rotation: 0
+    state: enabled
+- name: pdu_pdu_to_tagged_stream_0_0_0
+  id: pdu_pdu_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1712, 464.0]
+    rotation: 180
+    state: enabled
+- name: pdu_random_pdu_0_0
+  id: pdu_random_pdu
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length_modulo: frame_size
+    mask: '0xFF'
+    maxoutbuf: '0'
+    maxsize: frame_size
+    minoutbuf: '0'
+    minsize: frame_size
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [296, 248.0]
+    rotation: 0
+    state: enabled
+- name: pdu_tagged_stream_to_pdu_0_0
+  id: pdu_tagged_stream_to_pdu
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [992, 464.0]
+    rotation: 180
+    state: enabled
+- name: satnogs_ber_calculator_0_0
+  id: satnogs_ber_calculator
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    frame_size: frame_size
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nframes: '100'
+    skip: '10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [560, 272.0]
+    rotation: 0
+    state: enabled
+- name: satnogs_crc_async_1_0
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'False'
+    comment: ''
+    custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+    type: CRC32_C
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [784, 272.0]
+    rotation: 0
+    state: enabled
+- name: satnogs_crc_async_1_0_0
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'True'
+    comment: ''
+    custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+    type: CRC32_C
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [376, 448.0]
+    rotation: 180
+    state: enabled
+- name: satnogs_frame_decoder_0
+  id: satnogs_frame_decoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decoder_object: variable_ieee802_15_4_variant_decoder_0
+    itype: byte
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1968, 440.0]
+    rotation: 180
+    state: enabled
+- name: satnogs_frame_encoder_0_0
+  id: satnogs_frame_encoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    encoder_object: variable_ieee802_15_4_encoder_0
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1520, 288.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [blocks_char_to_float_0_0, '0', pdu_tagged_stream_to_pdu_0_0, '0']
+- [blocks_message_strobe_0_0, strobe, pdu_random_pdu_0_0, generate]
+- [blocks_packed_to_unpacked_xx_0_0, '0', satnogs_frame_decoder_0, '0']
+- [blocks_repack_bits_bb_1_0, '0', digital_map_bb_0_0, '0']
+- [digital_map_bb_0_0, '0', blocks_char_to_float_0_0, '0']
+- [fec_async_decoder_0_0, out, fec_async_encoder_0_0_0, in]
+- [fec_async_encoder_0, out, satnogs_frame_encoder_0_0, pdu]
+- [fec_async_encoder_0_0_0, out, satnogs_crc_async_1_0_0, in]
+- [fec_async_encoder_0_1, out, fec_async_encoder_0, in]
+- [pdu_pdu_to_tagged_stream_0_0, '0', blocks_packed_to_unpacked_xx_0_0, '0']
+- [pdu_pdu_to_tagged_stream_0_0_0, '0', blocks_repack_bits_bb_1_0, '0']
+- [pdu_random_pdu_0_0, pdus, satnogs_ber_calculator_0_0, trigger]
+- [pdu_tagged_stream_to_pdu_0_0, pdus, fec_async_decoder_0_0, in]
+- [satnogs_ber_calculator_0_0, pdu, satnogs_crc_async_1_0, in]
+- [satnogs_crc_async_1_0, out, fec_async_encoder_0_1, in]
+- [satnogs_crc_async_1_0_0, out, satnogs_ber_calculator_0_0, received]
+- [satnogs_frame_decoder_0, out, pdu_pdu_to_tagged_stream_0_0_0, pdus]
+- [satnogs_frame_encoder_0_0, pdu, pdu_pdu_to_tagged_stream_0_0, pdus]
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2

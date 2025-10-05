@@ -34,33 +34,29 @@ namespace satnogs {
 ieee802_15_4_encoder::sptr
 ieee802_15_4_encoder::make(uint8_t preamble,
                            size_t preamble_len,
-                           const std::vector<uint8_t>& sync_word,
-                           whitening::sptr scrambler,
-                           uint8_t length_field_bytes)
+                           size_t length_field_bytes,
+                           const std::vector<uint8_t>& sync_word)
 {
-    return ieee802_15_4_encoder::sptr(new ieee802_15_4_encoder(
-        preamble, preamble_len, sync_word, scrambler, length_field_bytes));
+    return ieee802_15_4_encoder::sptr(
+        new ieee802_15_4_encoder(preamble, preamble_len, length_field_bytes, sync_word));
 }
 
 ieee802_15_4_encoder::sptr
 ieee802_15_4_encoder::make(uint8_t preamble,
                            size_t preamble_len,
                            const std::vector<uint8_t>& sync_word,
-                           size_t frame_len,
-                           whitening::sptr scrambler)
+                           size_t frame_len)
 {
-    return ieee802_15_4_encoder::sptr(new ieee802_15_4_encoder(
-        preamble, preamble_len, sync_word, frame_len, scrambler));
+    return ieee802_15_4_encoder::sptr(
+        new ieee802_15_4_encoder(preamble, preamble_len, sync_word, frame_len));
 }
 
 ieee802_15_4_encoder::ieee802_15_4_encoder(uint8_t preamble,
                                            size_t preamble_len,
                                            const std::vector<uint8_t>& sync_word,
-                                           size_t frame_len,
-                                           whitening::sptr scrambler)
+                                           size_t frame_len)
     : d_max_frame_len(frame_len),
       d_preamle_len(preamble_len),
-      d_scrambler(0), //scrambler
       d_var_len(0),
       d_length_field_bytes(0)
 {
@@ -78,12 +74,10 @@ ieee802_15_4_encoder::ieee802_15_4_encoder(uint8_t preamble,
 
 ieee802_15_4_encoder::ieee802_15_4_encoder(uint8_t preamble,
                                            size_t preamble_len,
-                                           const std::vector<uint8_t>& sync_word,
-                                           whitening::sptr scrambler,
-                                           uint8_t length_field_bytes)
+                                           size_t length_field_bytes,
+                                           const std::vector<uint8_t>& sync_word)
     : d_max_frame_len(((size_t)1 << (length_field_bytes * 8)) - 1),
       d_preamle_len(preamble_len),
-      d_scrambler(0), //scrambler
       d_var_len(1),
       d_length_field_bytes(length_field_bytes)
 {
@@ -91,7 +85,6 @@ ieee802_15_4_encoder::ieee802_15_4_encoder(uint8_t preamble,
         throw std::invalid_argument(
             "ieee802_15_4_encoder: SYNC word should be at least one byte");
     }
-
     d_buffer = new uint8_t[preamble_len + sync_word.size() + d_max_frame_len +
                            d_length_field_bytes];
     std::fill_n(d_buffer, preamble_len, preamble);
@@ -137,11 +130,6 @@ pmt::pmt_t ieee802_15_4_encoder::encode(pmt::pmt_t msg)
     }
 
     payload = std::copy(pdu, pdu + pdu_len, payload);
-
-    if (d_scrambler) {
-        d_scrambler->reset();
-        d_scrambler->scramble(d_payload, d_payload, (size_t)(payload - d_payload));
-    }
 
     /* Make a pmt compatible with the pdu to tagged stream block */
     pmt::pmt_t vecpmt(pmt::make_blob(d_buffer, (size_t)(payload - d_buffer)));
