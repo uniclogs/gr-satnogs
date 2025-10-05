@@ -23,7 +23,6 @@
 #include <gnuradio/satnogs/ax25.h>
 #include <gnuradio/satnogs/ax25_encoder.h>
 #include <gnuradio/satnogs/whitening.h>
-#include <iostream>
 
 namespace gr {
 

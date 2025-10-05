@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(ax25_decoder.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(857c29b0b2b5dad3d7c78ce9a5316153)                     */
+/* BINDTOOL_HEADER_FILE_HASH(0)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -38,7 +38,6 @@ void bind_ax25_decoder(py::module& m)
         .def(py::init(&ax25_decoder::make),
              py::arg("addr"),
              py::arg("ssid"),
-             py::arg("promisc") = false,
              py::arg("descramble") = true,
              py::arg("crc_check") = true,
              py::arg("max_frame_len") = 512,

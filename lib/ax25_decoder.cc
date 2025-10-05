@@ -35,25 +35,22 @@ namespace satnogs {
 
 ax25_decoder::sptr ax25_decoder::make(const std::string& addr,
                                       uint8_t ssid,
-                                      bool promisc,
                                       bool descramble,
                                       bool crc_check,
                                       size_t max_frame_len,
                                       bool error_correction)
 {
     return ax25_decoder::sptr(new ax25_decoder(
-        addr, ssid, promisc, descramble, crc_check, max_frame_len, error_correction));
+        addr, ssid, descramble, crc_check, max_frame_len, error_correction));
 }
 
 ax25_decoder::ax25_decoder(const std::string& addr,
                            uint8_t ssid,
-                           bool promisc,
                            bool descramble,
                            bool crc_check,
                            size_t max_frame_len,
                            bool error_correction)
     : decoder("ax25", "1.3", sizeof(uint8_t), 2 * max_frame_len * 8),
-      d_promisc(promisc),
       d_descramble(descramble),
       d_crc_check(crc_check),
       d_max_frame_len(max_frame_len),

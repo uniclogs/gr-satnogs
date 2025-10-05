@@ -20,13 +20,6 @@ parameters:
     options: ["True", "False"]
     option_labels: ["Enable", "Disable"]
 
-  - id: promisc
-    label: Promiscuous mode
-    dtype: bool
-    default: "True"
-    options: ["True", "False"]
-    option_labels: ["Enable", "Disable"]
-
   - id: crc_check
     label: Perform CRC check
     dtype: bool
@@ -46,10 +39,10 @@ parameters:
     options: ["True", "False"]
     option_labels: ["Enable", "Disable"]
 
-value: ${satnogs.ax25_decoder(addr, ssid, promisc, descrambling, crc_check, frame_len, error_correction)}
+value: ${satnogs.ax25_decoder(addr, ssid, descrambling, crc_check, frame_len, error_correction)}
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  var_make: self.${id} = ${id} = satnogs.ax25_decoder(${addr}, ${ssid}, ${promisc}, ${descrambling}, ${crc_check}, ${frame_len}, ${error_correction})
+  var_make: self.${id} = ${id} = satnogs.ax25_decoder(${addr}, ${ssid}, ${descrambling}, ${crc_check}, ${frame_len}, ${error_correction})
 
 file_format: 1

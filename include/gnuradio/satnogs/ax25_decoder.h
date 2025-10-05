@@ -43,9 +43,6 @@ namespace satnogs {
  * the output port with the name 'fail'. This will help to recover at least
  * some bytes from a corrupted message.
  *
- * The block also supports destination callsign check. Only frames with
- * the right destination Callsign will be accepted. This feature can be
- * disabled using the promisc parameter.
  *
  * \ingroup satnogs
  *
@@ -63,12 +60,8 @@ public:
      * bit of error can cause the entire frame to fail. This will help to recover
      * at least some bytes from a corrupted message.
      *
-     * The decoder also supports destination callsign check. Only frames with
-     * the right destination Callsign will be accepted. This feature can be
-     * disabled using the promisc parameter.
      * @param addr the Callsign of the receiver
      * @param ssid the SSID of the receiver
-     * @param promisc if set to yes, the Callsign check is disabled
      * @param descramble if set to yes, the data will be descrambled prior
      * decoding using the G3RUH self-synchronizing descrambler.
      * @param max_frame_len the maximum allowed frame length
@@ -80,7 +73,6 @@ public:
 
     static sptr make(const std::string& addr,
                      uint8_t ssid,
-                     bool promisc = false,
                      bool descramble = true,
                      bool crc_check = true,
                      size_t max_frame_len = 512,
@@ -96,12 +88,8 @@ public:
      * bit of error can cause the entire frame to fail. This will help to recover
      * at least some bytes from a corrupted message.
      *
-     * The decoder also supports destination callsign check. Only frames with
-     * the right destination Callsign will be accepted. This feature can be
-     * disabled using the promisc parameter.
      * @param addr the Callsign of the receiver
      * @param ssid the SSID of the receiver
-     * @param promisc if set to yes, the Callsign check is disabled
      * @param descramble if set to yes, the data will be descrambled prior
      * decoding using the G3RUH self-synchronizing descrambler.
      * @param crc_check bypass the CRC check of the frame
@@ -110,7 +98,6 @@ public:
      */
     ax25_decoder(const std::string& addr,
                  uint8_t ssid,
-                 bool promisc = false,
                  bool descramble = true,
                  bool crc_check = true,
                  size_t max_frame_len = 512,
@@ -125,11 +112,7 @@ public:
 private:
     typedef enum { NO_SYNC, IN_SYNC, DECODING } decoding_state_t;
 
-    /**
-     * If this flag is set, the decoder operates in promiscuous mode and
-     * forwards all successfully decoded frames
-     */
-    const bool d_promisc;
+
     const bool d_descramble;
     const bool d_crc_check;
     const size_t d_max_frame_len;
