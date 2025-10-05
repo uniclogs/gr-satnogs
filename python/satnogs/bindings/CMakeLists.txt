@@ -49,6 +49,7 @@ list(
   ieee802_15_4_encoder_python.cc
   json_converter_python.cc
   metadata_sink_python.cc
+  msg_skip_head_python.cc
   noaa_apt_sink_python.cc
   ogg_encoder_python.cc
   ogg_source_python.cc

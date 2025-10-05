@@ -53,6 +53,7 @@ install(
         morse.h
         morse_tree.h
         moving_sum.h
+        msg_skip_head.h
         noaa_apt_sink.h
         ogg_encoder.h
         ogg_source.h

@@ -49,6 +49,7 @@ list(
   metadata.cc
   metadata_sink_impl.cc
   morse_tree.cc
+  msg_skip_head_impl.cc
   noaa_apt_sink_impl.cc
   ogg_encoder_impl.cc
   ogg_source_impl.cc

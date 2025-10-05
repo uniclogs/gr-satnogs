@@ -30,6 +30,7 @@
   - satnogs_frame_decoder
   - satnogs_frame_encoder
   - satnogs_json_converter
+  - satnogs_msg_skip_head
   - satnogs_ogg_encoder
   - satnogs_ogg_source
   - satnogs_sstv_pd120_sink

@@ -1,0 +1,22 @@
+id: satnogs_msg_skip_head
+label: Message Skip Header
+
+parameters:
+  - id: header_len
+    label: Header Length
+    dtype: int
+    default: 0
+
+inputs:
+  - id: in
+    domain: message
+
+outputs:
+  - id: out
+    domain: message
+
+templates:
+  imports: import gnuradio.satnogs as satnogs
+  make: satnogs.msg_skip_head(${header_len})
+
+file_format: 1
