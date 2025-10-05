@@ -1,0 +1,190 @@
+options:
+  parameters:
+    author: zoe
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: no_gui
+    hier_block_src_path: '.:'
+    id: test_reed_solomon_var
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: run
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Not titled yet
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: variable_scrambler_0
+  id: variable_scrambler
+  parameters:
+    comment: ''
+    mask: '0xa9'
+    msb: 'True'
+    order: '7'
+    seed: '0xff'
+    self_sync: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [528, 8.0]
+    rotation: 0
+    state: enabled
+- name: blocks_message_strobe_0_0
+  id: blocks_message_strobe
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    msg: pmt.cons(pmt.PMT_NIL,pmt.intern("TEST"))
+    period: '100'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [72, 208.0]
+    rotation: 0
+    state: enabled
+- name: fec_async_encoder_0_0
+  id: fec_async_encoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Scrambler
+    encoder: variable_scrambler_0
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: frame_size
+    packed: 'True'
+    rev_pack: 'False'
+    rev_unpack: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [904, 224.0]
+    rotation: 0
+    state: enabled
+- name: fec_async_encoder_0_1
+  id: fec_async_encoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: Descrambler
+    encoder: variable_scrambler_0
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: frame_size
+    packed: 'True'
+    rev_pack: 'False'
+    rev_unpack: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [752, 360.0]
+    rotation: 180
+    state: enabled
+- name: frame_size
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: The payload frame size
+    short_id: ''
+    type: intx
+    value: 223*1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 8.0]
+    rotation: 0
+    state: enabled
+- name: nframes
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: The number of frames to send
+    short_id: ''
+    type: intx
+    value: '10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [352, 8.0]
+    rotation: 0
+    state: enabled
+- name: pdu_random_pdu_0_0
+  id: pdu_random_pdu
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length_modulo: frame_size
+    mask: '0xFF'
+    maxoutbuf: '0'
+    maxsize: frame_size
+    minoutbuf: '0'
+    minsize: frame_size
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [320, 192.0]
+    rotation: 0
+    state: enabled
+- name: satnogs_ber_calculator_0
+  id: satnogs_ber_calculator
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    frame_size: frame_size
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nframes: nframes
+    skip: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [616, 216.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [blocks_message_strobe_0_0, strobe, pdu_random_pdu_0_0, generate]
+- [fec_async_encoder_0_0, out, fec_async_encoder_0_1, in]
+- [fec_async_encoder_0_1, out, satnogs_ber_calculator_0, received]
+- [pdu_random_pdu_0_0, pdus, satnogs_ber_calculator_0, trigger]
+- [satnogs_ber_calculator_0, pdu, fec_async_encoder_0_0, in]
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2

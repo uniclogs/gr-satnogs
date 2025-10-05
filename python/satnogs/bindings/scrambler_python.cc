@@ -34,29 +34,24 @@ void bind_scrambler(py::module& m)
 
     py::module_::import("gnuradio.fec");
 
-    py::class_<scrambler,
-               gr::fec::generic_encoder,
-               std::shared_ptr<scrambler>>
+    py::class_<scrambler, gr::fec::generic_encoder, std::shared_ptr<scrambler>>
         pyscrambler(m, "scrambler", D(scrambler));
 
 
-    pyscrambler.def_static("make",
-             &scrambler::make,
-             py::arg("mask"),
-             py::arg("seed"),
-             py::arg("order"),
-             py::arg("msb") = false,
-             py::arg("self_sync") = false,
-             D(scrambler, make))
+    pyscrambler
+        .def_static("make",
+                    &scrambler::make,
+                    py::arg("mask"),
+                    py::arg("seed"),
+                    py::arg("order"),
+                    py::arg("msb") = false,
+                    py::arg("self_sync") = false,
+                    D(scrambler, make))
         .def("unique_id", &scrambler::unique_id)
-        .def_static("make_ccsds",
-                    &scrambler::make_ccsds,
-                    py::arg("msb") = false)
-        .def_static("make_g3ruh",
-                    &scrambler::make_g3ruh,
-                    py::arg("msb") = false)
+        .def_static("make_ccsds", &scrambler::make_ccsds, py::arg("msb") = false)
+        .def_static("make_g3ruh", &scrambler::make_g3ruh, py::arg("msb") = false)
         .def_static("make_none", &scrambler::make_none)
         .def("reset", &scrambler::reset)
 
-;
+        ;
 }

@@ -18,10 +18,10 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-//#include <gnuradio/fec/rs.h>
+// #include <gnuradio/fec/rs.h>
 #include <gnuradio/satnogs/code/scrambler.h>
 #include <gnuradio/satnogs/utils.h>
-//#include <type_traits>
+// #include <type_traits>
 
 namespace gr {
 namespace satnogs {
@@ -30,7 +30,8 @@ namespace code {
 int scrambler::base_unique_id = 1;
 
 
-fec::generic_encoder::sptr scrambler::make(uint32_t mask, uint32_t seed, uint32_t order, bool msb, bool self_sync)
+fec::generic_encoder::sptr
+scrambler::make(uint32_t mask, uint32_t seed, uint32_t order, bool msb, bool self_sync)
 {
     return generic_encoder::sptr(new scrambler(mask, seed, order, msb, self_sync));
 }
@@ -68,22 +69,14 @@ scrambler::scrambler(
       d_id(0)
 {
     d_id = base_unique_id++;
-    //set_frame_size(m_max_in_frame_len); TODO
-
+    // set_frame_size(m_max_in_frame_len); TODO
 }
 
 scrambler::~scrambler() {}
 
 int scrambler::unique_id() { return d_id; }
 
-/*!
- * Returns the coding rate of this encoder. Due to virtual fill this method returns
- * the lowest possible coding rate
- */
-double scrambler::rate()
-{
-    return 1.0;
-}
+double scrambler::rate() { return 1.0; }
 
 /**
  * Resets the scrambler (or the descrambler) to the initial stage and
@@ -91,7 +84,7 @@ double scrambler::rate()
  */
 void scrambler::reset() { d_lfsr.reset(); }
 
-int scrambler::get_input_size() { return m_frame_len/8; }
+int scrambler::get_input_size() { return m_frame_len / 8; }
 
 int scrambler::get_output_size() { return m_frame_len; }
 
@@ -109,12 +102,11 @@ bool scrambler::set_frame_size(unsigned int frame_size)
 void scrambler::generic_work(fec_input_buffer_type inbuffer, void* outbuffer)
 {
 
-    size_t len = m_frame_len/8;
-    uint8_t* in = (uint8_t *) inbuffer;
+    size_t len = m_frame_len / 8;
+    uint8_t* in = (uint8_t*)inbuffer;
     uint8_t* d_packed_buffer = new uint8_t[len];
 
-    uint8_t* out = (uint8_t *) outbuffer;
-    //std::cout << "len is" << len<< std::endl;
+    uint8_t* out = (uint8_t*)outbuffer;
     if (d_msb) {
         if (d_self_sync) {
             for (size_t i = 0; i < len; i++) {
@@ -174,8 +166,6 @@ void scrambler::generic_work(fec_input_buffer_type inbuffer, void* outbuffer)
     }
     packed_to_unpacked(out, d_packed_buffer, len);
     reset();
-
-
 }
 
 
