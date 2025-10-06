@@ -20,6 +20,7 @@
  *  SPDX-License-Identifier: GNU General Public License v3.0 or later
  */
 
+#include <iostream>
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -44,7 +45,7 @@ ax100_mode6::ax100_mode6(crc::type crc, whitening::sptr descrambler, bool ax25_d
     : decoder("ax100_mode6", "1.1", sizeof(uint8_t), 255 * 8),
       d_crc(crc),
       d_ax25_descramble(ax25_descramble),
-      d_max_frame_len(255),
+      d_max_frame_len(255 + 32 + 4),
       d_descrambler(descrambler),
       d_state(NO_SYNC),
       d_shift_reg(0x0),
@@ -281,36 +282,17 @@ bool ax100_mode6::enter_frame_end(decoder_status_t& status)
     if (d_descrambler) {
         d_descrambler->descramble(payload, payload, payload_len);
     }
-    int ret = decode_rs_8(payload, NULL, 0, 255 - payload_len);
-    /* Discard RS parity*/
-    payload_len -= 32;
 
-    if (ret < 0) {
-        d_logger->debug("RS failed");
-        reset_state();
-        return false;
-    }
-
-    if (crc::check(d_crc, payload, payload_len)) {
-        metadata::add_decoder(status.data, this);
-        /*
-         * Add both the AX.25 header and the RS decoded block
-         * NOTE: The integrity of the AX.25 header is NOT guaranteed.
-         * We do not want to loose frames due to the no-FEC part of the header.
-         */
-        metadata::add_pdu(status.data,
-                          d_frame_buffer,
-                          2 + ax25::min_addr_len + payload_len - crc::size(d_crc));
-        metadata::add_time_iso8601(status.data);
-        metadata::add_crc_valid(status.data, true);
-        metadata::add_sample_start(status.data, d_frame_start);
-        metadata::add_sample_cnt(status.data, d_sample_cnt);
-        metadata::add_corrected_bits(status.data, ret);
-        status.decode_success = true;
-        reset_state();
-        return true;
-    }
-    return false;
+    metadata::add_decoder(status.data, this);
+    metadata::add_pdu(status.data, d_frame_buffer, 2 + ax25::min_addr_len + payload_len);
+    metadata::add_time_iso8601(status.data);
+    // metadata::add_crc_valid(status.data, true);
+    metadata::add_sample_start(status.data, d_frame_start);
+    metadata::add_sample_cnt(status.data, d_sample_cnt);
+    metadata::add_corrected_bits(status.data, 0);
+    status.decode_success = true;
+    reset_state();
+    return true;
 }
 
 

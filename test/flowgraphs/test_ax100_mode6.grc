@@ -33,16 +33,40 @@ options:
     state: enabled
 
 blocks:
-- name: samp_rate
+- name: crc_size
   id: variable
   parameters:
     comment: ''
-    value: '32000'
+    value: '4'
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [184, 12]
+    coordinate: [896, 16.0]
+    rotation: 0
+    state: enabled
+- name: frame_size
+  id: variable
+  parameters:
+    comment: ''
+    value: '219'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [800, 16.0]
+    rotation: 0
+    state: enabled
+- name: rs_size
+  id: variable
+  parameters:
+    comment: ''
+    value: '32'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [968, 16.0]
     rotation: 0
     state: enabled
 - name: variable_ax100_mode6_decoder_0
@@ -56,26 +80,69 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [56, 316.0]
+    coordinate: [368, 16.0]
     rotation: 0
-    state: true
+    state: enabled
 - name: variable_ax100_mode6_encoder_0
   id: variable_ax100_mode6_encoder
   parameters:
     comment: ''
     crc_type: CRC32_C
     nrzi: 'True'
-    postamble_len: '16'
-    preamble_len: '16'
+    postamble_len: '4'
+    preamble_len: '4'
     scrambling: 'True'
     whitening: satnogs.whitening.make_ccsds(True)
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [56, 172.0]
+    coordinate: [168, 12.0]
     rotation: 0
-    state: true
+    state: enabled
+- name: variable_ccsds_rs_decoder_0
+  id: variable_ccsds_rs_decoder
+  parameters:
+    comment: ''
+    ecc: ecc16
+    interleaving_depth: depth1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [592, 112.0]
+    rotation: 0
+    state: enabled
+- name: variable_ccsds_rs_encoder_0
+  id: variable_ccsds_rs_encoder
+  parameters:
+    comment: ''
+    ecc: ecc16
+    interleaving_depth: depth1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [592, 24.0]
+    rotation: 0
+    state: enabled
+- name: blocks_char_to_float_0_0
+  id: blocks_char_to_float
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1368, 608.0]
+    rotation: 0
+    state: enabled
 - name: blocks_message_strobe_1
   id: blocks_message_strobe
   parameters:
@@ -90,7 +157,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [792, 236.0]
+    coordinate: [704, 456.0]
     rotation: 180
     state: true
 - name: blocks_packed_to_unpacked_xx_0
@@ -109,7 +176,27 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [832, 116.0]
+    coordinate: [896, 264.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_1_0
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'False'
+    comment: ''
+    endianness: gr.GR_MSB_FIRST
+    k: '8'
+    l: '1'
+    len_tag_key: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [984, 600.0]
     rotation: 0
     state: enabled
 - name: blocks_tagged_stream_multiply_length_0
@@ -128,7 +215,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1040, 132.0]
+    coordinate: [1144, 280.0]
     rotation: 0
     state: enabled
 - name: digital_binary_slicer_fb_0
@@ -143,7 +230,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1536, 356.0]
+    coordinate: [1776, 464.0]
     rotation: 180
     state: enabled
 - name: digital_burst_shaper_xx_0
@@ -164,7 +251,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1504, 124.0]
+    coordinate: [1736, 272.0]
     rotation: 0
     state: enabled
 - name: digital_chunks_to_symbols_xx_0
@@ -184,7 +271,62 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1296, 148.0]
+    coordinate: [1528, 296.0]
+    rotation: 0
+    state: enabled
+- name: digital_map_bb_0_0
+  id: digital_map_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    map: '[-1,1]'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1208, 608.0]
+    rotation: 0
+    state: enabled
+- name: fec_async_decoder_0_0
+  id: fec_async_decoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: RS
+    decoder: variable_ccsds_rs_decoder_0
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: frame_size+rs_size+crc_size
+    packed: 'True'
+    rev_pack: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1056, 720.0]
+    rotation: 180
+    state: enabled
+- name: fec_async_encoder_0
+  id: fec_async_encoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: RS
+    encoder: variable_ccsds_rs_encoder_0
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: frame_size+crc_size
+    packed: 'True'
+    rev_pack: 'False'
+    rev_unpack: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [160, 264.0]
     rotation: 0
     state: enabled
 - name: pdu_pdu_to_tagged_stream_0
@@ -201,17 +343,50 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [576, 124.0]
+    coordinate: [640, 272.0]
     rotation: 0
+    state: enabled
+- name: pdu_pdu_to_tagged_stream_0_0
+  id: pdu_pdu_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1008, 488.0]
+    rotation: 180
+    state: enabled
+- name: pdu_tagged_stream_to_pdu_0_0
+  id: pdu_tagged_stream_to_pdu
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1288, 728.0]
+    rotation: 180
     state: enabled
 - name: satnogs_ber_calculator_0
   id: satnogs_ber_calculator
   parameters:
     affinity: ''
     alias: ''
-    comment: "For now FER should be 1, because the decoder keeps also the \nAX.25\
-      \ header. This should be fixed in future iterations."
-    frame_size: '64'
+    comment: ''
+    frame_size: '219'
     maxoutbuf: '0'
     minoutbuf: '0'
     nframes: '100'
@@ -220,9 +395,47 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [568, 348.0]
+    coordinate: [424, 464.0]
     rotation: 180
     state: true
+- name: satnogs_crc_async_0
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'False'
+    comment: ''
+    custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+    type: CRC32_C
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [176, 464.0]
+    rotation: 180
+    state: enabled
+- name: satnogs_crc_async_0_0
+  id: satnogs_crc_async
+  parameters:
+    affinity: ''
+    alias: ''
+    check: 'True'
+    comment: ''
+    custom_crc: satnogs.crc.crc16(0x1021, 0xFFFF, 0xFFFF, True, True)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nbo: 'True'
+    type: CRC32_C
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [832, 712.0]
+    rotation: 180
+    state: enabled
 - name: satnogs_frame_decoder_0_0
   id: satnogs_frame_decoder
   parameters:
@@ -238,7 +451,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1312, 360.0]
+    coordinate: [1488, 464.0]
     rotation: 180
     state: enabled
 - name: satnogs_frame_encoder_0
@@ -254,22 +467,48 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [344, 124.0]
+    coordinate: [408, 272.0]
     rotation: 0
     state: true
+- name: satnogs_msg_skip_head_0
+  id: satnogs_msg_skip_head
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    header_len: '16'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1280, 488.0]
+    rotation: 180
+    state: enabled
 
 connections:
+- [blocks_char_to_float_0_0, '0', pdu_tagged_stream_to_pdu_0_0, '0']
 - [blocks_message_strobe_1, strobe, satnogs_ber_calculator_0, trigger]
 - [blocks_packed_to_unpacked_xx_0, '0', blocks_tagged_stream_multiply_length_0, '0']
+- [blocks_repack_bits_bb_1_0, '0', digital_map_bb_0_0, '0']
 - [blocks_tagged_stream_multiply_length_0, '0', digital_chunks_to_symbols_xx_0, '0']
 - [digital_binary_slicer_fb_0, '0', satnogs_frame_decoder_0_0, '0']
 - [digital_burst_shaper_xx_0, '0', digital_binary_slicer_fb_0, '0']
 - [digital_chunks_to_symbols_xx_0, '0', digital_burst_shaper_xx_0, '0']
+- [digital_map_bb_0_0, '0', blocks_char_to_float_0_0, '0']
+- [fec_async_decoder_0_0, out, satnogs_crc_async_0_0, in]
+- [fec_async_encoder_0, out, satnogs_frame_encoder_0, pdu]
 - [pdu_pdu_to_tagged_stream_0, '0', blocks_packed_to_unpacked_xx_0, '0']
-- [satnogs_ber_calculator_0, pdu, satnogs_frame_encoder_0, pdu]
-- [satnogs_frame_decoder_0_0, out, satnogs_ber_calculator_0, received]
+- [pdu_pdu_to_tagged_stream_0_0, '0', blocks_repack_bits_bb_1_0, '0']
+- [pdu_tagged_stream_to_pdu_0_0, pdus, fec_async_decoder_0_0, in]
+- [satnogs_ber_calculator_0, pdu, satnogs_crc_async_0, in]
+- [satnogs_crc_async_0, out, fec_async_encoder_0, in]
+- [satnogs_crc_async_0_0, out, satnogs_ber_calculator_0, received]
+- [satnogs_frame_decoder_0_0, out, satnogs_msg_skip_head_0, in]
 - [satnogs_frame_encoder_0, pdu, pdu_pdu_to_tagged_stream_0, pdus]
+- [satnogs_msg_skip_head_0, out, pdu_pdu_to_tagged_stream_0_0, pdus]
 
 metadata:
   file_format: 1
-  grc_version: 3.10.8.0
+  grc_version: 3.10.9.2

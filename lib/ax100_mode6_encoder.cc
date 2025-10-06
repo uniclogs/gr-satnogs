@@ -67,18 +67,10 @@ ax100_mode6_encoder::ax100_mode6_encoder(size_t preamble_len,
           "GND", 0x60, "GND", 0x61, preamble_len, postamble_len, ax25_scrambling, nrzi),
       d_scrambler(scrambler),
       d_crc(crc),
-      d_pdu(new uint8_t[d_max_frame_len + crc::size(d_crc) + 32])
+      d_pdu(new uint8_t[d_max_frame_len])
 {
     if (!d_scrambler) {
         throw std::invalid_argument("Invalid scrambling object");
-    }
-
-    switch (d_crc) {
-    case crc::type::NONE:
-    case crc::type::CRC32_C:
-        break;
-    default:
-        throw std::invalid_argument("ax100_mode6_encoder: Invalid CRC");
     }
 }
 
@@ -103,11 +95,6 @@ pmt::pmt_t ax100_mode6_encoder::encode(pmt::pmt_t msg)
     }
 
     std::copy(pdu, pdu + pdu_len, d_pdu);
-    pdu_len += crc::append(d_crc, d_pdu + pdu_len, d_pdu, pdu_len);
-
-    // RS encoding
-    encode_rs_8(d_pdu, d_pdu + pdu_len, 223 - pdu_len);
-    pdu_len += 32;
 
     d_scrambler->reset();
     d_scrambler->scramble(d_pdu, d_pdu, pdu_len);
