@@ -3984,8 +3984,8 @@ CONSTCD11 inline string_literal<CharT, 2> msl(std::exa) NOEXCEPT
 }
 
 template <class CharT, class Period>
-CONSTCD11 inline auto get_units(Period p) -> decltype(msl<CharT>(p) +
-                                                      string_literal<CharT, 2>{ 's' })
+CONSTCD11 inline auto get_units(Period p)
+    -> decltype(msl<CharT>(p) + string_literal<CharT, 2>{ 's' })
 {
     return msl<CharT>(p) + string_literal<CharT, 2>{ 's' };
 }
@@ -7092,14 +7092,13 @@ template <class Parsable, class CharT, class Traits, class Alloc>
 inline auto parse(const std::basic_string<CharT, Traits, Alloc>& format,
                   Parsable& tp,
                   std::chrono::minutes& offset)
-    -> decltype(date::from_stream(
-                    std::declval<std::basic_istream<CharT, Traits>&>(),
-                    format.c_str(),
-                    tp,
-                    std::declval<std::basic_string<CharT, Traits, Alloc>*>(),
-                    &offset),
-                parse_manip<Parsable, CharT, Traits, Alloc>{
-                    format, tp, nullptr, &offset })
+    -> decltype(
+        date::from_stream(std::declval<std::basic_istream<CharT, Traits>&>(),
+                          format.c_str(),
+                          tp,
+                          std::declval<std::basic_string<CharT, Traits, Alloc>*>(),
+                          &offset),
+        parse_manip<Parsable, CharT, Traits, Alloc>{ format, tp, nullptr, &offset })
 {
     return { format, tp, nullptr, &offset };
 }

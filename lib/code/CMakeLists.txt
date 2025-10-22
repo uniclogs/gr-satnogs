@@ -9,7 +9,8 @@
 include(GrPlatform) # define LIB_SUFFIX
 set(satnogs_code_sources
     # cmake-format: sortable
-    ccsds_rs_decoder.cc ccsds_rs_encoder.cc egolay_decoder.cc egolay_encoder.cc scrambler.cc)
+    ccsds_rs_decoder.cc ccsds_rs_encoder.cc egolay_decoder.cc egolay_encoder.cc
+    scrambler.cc)
 
 add_library(gnuradio-satnogs-code SHARED ${satnogs_code_sources})
 

@@ -25,7 +25,6 @@
 #include <gnuradio/satnogs/api.h>
 #include <gnuradio/satnogs/code/ccsds_rs_encoder.h>
 #include <gnuradio/satnogs/code/code.h>
-#include <string>
 
 namespace gr {
 namespace satnogs {

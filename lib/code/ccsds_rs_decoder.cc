@@ -20,6 +20,7 @@
 
 #include <gnuradio/fec/rs.h>
 #include <gnuradio/satnogs/code/ccsds_rs_decoder.h>
+#include <gnuradio/satnogs/metadata.h>
 #include <gnuradio/satnogs/utils.h>
 
 namespace gr {
@@ -96,6 +97,7 @@ void ccsds_rs_decoder::generic_work(fec_input_buffer_type inbuffer, void* outbuf
         } else {
             d_logger->debug("decoded RS block with {} error symbols", ret);
         }
+        // metadata::add_corrected_bits(status.data, ret);
     }
     ssize_t cnt = 0;
 
@@ -109,14 +111,11 @@ void ccsds_rs_decoder::generic_work(fec_input_buffer_type inbuffer, void* outbuf
     packed_to_unpacked(out, d_packed_buffer, cnt);
 }
 
-double ccsds_rs_decoder::rate()
-{
-    return m_ecc == ccsds_rs_encoder::ecc::ecc8 ? 239.0 / 255.0 : 223.0 / 255.0;
-}
+double ccsds_rs_decoder::rate() { return 1; }
 
-int ccsds_rs_decoder::get_input_size() { return m_max_in_frame_len; }
+int ccsds_rs_decoder::get_input_size() { return m_max_in_frame_len * 8; }
 
-int ccsds_rs_decoder::get_output_size() { return m_max_out_frame_len; }
+int ccsds_rs_decoder::get_output_size() { return m_max_out_frame_len * 8; }
 
 int ccsds_rs_decoder::get_input_item_size() { return sizeof(char); };
 
@@ -134,13 +133,7 @@ bool ccsds_rs_decoder::set_frame_size(unsigned int frame_size)
                        m_max_in_frame_len);
         return false;
     }
-    if (frame_size < m_max_out_frame_len * 8) {
-        throw std::runtime_error("Variable frame size not supported due to "
-                                 "incompatibility with the GNU Radio FEC API.");
-        return false;
-    } else {
-        frame_size = frame_size / 8;
-    }
+    frame_size = frame_size / 8;
     m_frame_len = frame_size;
     return true;
 }

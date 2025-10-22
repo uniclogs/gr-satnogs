@@ -9,6 +9,7 @@
 # ##############################################################################
 # Install public header files
 # ##############################################################################
-install(FILES # cmake-format: sortable
-              ccsds_rs_decoder.h ccsds_rs_encoder.h code.h egolay_decoder.h
-              egolay_encoder.h scrambler.h DESTINATION include/gnuradio/satnogs/code)
+install(
+  FILES # cmake-format: sortable
+        ccsds_rs_decoder.h ccsds_rs_encoder.h code.h egolay_decoder.h
+        egolay_encoder.h scrambler.h DESTINATION include/gnuradio/satnogs/code)
