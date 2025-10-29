@@ -57,6 +57,18 @@ blocks:
     coordinate: [760, 16.0]
     rotation: 0
     state: enabled
+- name: rs_size
+  id: variable
+  parameters:
+    comment: ''
+    value: '32'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 88.0]
+    rotation: 0
+    state: enabled
 - name: variable_ccsds_rs_decoder_0
   id: variable_ccsds_rs_decoder
   parameters:
@@ -144,7 +156,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1232, 464.0]
+    coordinate: [1008, 464.0]
     rotation: 180
     state: enabled
 - name: blocks_message_strobe_0_0
@@ -200,7 +212,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1520, 456.0]
+    coordinate: [1296, 456.0]
     rotation: 180
     state: enabled
 - name: digital_map_bb_0_0
@@ -216,7 +228,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1384, 464.0]
+    coordinate: [1160, 464.0]
     rotation: 180
     state: enabled
 - name: fec_async_decoder_0_0
@@ -235,7 +247,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [760, 456.0]
+    coordinate: [536, 456.0]
     rotation: 180
     state: enabled
 - name: fec_async_encoder_0
@@ -267,7 +279,7 @@ blocks:
     encoder: variable_scrambler_0
     maxoutbuf: '0'
     minoutbuf: '0'
-    mtu: frame_size+crc_size
+    mtu: frame_size+crc_size+rs_size
     packed: 'True'
     rev_pack: 'False'
     rev_unpack: 'False'
@@ -275,7 +287,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [544, 456.0]
+    coordinate: [1736, 456.0]
     rotation: 180
     state: enabled
 - name: fec_async_encoder_0_1
@@ -329,7 +341,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1712, 464.0]
+    coordinate: [1488, 464.0]
     rotation: 180
     state: enabled
 - name: pdu_random_pdu_0_0
@@ -365,7 +377,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [992, 464.0]
+    coordinate: [768, 464.0]
     rotation: 180
     state: enabled
 - name: satnogs_ber_calculator_0_0
@@ -465,9 +477,9 @@ connections:
 - [blocks_packed_to_unpacked_xx_0_0, '0', satnogs_frame_decoder_0, '0']
 - [blocks_repack_bits_bb_1_0, '0', digital_map_bb_0_0, '0']
 - [digital_map_bb_0_0, '0', blocks_char_to_float_0_0, '0']
-- [fec_async_decoder_0_0, out, fec_async_encoder_0_0_0, in]
+- [fec_async_decoder_0_0, out, satnogs_crc_async_1_0_0, in]
 - [fec_async_encoder_0, out, satnogs_frame_encoder_0_0, pdu]
-- [fec_async_encoder_0_0_0, out, satnogs_crc_async_1_0_0, in]
+- [fec_async_encoder_0_0_0, out, pdu_pdu_to_tagged_stream_0_0_0, pdus]
 - [fec_async_encoder_0_1, out, fec_async_encoder_0, in]
 - [pdu_pdu_to_tagged_stream_0_0, '0', blocks_packed_to_unpacked_xx_0_0, '0']
 - [pdu_pdu_to_tagged_stream_0_0_0, '0', blocks_repack_bits_bb_1_0, '0']
@@ -476,7 +488,7 @@ connections:
 - [satnogs_ber_calculator_0_0, pdu, satnogs_crc_async_1_0, in]
 - [satnogs_crc_async_1_0, out, fec_async_encoder_0_1, in]
 - [satnogs_crc_async_1_0_0, out, satnogs_ber_calculator_0_0, received]
-- [satnogs_frame_decoder_0, out, pdu_pdu_to_tagged_stream_0_0_0, pdus]
+- [satnogs_frame_decoder_0, out, fec_async_encoder_0_0_0, in]
 - [satnogs_frame_encoder_0_0, pdu, pdu_pdu_to_tagged_stream_0_0, pdus]
 
 metadata:
