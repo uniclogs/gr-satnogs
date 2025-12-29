@@ -2,7 +2,7 @@
 /*
  * gr-satnogs: SatNOGS GNU Radio Out-Of-Tree Module
  *
- *  Copyright (C) 2022, Libre Space Foundation <http://libre.space>
+ *  Copyright (C) 2022, 2025 Libre Space Foundation <http://libre.space>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -46,6 +46,7 @@ void rigctl_doppler_correction::start()
         e.print();
         exit(-1);
     }
+    set_param("cache_timeout", "0");
     set_vfo(m_vfo);
 }
 
