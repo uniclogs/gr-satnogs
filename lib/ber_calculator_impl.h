@@ -30,7 +30,10 @@ namespace satnogs {
 class ber_calculator_impl : public ber_calculator
 {
 public:
-    ber_calculator_impl(size_t frame_size = 64, size_t nframes = 0, size_t skip = 10);
+    ber_calculator_impl(size_t frame_size = 64,
+                        size_t nframes = 0,
+                        size_t skip = 10,
+                        size_t skip_end = 0);
 
     ~ber_calculator_impl();
 
@@ -50,6 +53,7 @@ private:
     uint64_t m_last_ack;
     uint64_t m_dropped;
     uint64_t m_received;
+    uint64_t m_last_valid;
 
     void create_pdu(pmt::pmt_t msg);
 

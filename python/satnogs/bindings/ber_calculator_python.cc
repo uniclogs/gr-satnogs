@@ -14,7 +14,7 @@
 /* BINDTOOL_GEN_AUTOMATIC(0)                                                       */
 /* BINDTOOL_USE_PYGCCXML(0)                                                        */
 /* BINDTOOL_HEADER_FILE(ber_calculator.h)                                        */
-/* BINDTOOL_HEADER_FILE_HASH(bab51157522e492d3cf272f093bdea4e)                     */
+/* BINDTOOL_HEADER_FILE_HASH(0)                     */
 /***********************************************************************************/
 
 #include <pybind11/complex.h>
@@ -42,6 +42,7 @@ void bind_ber_calculator(py::module& m)
              py::arg("frame_size") = 64,
              py::arg("nframes") = 0,
              py::arg("skip") = 10,
+             py::arg("skip_end") = 0,
              D(ber_calculator, make))
 
 

@@ -37,12 +37,17 @@ namespace satnogs {
  * Useful to deal with buffering and alignment issues
  * @return shared pointer to a BER calculator block
  */
-ber_calculator::sptr ber_calculator::make(size_t frame_size, size_t nframes, size_t skip)
+ber_calculator::sptr
+ber_calculator::make(size_t frame_size, size_t nframes, size_t skip, size_t skip_end)
 {
-    return gnuradio::get_initial_sptr(new ber_calculator_impl(frame_size, nframes, skip));
+    return gnuradio::get_initial_sptr(
+        new ber_calculator_impl(frame_size, nframes, skip, skip_end));
 }
 
-ber_calculator_impl::ber_calculator_impl(size_t frame_size, size_t nframes, size_t skip)
+ber_calculator_impl::ber_calculator_impl(size_t frame_size,
+                                         size_t nframes,
+                                         size_t skip,
+                                         size_t skip_end)
     : gr::block("ber_calculator",
                 gr::io_signature::make(0, 0, 0),
                 gr::io_signature::make(0, 0, 0)),
@@ -53,7 +58,8 @@ ber_calculator_impl::ber_calculator_impl(size_t frame_size, size_t nframes, size
       m_inval_cnt(0),
       m_last_ack(0),
       m_dropped(0),
-      m_received(0)
+      m_received(0),
+      m_last_valid(nframes - skip_end)
 {
     if (frame_size < 12) {
         d_logger->fatal("Minimum supported frame size is 8 bytes");
@@ -148,12 +154,18 @@ void ber_calculator_impl::received_pdu(pmt::pmt_t msg)
 
     uint64_t cnt = 0;
     memcpy(&cnt, bytes_in, sizeof(uint64_t));
+
     if (cnt < m_last_ack || cnt > m_cnt) {
         m_inval_cnt++;
         return;
     }
 
-    if (cnt < m_skip) {
+    if (cnt <= m_skip) {
+        m_last_ack = cnt + 1;
+        return;
+    }
+
+    if (cnt > m_last_valid) {
         m_last_ack = cnt + 1;
         return;
     }

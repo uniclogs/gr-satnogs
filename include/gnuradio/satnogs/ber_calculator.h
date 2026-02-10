@@ -39,7 +39,10 @@ class SATNOGS_API ber_calculator : virtual public gr::block
 public:
     using sptr = std::shared_ptr<ber_calculator>;
 
-    static sptr make(size_t frame_size = 64, size_t nframes = 0, size_t skip = 10);
+    static sptr make(size_t frame_size = 64,
+                     size_t nframes = 0,
+                     size_t skip = 10,
+                     size_t skip_end = 0);
 };
 
 } // namespace satnogs

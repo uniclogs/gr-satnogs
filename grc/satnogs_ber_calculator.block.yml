@@ -17,6 +17,11 @@ parameters:
     dtype: int
     default: 10
 
+  - id: skip_end
+    label: End frames to ignore
+    dtype: int
+    default: 0
+
 inputs:
   - id: trigger
     domain: message
@@ -30,6 +35,6 @@ outputs:
 
 templates:
   imports: import gnuradio.satnogs as satnogs
-  make: satnogs.ber_calculator(${frame_size}, ${nframes}, ${skip})
+  make: satnogs.ber_calculator(${frame_size}, ${nframes}, ${skip}, ${skip_end})
 
 file_format: 1
