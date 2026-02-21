@@ -322,7 +322,7 @@ versioning scheme.
 * Improvements and new features that do not break backwards compatibility with
 `satnogs-flowgraphs` advance the `minor` version.
 * The `api` indicates changes that require modifications
-on `satnogs-flowgraps` and break backwards compatibility.
+on `satnogs-flowgraphs` and break backwards compatibility.
 * `major` version advances when the are huge changes on the entire codebase which.
 Such changes break backwards compatibility with `satnogs-flowgraphs`.
 
