@@ -12,6 +12,7 @@ variables:
   GIT_SUBMODULE_STRATEGY: recursive
 
 stages:
+  - release
   - static
   - build
   - test
@@ -24,10 +25,23 @@ include:
   - template: 'Jobs/Secret-Detection.gitlab-ci.yml'
   - project: 'librespacefoundation/templates/gitlab-ci'
     ref: '2.0.4'
+    file: '.gitlab-ci-release.yml'
+  - project: 'librespacefoundation/templates/gitlab-ci'
+    ref: '2.0.4'
     file: '.gitlab-ci-sign-off.yml'
   - project: 'librespacefoundation/templates/gitlab-ci'
     ref: '2.0.4'
     file: '.gitlab-ci-obs-debian.yml'
+
+# 'release' stage
+release_notes:
+  stage: release
+  needs: []
+
+release:
+  stage: release
+  needs:
+    - release_notes
 
 # 'static' stage
 sign_off:
