@@ -142,7 +142,7 @@ ieee802_15_4_variant_decoder::ieee802_15_4_variant_decoder(
       d_sync_len(sync.size() * 8),
       d_sync_thrsh(sync_threshold),
       d_var_len(1),
-      d_len(d_max_frame_len),
+      d_len(((size_t)1 << (length_field_bytes * 8))),
       d_length_field_len(length_field_bytes),
       d_state(SEARCHING),
       d_cnt(0),
