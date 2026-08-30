@@ -42,6 +42,8 @@ public:
 
     void set();
 
+		void print();
+
     size_t len() const;
 
     size_t size() const;

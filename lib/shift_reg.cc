@@ -144,6 +144,12 @@ void shift_reg::push_back(bool bit)
     d_reg.push_back(bit);
 }
 
+void shift_reg::print(){
+	for (uint32_t i = 0; i < d_reg.size(); i++){
+		printf("%x", d_reg[i]);
+	}
+	printf("\n");
+}
 /**
  *
  * @return the first element in the queue from right to left
