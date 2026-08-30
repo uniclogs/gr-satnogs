@@ -314,20 +314,22 @@ int ieee802_15_4_variant_decoder::decode_frame_len(const uint8_t* in)
     uint8_t* bytes = new uint8_t[d_length_field_len];
     for (size_t i = 0; i < d_length_field_len; i++) {
         uint8_t b = 0x0;
-        b = in[i * 8] << 7;
-        b |= in[i * 8 + 1] << 6;
-        b |= in[i * 8 + 2] << 5;
-        b |= in[i * 8 + 3] << 4;
-        b |= in[i * 8 + 4] << 3;
-        b |= in[i * 8 + 5] << 2;
+        b  = in[i * 8 + 7] << 0;
         b |= in[i * 8 + 6] << 1;
-        b |= in[i * 8 + 7];
+        b |= in[i * 8 + 5] << 2;
+        b |= in[i * 8 + 4] << 3;
+        b |= in[i * 8 + 3] << 4;
+        b |= in[i * 8 + 2] << 5;
+        b |= in[i * 8 + 1] << 6;
+        b |= in[i * 8 + 0] << 7;
         bytes[i] = b;
     }
 
-    for (size_t i = 0; i < d_length_field_len; i++) {
-        b = b << 8 | bytes[i];
-    }
+		b = (bytes[0] << 8 | bytes[1]);
+    // Ref to IEEE 802.15.4 2012 18.1.1.3
+		// Length field is [5:15]
+		// bit 5 is L_10 (MSB), bit 15 is L_0 (LSB)
+		b = 0x07FF & b;
     d_len = b;
     d_cnt = d_length_field_len;
     d_state = DECODING_PAYLOAD;
@@ -342,14 +344,14 @@ void ieee802_15_4_variant_decoder::decode_payload(decoder_status_t& status,
     size_t flen = d_len;
     for (int i = 0; i < s; i++) {
         uint8_t b = 0x0;
-        b = in[i * 8] << 7;
-        b |= in[i * 8 + 1] << 6;
-        b |= in[i * 8 + 2] << 5;
-        b |= in[i * 8 + 3] << 4;
-        b |= in[i * 8 + 4] << 3;
-        b |= in[i * 8 + 5] << 2;
-        b |= in[i * 8 + 6] << 1;
-        b |= in[i * 8 + 7];
+        b  = in[i * 8 + 0];
+        b |= in[i * 8 + 1] << 1;
+        b |= in[i * 8 + 2] << 2;
+        b |= in[i * 8 + 3] << 3;
+        b |= in[i * 8 + 4] << 4;
+        b |= in[i * 8 + 5] << 5;
+        b |= in[i * 8 + 6] << 6;
+        b |= in[i * 8 + 7] << 7;
         d_pdu[d_cnt++] = b;
         status.consumed = (i + 1) * 8;
 
